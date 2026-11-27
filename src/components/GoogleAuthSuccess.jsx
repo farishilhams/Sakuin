@@ -11,9 +11,9 @@ const GoogleAuthSuccess = () => {
    useEffect(() => {
       const success = processGoogleAuthSuccess();
       if (success) {
-         navigate("/");
+         navigate("/", { replace: true });
       } else {
-         navigate("/login?error=auth_processing_failed");
+         navigate("/login?error=auth_processing_failed", { replace: true });
       }
    }, [processGoogleAuthSuccess, navigate]);
 

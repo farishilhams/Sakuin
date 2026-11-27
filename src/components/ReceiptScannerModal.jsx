@@ -136,16 +136,21 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
 
       setIsSaving(true);
       try {
-         await api.post("/transactions", {
+         const res = await api.post("/transactions", {
             name: parsedData.name.trim(),
             category: parsedData.category,
             amount: numAmount,
             date: parsedData.date,
          });
 
+         const createdTx = res.data?.transaction;
          toast.success("Transaksi berhasil dicatat dari struk!");
          if (onTransactionSaved) {
-            onTransactionSaved();
+            onTransactionSaved(createdTx);
+         } else if (createdTx) {
+            window.dispatchEvent(
+               new CustomEvent("sakuin:transaction-created", { detail: createdTx })
+            );
          }
          handleClose();
       } catch (error) {
@@ -178,7 +183,10 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
 
    return (
       <AnimatePresence>
-         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-slate-900/60 backdrop-blur-sm">
+         <div
+            data-lenis-prevent
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-slate-900/60 backdrop-blur-sm"
+         >
             <motion.div
                initial={{ opacity: 0, scale: 0.95, y: 20 }}
                animate={{ opacity: 1, scale: 1, y: 0 }}

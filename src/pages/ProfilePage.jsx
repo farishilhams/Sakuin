@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect, useRef } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import api from "../utils/api";
 import toast from "react-hot-toast";
@@ -8,7 +8,6 @@ import { getAvatarUrl } from "../utils/avatarHelper";
 import {
    User,
    Mail,
-   Phone,
    Lock,
    Camera,
    ShieldCheck,
@@ -25,12 +24,23 @@ import {
    Image as ImageIcon,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { setupScrollReveal } from "../utils/gsapAnimations";
 
 export default function ProfilePage() {
    const { user, logout, updateUser } = useContext(AuthContext);
    const navigate = useNavigate();
 
    const fileInputRef = useRef(null);
+   const mainRef = useRef(null);
+
+   useEffect(() => {
+      return setupScrollReveal(mainRef.current, "[data-gsap-reveal]", {
+         y: 20,
+         duration: 0.5,
+         stagger: 0.08,
+         start: "top 92%",
+      });
+   }, []);
 
    // Profile form states
    const [profileData, setProfileData] = useState({
@@ -318,7 +328,7 @@ export default function ProfilePage() {
             <Header onOpenHistory={() => navigate("/?history=true")} />
 
             {/* Main Content Area */}
-            <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+            <main ref={mainRef} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
                {/* Breadcrumb / Back button */}
                <div className="flex items-center justify-between">
                   <button
@@ -337,7 +347,7 @@ export default function ProfilePage() {
                </div>
 
                {/* Profile Hero Card */}
-               <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-8 shadow-xs relative overflow-hidden">
+               <div data-gsap-reveal className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-8 shadow-xs relative overflow-hidden">
                   <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
                      {/* Avatar container with instant camera trigger */}
                      <div className="relative group shrink-0">
@@ -423,7 +433,7 @@ export default function ProfilePage() {
                {/* Split Columns: Edit Profile & Change Password */}
                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Card 1: Form Edit Profil */}
-                  <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-7 shadow-xs">
+                  <div data-gsap-reveal className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-7 shadow-xs">
                      <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-[var(--color-border)]">
                         <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
                            <User size={20} className="stroke-[2.2]" />
@@ -614,7 +624,7 @@ export default function ProfilePage() {
                   </div>
 
                   {/* Card 2: Form Ubah Kata Sandi */}
-                  <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-7 shadow-xs">
+                  <div data-gsap-reveal className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-7 shadow-xs">
                      <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-[var(--color-border)]">
                         <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
                            <KeyRound size={20} className="stroke-[2.2]" />

@@ -1,5 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import TransactionTable from "../components/TransactionTable";
 import BudgetEditor from "../components/BudgetEditor";
@@ -11,38 +10,33 @@ import Header from "../components/Header";
 import WelcomeMessage from "../components/WelcomeMessage";
 import toast from "react-hot-toast";
 import StatsCardKeuangan from "../components/StatsCardKeuangan";
+import { setupScrollReveal } from "../utils/gsapAnimations";
 
 const Dashboard = () => {
    const { user, logout } = useContext(AuthContext);
-   const location = useLocation();
-   const navigate = useNavigate();
+   const mainRef = useRef(null);
 
    const [transactions, setTransactions] = useState([]);
    const [budgets, setBudgets] = useState([]);
    const [monthlyIncome, setMonthlyIncome] = useState(null);
    const [isLoadingPengeluaran, setIsLoadingPengeluaran] = useState(false);
    const [isLoading, setIsLoading] = useState(true);
-   const [isScrolled, setIsScrolled] = useState(false);
 
    const [historyUpdateCounter, setHistoryUpdateCounter] = useState(0);
    const [showHistoryModal, setShowHistoryModal] = useState(false);
-   const [showProfileModal, setShowProfileModal] = useState(false);
-   const [showMobileQuickAdd, setShowMobileQuickAdd] = useState(false);
-   const [showMobileScanner, setShowMobileScanner] = useState(false);
 
    useEffect(() => {
       const handleTxCreated = (e) => {
          const newTx = e.detail;
          if (newTx) {
             setTransactions((prev) => [newTx, ...prev]);
-            // Jika transaksi income di bulan berjalan, tambahkan ke totalIncomeRealtime
-            if (newTx.type === "income") {
-               const txDate = new Date(newTx.date);
-               const now = new Date();
-               if (txDate.getMonth() === now.getMonth() && txDate.getFullYear() === now.getFullYear()) {
-                  setTotalIncomeRealtime((prev) => prev + (newTx.amount || 0));
-               }
-            }
+         }
+      };
+
+      const handleTxDeleted = (e) => {
+         const deletedId = e.detail;
+         if (deletedId) {
+            setTransactions((prev) => prev.filter((tx) => tx._id !== deletedId));
          }
       };
 
@@ -55,11 +49,13 @@ const Dashboard = () => {
       };
 
       window.addEventListener("sakuin:transaction-created", handleTxCreated);
+      window.addEventListener("sakuin:transaction-deleted", handleTxDeleted);
       window.addEventListener("sakuin:history-updated", handleHistoryUpdated);
       window.addEventListener("sakuin:open-history", handleOpenHistory);
 
       return () => {
          window.removeEventListener("sakuin:transaction-created", handleTxCreated);
+         window.removeEventListener("sakuin:transaction-deleted", handleTxDeleted);
          window.removeEventListener("sakuin:history-updated", handleHistoryUpdated);
          window.removeEventListener("sakuin:open-history", handleOpenHistory);
       };
@@ -77,14 +73,14 @@ const Dashboard = () => {
    const [totalIncomeRealtime, setTotalIncomeRealtime] = useState(0);
 
    useEffect(() => {
-      const handleScroll = () => {
-         const scrolled = window.scrollY > 100;
-         setIsScrolled(scrolled);
-      };
-
-      window.addEventListener("scroll", handleScroll);
-      return () => window.removeEventListener("scroll", handleScroll);
-   }, []);
+      if (isLoading || !user) return;
+      return setupScrollReveal(mainRef.current, "[data-gsap-reveal]", {
+         y: 22,
+         duration: 0.55,
+         stagger: 0.08,
+         start: "top 92%",
+      });
+   }, [isLoading, user]);
 
    const handleHistoryDeleted = () => {
       setTimeout(() => {
@@ -92,15 +88,7 @@ const Dashboard = () => {
       }, 0);
    };
 
-   // Safe fallback user resolution from context or localStorage to prevent blank render
-   const effectiveUser = user || (() => {
-      try {
-         const stored = localStorage.getItem("user");
-         return stored ? JSON.parse(stored) : null;
-      } catch {
-         return null;
-      }
-   })();
+   const effectiveUser = user;
 
    // Fetch data safely with isMounted check
    useEffect(() => {
@@ -120,7 +108,12 @@ const Dashboard = () => {
             }
          } catch (error) {
             console.error("Error fetching data", error);
-            if (isMounted) {
+            if (
+               isMounted &&
+               !error?.isAuthError &&
+               error?.response?.status !== 401 &&
+               error?.response?.status !== 403
+            ) {
                toast.error("Gagal memuat data keuangan");
             }
          } finally {
@@ -194,6 +187,7 @@ const Dashboard = () => {
             Pendidikan: 0,
             "Kebutuhan Pribadi": 0,
          });
+         setTotalIncomeRealtime(0);
       }
    }, [transactions]);
 
@@ -211,12 +205,14 @@ const Dashboard = () => {
          <div>
             <Header
                logout={logout}
-               onTransactionSaved={(newTx) =>
-                  setTransactions((prev) => [newTx, ...prev])
-               }
+               onTransactionSaved={(newTx) => {
+                  if (newTx) {
+                     setTransactions((prev) => [newTx, ...prev]);
+                  }
+               }}
             />
 
-            <main className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+            <main ref={mainRef} className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
                {/* Welcome Banner */}
                <WelcomeMessage user={effectiveUser} />
 
@@ -231,34 +227,42 @@ const Dashboard = () => {
 
                {/* Pemasukan & Budget Grid */}
                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-                  <MonthlyIncomeCard
-                     monthlyIncome={monthlyIncome}
-                     setMonthlyIncome={setMonthlyIncome}
-                  />
+                  <div data-gsap-reveal>
+                     <MonthlyIncomeCard
+                        monthlyIncome={monthlyIncome}
+                        setMonthlyIncome={setMonthlyIncome}
+                     />
+                  </div>
 
-                  <BudgetEditor
-                     budgets={budgets}
-                     setBudgets={setBudgets}
-                     actualSpending={actualSpending}
-                     monthlyIncome={monthlyIncome}
-                     isLoadingEditor={isLoading}
-                  />
+                  <div data-gsap-reveal>
+                     <BudgetEditor
+                        budgets={budgets}
+                        setBudgets={setBudgets}
+                        actualSpending={actualSpending}
+                        monthlyIncome={monthlyIncome}
+                        isLoadingEditor={isLoading}
+                     />
+                  </div>
                </div>
 
                {/* History Archive Action Strip */}
-               <HistoryButtons
-                  onOpenHistoryModal={() => setShowHistoryModal(true)}
-                  isLoadingPengeluaran={isLoadingPengeluaran}
-                  setIsLoadingPengeluaran={setIsLoadingPengeluaran}
-                  historyUpdated={historyUpdateCounter}
-               />
+               <div data-gsap-reveal>
+                  <HistoryButtons
+                     onOpenHistoryModal={() => setShowHistoryModal(true)}
+                     isLoadingPengeluaran={isLoadingPengeluaran}
+                     setIsLoadingPengeluaran={setIsLoadingPengeluaran}
+                     historyUpdated={historyUpdateCounter}
+                  />
+               </div>
 
                {/* Transaction Journal Table */}
-               <TransactionTable
-                  isLoadingTransactions={isLoading}
-                  transactions={transactions}
-                  setTransactions={setTransactions}
-               />
+               <div data-gsap-reveal>
+                  <TransactionTable
+                     isLoadingTransactions={isLoading}
+                     transactions={transactions}
+                     setTransactions={setTransactions}
+                  />
+               </div>
             </main>
          </div>
 

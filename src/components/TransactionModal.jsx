@@ -254,9 +254,11 @@ const TransactionModal = ({
                         toast.dismiss(t.id);
                         try {
                            await api.delete(`/transactions/${createdTx._id}`);
-                           if (refreshTransactions) {
-                              refreshTransactions();
-                           }
+                           window.dispatchEvent(
+                              new CustomEvent("sakuin:transaction-deleted", {
+                                 detail: createdTx._id,
+                              })
+                           );
                            toast.success("Transaksi berhasil dibatalkan");
                         } catch (err) {
                            console.error("Undo error", err);
@@ -332,6 +334,7 @@ const TransactionModal = ({
 
    return (
       <div
+         data-lenis-prevent
          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overscroll-contain"
          style={{ touchAction: "pan-y" }}
       >
@@ -474,7 +477,7 @@ const TransactionModal = ({
                            }
                            className="w-full border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-ink)] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 cursor-pointer"
                         >
-                           {defaultCategories.map((c) => (
+                           {(editData?.type === "income" ? incomeCategories : defaultCategories).map((c) => (
                               <option key={c.name} value={c.name}>
                                  {c.name}
                               </option>

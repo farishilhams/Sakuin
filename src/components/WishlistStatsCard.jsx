@@ -1,9 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Target, Coins } from "lucide-react";
+import { useCountUp } from "../utils/gsapAnimations";
 
 const WishlistStatsCard = ({ number, title, value, isPrice = false }) => {
    const Icon = isPrice ? Coins : Target;
+   const animatedValue = useCountUp(value, 0.75);
 
    return (
       <motion.div
@@ -26,7 +28,7 @@ const WishlistStatsCard = ({ number, title, value, isPrice = false }) => {
          </h3>
 
          <p className="font-extrabold text-2xl sm:text-3xl text-[var(--color-ink)] tabular-nums tracking-tight font-mono">
-            {isPrice ? `Rp ${Number(value || 0).toLocaleString("id-ID")}` : value}
+            {isPrice ? `Rp ${Number(animatedValue || 0).toLocaleString("id-ID")}` : animatedValue}
          </p>
       </motion.div>
    );

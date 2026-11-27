@@ -16,6 +16,7 @@ import GoogleAuthSuccess from "./components/GoogleAuthSuccess";
 import { ThemeProvider } from "./context/ThemeContext";
 import { Toaster } from "react-hot-toast";
 import AppShell from "./layouts/AppShell";
+import SmoothScrollManager from "./components/SmoothScrollManager";
 import ProfilePage from "./pages/ProfilePage";
 import HistoryPage from "./pages/HistoryPage";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -68,6 +69,7 @@ function App() {
                }}
             />
             <Router>
+               <SmoothScrollManager />
                {isUnderMaintenance ? (
                   <UnderMaintenancePage />
                ) : (

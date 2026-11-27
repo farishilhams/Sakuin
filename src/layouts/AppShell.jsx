@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
+import { pageTransition } from "../utils/motionVariants";
 import DraggableFAB from "../components/DraggableFAB";
 import BottomNav from "../components/BottomNav";
 import TransactionModal from "../components/TransactionModal";
@@ -27,9 +28,9 @@ export default function AppShell() {
          <div className="flex-1 w-full flex flex-col min-h-[100dvh] relative">
             <motion.div
                key={location.pathname}
-               initial={{ opacity: 0 }}
-               animate={{ opacity: 1 }}
-               transition={{ duration: 0.12, ease: "easeOut" }}
+               variants={pageTransition}
+               initial="initial"
+               animate="animate"
                className="w-full flex-1 flex flex-col min-h-[100dvh]"
             >
                <Outlet />

@@ -1,5 +1,9 @@
 import React, { createContext, useState, useEffect, useCallback } from "react";
-import api from "../utils/api";
+import api, {
+   isTokenValid,
+   clearStoredAuth,
+   handleSessionExpired,
+} from "../utils/api";
 
 export const AuthContext = createContext();
 
@@ -9,31 +13,77 @@ export const AuthProvider = ({ children }) => {
    const [authError, setAuthError] = useState("");
    const [isAuthChecked, setIsAuthChecked] = useState(false);
 
-   // Memperbaiki implementasi check auth status
-   const checkAuthStatus = useCallback(() => {
+   // Memeriksa status autentikasi & validitas JWT token (termasuk masa berlaku exp)
+   const checkAuthStatus = useCallback(async () => {
       const token = localStorage.getItem("token");
       const storedUser = localStorage.getItem("user");
 
-      if (token && storedUser) {
-         try {
-            api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-            setUser(JSON.parse(storedUser));
-         } catch (err) {
-            console.error("Token invalid", err);
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
-            delete api.defaults.headers.common["Authorization"];
-            setUser(null);
-         }
-      } else {
+      if (!token || !storedUser || !isTokenValid(token)) {
+         clearStoredAuth();
          setUser(null);
+         setIsAuthChecked(true);
+         return;
       }
-      setIsAuthChecked(true);
+
+      try {
+         const parsedUser = JSON.parse(storedUser);
+         api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+         setUser(parsedUser);
+         setIsAuthChecked(true);
+
+         // Validasi diam-diam ke server untuk memastikan token & akun masih aktif di database
+         try {
+            const res = await api.get("/auth/me");
+            if (res.data?.user) {
+               const merged = { ...parsedUser, ...res.data.user };
+               localStorage.setItem("user", JSON.stringify(merged));
+               setUser(merged);
+            }
+         } catch (verifyErr) {
+            const status = verifyErr.response?.status;
+            if (verifyErr.isAuthError || status === 401 || status === 403 || status === 404) {
+               clearStoredAuth();
+               setUser(null);
+            }
+         }
+      } catch (err) {
+         console.error("Token invalid", err);
+         clearStoredAuth();
+         setUser(null);
+         setIsAuthChecked(true);
+      }
    }, []);
 
    useEffect(() => {
       checkAuthStatus();
    }, [checkAuthStatus]);
+
+   // Sinkronisasi jika sesi kedaluwarsa saat tab dibiarkan terbuka lama atau ditolak server
+   useEffect(() => {
+      const onSessionExpired = () => {
+         setUser(null);
+         setIsAuthChecked(true);
+      };
+
+      const onVisibilityOrFocus = () => {
+         if (document.visibilityState === "hidden") return;
+         const token = localStorage.getItem("token");
+         if (token && !isTokenValid(token)) {
+            setUser(null);
+            handleSessionExpired(true);
+         }
+      };
+
+      window.addEventListener("sakuin:session-expired", onSessionExpired);
+      window.addEventListener("focus", onVisibilityOrFocus);
+      document.addEventListener("visibilitychange", onVisibilityOrFocus);
+
+      return () => {
+         window.removeEventListener("sakuin:session-expired", onSessionExpired);
+         window.removeEventListener("focus", onVisibilityOrFocus);
+         document.removeEventListener("visibilitychange", onVisibilityOrFocus);
+      };
+   }, []);
 
    // Fungsi untuk memproses Google auth success
    const processGoogleAuthSuccess = useCallback(() => {
@@ -47,18 +97,14 @@ export const AuthProvider = ({ children }) => {
                const userData = JSON.parse(decodeURIComponent(userParam));
 
                // Clear any existing auth data first
-               localStorage.removeItem("token");
-               localStorage.removeItem("user");
-               delete api.defaults.headers.common["Authorization"];
+               clearStoredAuth();
 
                // Set new auth data
                localStorage.setItem("token", token);
                localStorage.setItem("user", JSON.stringify(userData));
                api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
                setUser(userData);
-
-               // Clean URL without causing full page reload
-               window.history.replaceState({}, document.title, "/");
+               setIsAuthChecked(true);
 
                return true;
             } catch (err) {
@@ -68,7 +114,7 @@ export const AuthProvider = ({ children }) => {
             }
          }
       }
-      return false;
+      return Boolean(localStorage.getItem("token") && isTokenValid(localStorage.getItem("token")));
    }, []);
 
    useEffect(() => {
@@ -96,6 +142,7 @@ export const AuthProvider = ({ children }) => {
       } catch (error) {
          console.error("Login error:", error.response?.data);
          setAuthError(error.response?.data?.message || "Login failed");
+         throw error;
       } finally {
          setLoading(false);
       }
@@ -162,6 +209,7 @@ export const AuthProvider = ({ children }) => {
       } catch (error) {
          console.error("Register error:", error.response?.data);
          setAuthError(error.response?.data?.message || "Registration failed");
+         throw error;
       } finally {
          setLoading(false);
       }

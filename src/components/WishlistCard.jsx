@@ -39,7 +39,9 @@ const WishlistCard = ({ item, onUpdate, onDelete, index }) => {
             <div className="relative aspect-[16/10] w-full bg-[var(--color-bg)] overflow-hidden">
                <img
                   src={
-                     item.imageUrls ||
+                     (Array.isArray(item.imageUrls)
+                        ? item.imageUrls[0]
+                        : item.imageUrls) ||
                      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%2394a3b8'%3ETidak Ada Foto Produk%3C/text%3E%3C/svg%3E"
                   }
                   alt={item.name}

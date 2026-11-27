@@ -1,13 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { PiggyBank, ArrowDownRight, Wallet, TrendingUp, Sparkles } from "lucide-react";
+import { PiggyBank, ArrowDownRight, Wallet } from "lucide-react";
+import { useCountUp } from "../utils/gsapAnimations";
 
 const cardVariants = {
    hidden: { opacity: 0, y: 15 },
    visible: (i) => ({
       opacity: 1,
       y: 0,
-      transition: { delay: i * 0.1, duration: 0.35, ease: "easeOut" },
+      transition: { delay: i * 0.08, duration: 0.32, ease: "easeOut" },
    }),
 };
 
@@ -21,6 +22,12 @@ const StatsCard = ({
    isLoading = false,
    additionalInfo = null,
 }) => {
+   const animatedValue = useCountUp(isLoading ? 0 : value, 0.75);
+   const animatedAdditional = useCountUp(
+      isLoading || !additionalInfo ? 0 : additionalInfo.value,
+      0.75
+   );
+
    return (
       <motion.div
          custom={index}
@@ -48,7 +55,7 @@ const StatsCard = ({
                <div className="h-8 bg-[var(--color-border)] animate-pulse rounded-lg w-3/4 my-2" />
             ) : (
                <p className="font-extrabold text-2xl sm:text-3xl text-[var(--color-ink)] tabular-nums tracking-tight">
-                  Rp {Number(value || 0).toLocaleString("id-ID")}
+                  Rp {Number(animatedValue || 0).toLocaleString("id-ID")}
                </p>
             )}
          </div>
@@ -65,7 +72,7 @@ const StatsCard = ({
                         : "bg-rose-500/10 text-rose-600 dark:text-rose-400"
                   }`}
                >
-                  Rp {Number(additionalInfo.value || 0).toLocaleString("id-ID")}
+                  Rp {Number(animatedAdditional || 0).toLocaleString("id-ID")}
                </span>
             </div>
          )}

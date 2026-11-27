@@ -90,7 +90,10 @@ const BudgetEditor = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                {editBudgets.map((item) => {
-                  const spending = actualSpending[item.category] || 0;
+                  const spending =
+                     item.category === "Makanan"
+                        ? (actualSpending["Makanan"] || 0) + (actualSpending["Makanan & Minuman"] || 0)
+                        : actualSpending[item.category] || 0;
                   const budget = item.budget || 0;
                   const ratio = budget > 0 ? Math.min(100, (spending / budget) * 100) : 0;
                   const actualRatio = budget > 0 ? (spending / budget) * 100 : 0;

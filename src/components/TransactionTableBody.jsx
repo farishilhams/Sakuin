@@ -12,6 +12,13 @@ export const categoryColors = {
    Pendidikan: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
    "Kebutuhan Pribadi": "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20",
    Lainnya: "bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20",
+   Gaji: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+   Freelance: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30",
+   Bonus: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30",
+   "Transfer Masuk": "bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30",
+   Investasi: "bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30",
+   Hadiah: "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30",
+   "Lainnya Pemasukan": "bg-teal-500/15 text-teal-600 dark:text-teal-400 border-teal-500/30",
 };
 
 /**
@@ -145,8 +152,14 @@ const TransactionTableBody = ({
                         </td>
 
                         {/* Nominal */}
-                        <td className="py-3 px-4 text-right font-bold text-xs sm:text-sm font-mono tabular-nums text-[var(--color-ink)] whitespace-nowrap">
-                           Rp {Number(tx.amount).toLocaleString("id-ID")}
+                        <td
+                           className={`py-3 px-4 text-right font-bold text-xs sm:text-sm font-mono tabular-nums whitespace-nowrap ${
+                              tx.type === "income"
+                                 ? "text-emerald-600 dark:text-emerald-400"
+                                 : "text-[var(--color-ink)]"
+                           }`}
+                        >
+                           {tx.type === "income" ? "+ " : ""}Rp {Number(tx.amount).toLocaleString("id-ID")}
                         </td>
 
                         {/* Actions */}

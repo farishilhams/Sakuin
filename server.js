@@ -118,6 +118,19 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 
+// Pastikan koneksi database siap sebelum mengeksekusi route API (krusial untuk Vercel Serverless cold start)
+app.use("/api", async (req, res, next) => {
+   if (req.path === "/health-check") return next();
+   try {
+      await connectDB();
+      return next();
+   } catch (err) {
+      return res.status(503).json({
+         message: "Koneksi database sedang tidak tersedia. Silakan coba lagi beberapa saat.",
+      });
+   }
+});
+
 // Mount Routes
 app.use("/api/auth", authLimiter, authRoutes);
 app.use("/api/transactions", transactionRoutes);

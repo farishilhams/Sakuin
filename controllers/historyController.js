@@ -7,6 +7,7 @@ const saveMonthlyHistory = async (req, res) => {
    try {
       const transactions = await Transaction.find({
          userId,
+         type: { $ne: "income" },
          date: {
             $gte: new Date(year, month - 1, 1),
             $lt: new Date(year, month, 1),
@@ -15,16 +16,21 @@ const saveMonthlyHistory = async (req, res) => {
 
       const totals = {
          Makanan: 0,
+         "Makanan & Minuman": 0,
          Transportasi: 0,
+         Belanja: 0,
+         Tagihan: 0,
          Kesehatan: 0,
          Pendidikan: 0,
          Lainnya: 0,
          Hiburan: 0,
-         "Kebutuhan Pribadi": 0
+         "Kebutuhan Pribadi": 0,
       };
       transactions.forEach((tx) => {
          if (totals[tx.category] !== undefined) {
             totals[tx.category] += tx.amount;
+         } else {
+            totals.Lainnya += tx.amount;
          }
       });
 

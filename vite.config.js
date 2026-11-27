@@ -18,6 +18,9 @@ export default defineConfig({
          registerType: "autoUpdate",
          includeAssets: [
             "favicon.ico",
+            "favicon.svg",
+            "favicon-16x16.png",
+            "favicon-32x32.png",
             "apple-touch-icon.png",
             "masked-icon.svg",
          ],
@@ -31,25 +34,28 @@ export default defineConfig({
             orientation: "portrait",
             icons: [
                {
-                  src: "icon.svg",
-                  sizes: "192x192",
-                  type: "image/svg+xml",
-               },
-               {
                   src: "icon-192.png",
                   sizes: "192x192",
                   type: "image/png",
-               },
-               {
-                  src: "icon.svg",
-                  sizes: "512x512",
-                  type: "image/svg+xml",
+                  purpose: "any",
                },
                {
                   src: "icon-512.png",
                   sizes: "512x512",
                   type: "image/png",
-                  purpose: "any maskable", 
+                  purpose: "any",
+               },
+               {
+                  src: "icon-512.png",
+                  sizes: "512x512",
+                  type: "image/png",
+                  purpose: "maskable",
+               },
+               {
+                  src: "icon.svg",
+                  sizes: "any",
+                  type: "image/svg+xml",
+                  purpose: "any",
                },
             ],
          },
@@ -61,7 +67,7 @@ export default defineConfig({
          output: {
             manualChunks: {
                vendor: ["react", "react-dom", "react-router-dom"],
-               motion: ["framer-motion"],
+               motion: ["framer-motion", "gsap", "lenis"],
                icons: ["lucide-react"],
                pdf: ["jspdf", "jspdf-autotable"],
             },

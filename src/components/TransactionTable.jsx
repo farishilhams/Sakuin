@@ -342,14 +342,17 @@ const TransactionTable = ({
                   </div>
                ))
             ) : paginatedTransactions.length > 0 ? (
-               paginatedTransactions.map((tx) => {
+               paginatedTransactions.map((tx, idx) => {
                   const catStyle =
                      categoryColors[tx.category] ||
                      "bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20";
 
                   return (
-                     <div
+                     <motion.div
                         key={tx._id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.22, delay: Math.min(idx * 0.03, 0.2) }}
                         className="p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] flex items-center justify-between gap-3"
                      >
                         <div className="flex flex-col gap-1 min-w-0">
@@ -377,8 +380,14 @@ const TransactionTable = ({
                                  {tx.notes}
                               </span>
                            )}
-                           <p className="font-extrabold text-sm text-[var(--color-ink)] font-mono tabular-nums">
-                              Rp {Number(tx.amount).toLocaleString("id-ID")}
+                           <p
+                              className={`font-extrabold text-sm font-mono tabular-nums ${
+                                 tx.type === "income"
+                                    ? "text-emerald-600 dark:text-emerald-400"
+                                    : "text-[var(--color-ink)]"
+                              }`}
+                           >
+                              {tx.type === "income" ? "+ " : ""}Rp {Number(tx.amount).toLocaleString("id-ID")}
                            </p>
                         </div>
 
@@ -398,7 +407,7 @@ const TransactionTable = ({
                               <Trash2 size={15} className="stroke-[2.2]" />
                            </button>
                         </div>
-                     </div>
+                     </motion.div>
                   );
                })
             ) : (

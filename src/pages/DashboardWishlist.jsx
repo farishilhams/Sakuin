@@ -29,7 +29,13 @@ const DashboardWishlist = () => {
          setTotalItem(response.data.totalItem || 0);
       } catch (error) {
          console.error("Error fetching wishlist:", error);
-         toast.error("GAGAL MENGAMBIL DATA WISHLIST");
+         if (
+            !error?.isAuthError &&
+            error?.response?.status !== 401 &&
+            error?.response?.status !== 403
+         ) {
+            toast.error("GAGAL MENGAMBIL DATA WISHLIST");
+         }
       } finally {
          setIsLoadingWishlists(false);
       }

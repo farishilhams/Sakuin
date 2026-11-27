@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext, useMemo } from "react";
+import React, { useState, useEffect, useContext, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
 import { AuthContext } from "../context/AuthContext";
@@ -10,19 +10,16 @@ import {
    Archive,
    Calendar,
    ChevronDown,
-   ChevronRight,
    Trash2,
    Loader2,
    Inbox,
    Search,
    Filter,
    ArrowLeft,
-   RefreshCw,
    Clock,
-   Receipt,
-   Tag,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { setupScrollReveal } from "../utils/gsapAnimations";
 
 const getMonthName = (month) => {
    const months = [
@@ -56,8 +53,8 @@ const categoryBadgeStyles = {
 };
 
 export default function HistoryPage() {
-   const { user } = useContext(AuthContext);
    const navigate = useNavigate();
+   const listRef = useRef(null);
 
    const [historyList, setHistoryList] = useState([]);
    const [isLoading, setIsLoading] = useState(true);
@@ -85,7 +82,13 @@ export default function HistoryPage() {
          }
       } catch (error) {
          console.error("Gagal memuat arsip riwayat:", error);
-         toast.error("Gagal memuat arsip riwayat pengeluaran");
+         if (
+            !error?.isAuthError &&
+            error?.response?.status !== 401 &&
+            error?.response?.status !== 403
+         ) {
+            toast.error("Gagal memuat arsip riwayat pengeluaran");
+         }
       } finally {
          setIsLoading(false);
       }
@@ -94,6 +97,16 @@ export default function HistoryPage() {
    useEffect(() => {
       fetchHistory();
    }, []);
+
+   useEffect(() => {
+      if (isLoading || historyList.length === 0) return;
+      return setupScrollReveal(listRef.current, "[data-gsap-reveal]", {
+         y: 18,
+         duration: 0.45,
+         stagger: 0.06,
+         start: "top 92%",
+      });
+   }, [isLoading, historyList.length]);
 
    // Toggle status accordion per periode
    const togglePeriod = (id) => {
@@ -264,14 +277,14 @@ export default function HistoryPage() {
                </div>
 
                {/* Accordion History List */}
-               <div className="space-y-4">
+               <div ref={listRef} className="space-y-4">
                   {isLoading ? (
                      <div className="py-20 text-center text-xs text-[var(--color-ink-muted)] flex flex-col items-center justify-center gap-3">
                         <Loader2 size={28} className="animate-spin text-emerald-500" />
                         <span className="font-medium">Memuat arsip riwayat pengeluaran...</span>
                      </div>
                   ) : filteredHistory.length > 0 ? (
-                     filteredHistory.map((item, index) => {
+                     filteredHistory.map((item) => {
                         const total = calculateTotal(item.totals);
                         const isExpanded = !!expandedPeriods[item._id];
                         const categoriesCount = Object.keys(item.totals || {}).length;
@@ -279,6 +292,7 @@ export default function HistoryPage() {
                         return (
                            <div
                               key={item._id}
+                              data-gsap-reveal
                               className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl shadow-xs transition-colors overflow-hidden"
                            >
                               {/* Accordion Trigger Header */}

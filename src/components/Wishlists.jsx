@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import WishlistCard from "./WishlistCard";
 import WishlistFilter from "./WishlistFilter";
 import { Filter, Sparkles, FolderX } from "lucide-react";
 import { motion } from "framer-motion";
+import { setupScrollReveal } from "../utils/gsapAnimations";
 
 const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
+   const gridRef = useRef(null);
    const [filteredItems, setFilteredItems] = useState([]);
    const [activeFilters, setActiveFilters] = useState({
       keyword: "",
@@ -72,6 +74,16 @@ const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
 
       setFilteredItems(result);
    };
+
+   useEffect(() => {
+      if (isLoadingWishlists || filteredItems.length === 0) return;
+      return setupScrollReveal(gridRef.current, "[data-gsap-reveal]", {
+         y: 20,
+         duration: 0.45,
+         stagger: 0.06,
+         start: "top 92%",
+      });
+   }, [isLoadingWishlists, filteredItems.length]);
 
    const handleToggleFilters = () => {
       setShowFilters(!showFilters);
@@ -144,15 +156,16 @@ const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
 
          {/* Grid Cards */}
          {filteredItems.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                {filteredItems.map((item, index) => (
-                  <WishlistCard
-                     key={item._id || index}
-                     item={item}
-                     onUpdate={onUpdate}
-                     onDelete={onDelete}
-                     index={index}
-                  />
+                  <div key={item._id || index} data-gsap-reveal>
+                     <WishlistCard
+                        item={item}
+                        onUpdate={onUpdate}
+                        onDelete={onDelete}
+                        index={index}
+                     />
+                  </div>
                ))}
             </div>
          ) : (

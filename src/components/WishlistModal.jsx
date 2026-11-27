@@ -130,10 +130,18 @@ const WishlistModal = ({ isOpen, onClose, onSave, item }) => {
       (imageUrls.startsWith("http://") || imageUrls.startsWith("https://"));
 
    return (
-      <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+      <motion.div
+         initial={{ opacity: 0 }}
+         animate={{ opacity: 1 }}
+         exit={{ opacity: 0 }}
+         data-lenis-prevent
+         className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-4"
+      >
          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 16 }}
+            transition={{ type: "spring", stiffness: 320, damping: 26 }}
             className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden"
          >
             {/* Modal Header */}
@@ -289,7 +297,7 @@ const WishlistModal = ({ isOpen, onClose, onSave, item }) => {
                </div>
             </form>
          </motion.div>
-      </div>
+      </motion.div>
    );
 };
 

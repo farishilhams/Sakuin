@@ -2,7 +2,6 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./index.css";
-import { AuthProvider } from "./context/AuthContext";
 
 // Prevent mobile Safari gesture-based zoom (pinch-to-zoom / double-tap zoom)
 if (typeof window !== "undefined") {
@@ -13,9 +12,7 @@ if (typeof window !== "undefined") {
 
 ReactDOM.createRoot(document.getElementById("root")).render(
    <React.StrictMode>
-      <AuthProvider>
-         <App />
-      </AuthProvider>
+      <App />
    </React.StrictMode>
 );
 
