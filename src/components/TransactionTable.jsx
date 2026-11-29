@@ -27,8 +27,12 @@ const TransactionTable = ({
    // Pagination states
    const [currentPage, setCurrentPage] = useState(1);
    const [itemsPerPage, setItemsPerPage] = useState(10);
-   const [paginatedTransactions, setPaginatedTransactions] = useState([]);
-   const [totalPages, setTotalPages] = useState(1);
+   const [paginatedTransactions, setPaginatedTransactions] = useState(
+      () => (transactions || []).slice(0, 10)
+   );
+   const [totalPages, setTotalPages] = useState(
+      () => Math.max(1, Math.ceil((transactions || []).length / 10))
+   );
    const [showSearchFilters, setShowSearchFilters] = useState(false);
 
    // Search and filter states
@@ -38,7 +42,7 @@ const TransactionTable = ({
    const [searchAmountValue, setSearchAmountValue] = useState("");
    const [categoryFilter, setCategoryFilter] = useState("all");
    const [walletFilter, setWalletFilter] = useState("all");
-   const [filteredTransactions, setFilteredTransactions] = useState([]);
+   const [filteredTransactions, setFilteredTransactions] = useState(() => transactions || []);
 
    // Filter transactions based on search criteria
    useEffect(() => {

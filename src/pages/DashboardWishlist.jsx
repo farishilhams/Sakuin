@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useContext, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
 import Header from "../components/Header";
 import Wishlists from "../components/Wishlists";
@@ -9,27 +8,43 @@ import toast from "react-hot-toast";
 import WishlistStatsCard from "../components/WishlistStatsCard";
 import AddWishlistButton from "../components/AddWishlistButton";
 import LoadingIndicatorWishlist from "../components/LoadingIndicatorWishlist";
+import { getCache, setCache, getStoredUserId } from "../utils/cacheHelper";
+
 const DashboardWishlist = () => {
    const { user, logout } = useContext(AuthContext);
-   const navigate = useNavigate();
-   const [items, setItems] = useState([]);
+   const userId = user?._id || user?.id || getStoredUserId();
+
+   const [items, setItems] = useState(() => getCache("wishlist", userId)?.items || []);
    const [isModalOpen, setIsModalOpen] = useState(false);
    const [currentItem, setCurrentItem] = useState(null);
-   const [totalPrice, setTotalPrice] = useState(0);
-   const [totalItem, setTotalItem] = useState(0);
+   const [totalPrice, setTotalPrice] = useState(() => getCache("wishlist", userId)?.totalPrice || 0);
+   const [totalItem, setTotalItem] = useState(() => getCache("wishlist", userId)?.totalItem || 0);
    const [isLoadingDelete, setIsLoadingDelete] = useState(false);
-   const [isLoadingWishlists, setIsLoadingWishlists] = useState(true);
+   const [isLoadingWishlists, setIsLoadingWishlists] = useState(
+      () => !getCache("wishlist", userId)
+   );
 
    const fetchWishlist = useCallback(async () => {
+      const hasCache = Boolean(getCache("wishlist", userId));
       try {
-         setIsLoadingWishlists(true);
+         if (!hasCache) setIsLoadingWishlists(true);
          const response = await api.get("/wishlist");
-         setItems(response.data.items || []);
-         setTotalPrice(response.data.totalPrice || 0);
-         setTotalItem(response.data.totalItem || 0);
+         const nextItems = response.data.items || [];
+         const nextTotalPrice = response.data.totalPrice || 0;
+         const nextTotalItem = response.data.totalItem || 0;
+
+         setItems(nextItems);
+         setTotalPrice(nextTotalPrice);
+         setTotalItem(nextTotalItem);
+         setCache("wishlist", userId, {
+            items: nextItems,
+            totalPrice: nextTotalPrice,
+            totalItem: nextTotalItem,
+         });
       } catch (error) {
          console.error("Error fetching wishlist:", error);
          if (
+            !hasCache &&
             !error?.isAuthError &&
             error?.response?.status !== 401 &&
             error?.response?.status !== 403
@@ -39,7 +54,13 @@ const DashboardWishlist = () => {
       } finally {
          setIsLoadingWishlists(false);
       }
-   }, []);
+   }, [userId]);
+
+   useEffect(() => {
+      if (!isLoadingWishlists && userId) {
+         setCache("wishlist", userId, { items, totalPrice, totalItem });
+      }
+   }, [items, totalPrice, totalItem, isLoadingWishlists, userId]);
 
    useEffect(() => {
       fetchWishlist();

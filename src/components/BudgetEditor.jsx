@@ -11,7 +11,7 @@ const BudgetEditor = ({
    monthlyIncome,
    isLoadingEditor = false,
 }) => {
-   const [editBudgets, setEditBudgets] = useState([]);
+   const [editBudgets, setEditBudgets] = useState(() => budgets || []);
    const [loading, setLoading] = useState(false);
 
    useEffect(() => {

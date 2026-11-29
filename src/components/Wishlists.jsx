@@ -7,7 +7,7 @@ import { setupScrollReveal } from "../utils/gsapAnimations";
 
 const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
    const gridRef = useRef(null);
-   const [filteredItems, setFilteredItems] = useState([]);
+   const [filteredItems, setFilteredItems] = useState(() => items || []);
    const [activeFilters, setActiveFilters] = useState({
       keyword: "",
       minPrice: "",

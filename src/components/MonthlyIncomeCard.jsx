@@ -16,10 +16,14 @@ function getActivePeriodLabel() {
 }
 
 const MonthlyIncomeCard = ({ monthlyIncome, setMonthlyIncome }) => {
+   const initialServerAmount =
+      monthlyIncome?.amount !== undefined && monthlyIncome?.amount !== null
+         ? monthlyIncome.amount
+         : 0;
    // Nilai yang tersimpan di database (dari props parent)
-   const [savedAmount, setSavedAmount] = useState(0);
+   const [savedAmount, setSavedAmount] = useState(initialServerAmount);
    // Nilai yang sedang diketik pengguna di input
-   const [incomeValue, setIncomeValue] = useState("0");
+   const [incomeValue, setIncomeValue] = useState(String(initialServerAmount));
    const [isSavingIncome, setIsSavingIncome] = useState(false);
 
    // Sinkronkan savedAmount dan incomeValue setiap kali monthlyIncome berubah dari DB

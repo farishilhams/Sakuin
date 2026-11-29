@@ -193,9 +193,7 @@ export const AuthProvider = ({ children }) => {
          console.warn("Logout session clear warning:", error);
       } finally {
          setUser(null);
-         localStorage.removeItem("token");
-         localStorage.removeItem("user");
-         delete api.defaults.headers.common["Authorization"];
+         clearStoredAuth();
          window.location.href = "/login";
       }
    };

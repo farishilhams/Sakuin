@@ -7,8 +7,6 @@ const mongoSanitize = require("express-mongo-sanitize");
 const rateLimit = require("express-rate-limit");
 const connectDB = require("./config/db");
 const passport = require("./config/passport");
-const session = require("express-session");
-const MongoStore = require("connect-mongo");
 
 // Import passport config
 require("./config/passport");
@@ -82,41 +80,8 @@ const authLimiter = rateLimit({
    },
 });
 
-// Session configuration dengan fail-safe error handling
-const mongoURI =
-   process.env.MONGODB_URI ||
-   process.env.MONGO_URI ||
-   "mongodb://127.0.0.1:27017/sakuin";
-
-const sessionStore = MongoStore.create({
-   mongoUrl: mongoURI,
-   collectionName: "sessions",
-   ttl: 24 * 60 * 60, // 1 hari
-});
-
-// Tangkap error sessionStore agar tidak mematikan proses node (unhandled error event) jika MongoDB sedang offline
-sessionStore.on("error", (err) => {
-   console.warn(`[Session Store Warning]: Database session belum terhubung (${err.message}).`);
-});
-
-app.use(
-   session({
-      secret: process.env.SESSION_SECRET || process.env.JWT_SECRET || "sakuin_default_session_secret_farish",
-      resave: false,
-      saveUninitialized: false,
-      store: sessionStore,
-      cookie: {
-         secure: process.env.NODE_ENV === "production",
-         sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-         maxAge: 24 * 60 * 60 * 1000,
-         httpOnly: true,
-      },
-   })
-);
-
-// Initialize Passport
+// Initialize stateless Passport (autentikasi menggunakan JWT tanpa session MongoStore tambahan)
 app.use(passport.initialize());
-app.use(passport.session());
 
 // Pastikan koneksi database siap sebelum mengeksekusi route API (krusial untuk Vercel Serverless cold start)
 app.use("/api", async (req, res, next) => {
@@ -140,8 +105,13 @@ app.use("/api/pemasukan", pemasukanRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 
 // Health check endpoint
-app.get("/api/health-check", (req, res) => {
+app.get("/api/health-check", async (req, res) => {
    const mongoose = require("mongoose");
+   try {
+      await connectDB();
+   } catch {
+      // tetap laporkan status readyState aktual
+   }
    const dbState = mongoose.connection.readyState;
    const dbStatusMap = {
       0: "Disconnected",

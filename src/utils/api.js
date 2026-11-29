@@ -2,6 +2,7 @@
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import toast from "react-hot-toast";
+import { clearUserCaches } from "./cacheHelper";
 
 const baseURL =
    import.meta.env.VITE_API_BASE_URL ||
@@ -39,6 +40,7 @@ export const isTokenValid = (token) => {
 export const clearStoredAuth = () => {
    localStorage.removeItem("token");
    localStorage.removeItem("user");
+   clearUserCaches();
    delete api.defaults.headers.common["Authorization"];
 };
 
@@ -78,6 +80,7 @@ export const handleSessionExpired = (showToast = true) => {
 const api = axios.create({
    baseURL,
    withCredentials: true,
+   timeout: 15000,
 });
 
 // Request interceptor: selalu sinkronkan token terbaru & cegah pengiriman token kedaluwarsa

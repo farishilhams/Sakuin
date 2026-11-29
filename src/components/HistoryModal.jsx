@@ -5,23 +5,29 @@ import HistoryDeleteConfirmation from "./HistoryDeleteConfirmation";
 import ExportHistoryPDF from "./ExportHistoryPDFS";
 import { X, Trash2, Archive, Calendar, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { getCache, setCache, getStoredUserId } from "../utils/cacheHelper";
 
 const HistoryModal = ({ onClose, onDelete }) => {
-   const [history, setHistory] = useState([]);
+   const userId = getStoredUserId();
+   const [history, setHistory] = useState(() => getCache("history", userId) || []);
    const [loadingDelete, setLoadingDelete] = useState(null);
-   const [isLoading, setIsLoading] = useState(true);
+   const [isLoading, setIsLoading] = useState(() => !Array.isArray(getCache("history", userId)));
    const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
    const [historyToDelete, setHistoryToDelete] = useState(null);
 
    useEffect(() => {
       const fetchData = async () => {
+         const hasCache = Array.isArray(getCache("history", userId));
          try {
-            setIsLoading(true);
+            if (!hasCache) setIsLoading(true);
             const historyRes = await api.get("/history");
-            setHistory(historyRes.data || []);
+            const data = Array.isArray(historyRes.data) ? historyRes.data : [];
+            setHistory(data);
+            setCache("history", userId, data);
          } catch (error) {
             console.error("Error fetching history", error);
             if (
+               !hasCache &&
                !error?.isAuthError &&
                error?.response?.status !== 401 &&
                error?.response?.status !== 403
@@ -34,7 +40,7 @@ const HistoryModal = ({ onClose, onDelete }) => {
       };
 
       fetchData();
-   }, []);
+   }, [userId]);
 
    const confirmDelete = (item) => {
       setHistoryToDelete(item);
@@ -47,7 +53,11 @@ const HistoryModal = ({ onClose, onDelete }) => {
       try {
          setLoadingDelete(historyToDelete._id);
          await api.delete(`/history/${historyToDelete._id}`);
-         setHistory(history.filter((item) => item._id !== historyToDelete._id));
+         setHistory((prev) => {
+            const next = prev.filter((item) => item._id !== historyToDelete._id);
+            setCache("history", userId, next);
+            return next;
+         });
          toast.success("Arsip histori berhasil dihapus!");
          if (onDelete) {
             onDelete();

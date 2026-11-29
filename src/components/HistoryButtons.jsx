@@ -3,6 +3,7 @@ import api from "../utils/api";
 import toast from "react-hot-toast";
 import { History, Archive, AlertTriangle, Check, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { getCache, setCache, getStoredUserId } from "../utils/cacheHelper";
 
 const HistoryButtons = ({
    onOpenHistoryModal,
@@ -10,19 +11,34 @@ const HistoryButtons = ({
    setIsLoadingPengeluaran,
    historyUpdated = 0,
 }) => {
-   const [isEndOfMonth, setIsEndOfMonth] = useState(false);
-   const [alreadySaved, setAlreadySaved] = useState(false);
-   const [checking, setChecking] = useState(true);
+   const userId = getStoredUserId();
+   const [isEndOfMonth, setIsEndOfMonth] = useState(() => {
+      const today = new Date();
+      const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+      return lastDay - today.getDate() <= 3;
+   });
+   const [alreadySaved, setAlreadySaved] = useState(() => {
+      const cached = getCache("history", userId);
+      if (!Array.isArray(cached)) return false;
+      const month = new Date().getMonth() + 1;
+      const year = new Date().getFullYear();
+      return cached.some((item) => item.month === month && item.year === year);
+   });
+   const [checking, setChecking] = useState(() => !Array.isArray(getCache("history", userId)));
 
    useEffect(() => {
       const checkExistingHistory = async () => {
+         const hasCache = Array.isArray(getCache("history", userId));
          try {
-            setChecking(true);
+            if (!hasCache) setChecking(true);
             const month = new Date().getMonth() + 1;
             const year = new Date().getFullYear();
 
             const response = await api.get("/history");
-            const historyExists = response.data.some(
+            const data = Array.isArray(response.data) ? response.data : [];
+            setCache("history", userId, data);
+
+            const historyExists = data.some(
                (item) => item.month === month && item.year === year
             );
 
@@ -45,7 +61,7 @@ const HistoryButtons = ({
       };
 
       checkExistingHistory();
-   }, [historyUpdated]);
+   }, [historyUpdated, userId]);
 
    const handleSaveHistory = async () => {
       if (alreadySaved) {

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { setupScrollReveal } from "../utils/gsapAnimations";
+import { getCache, setCache, getStoredUserId } from "../utils/cacheHelper";
 
 const getMonthName = (month) => {
    const months = [
@@ -55,9 +56,10 @@ const categoryBadgeStyles = {
 export default function HistoryPage() {
    const navigate = useNavigate();
    const listRef = useRef(null);
+   const userId = getStoredUserId();
 
-   const [historyList, setHistoryList] = useState([]);
-   const [isLoading, setIsLoading] = useState(true);
+   const [historyList, setHistoryList] = useState(() => getCache("history", userId) || []);
+   const [isLoading, setIsLoading] = useState(() => !Array.isArray(getCache("history", userId)));
    const [loadingDelete, setLoadingDelete] = useState(null);
    const [historyToDelete, setHistoryToDelete] = useState(null);
    const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
@@ -67,14 +69,22 @@ export default function HistoryPage() {
    const [selectedYear, setSelectedYear] = useState("all");
 
    // State accordion: Set ID periode yang terbuka
-   const [expandedPeriods, setExpandedPeriods] = useState({});
+   const [expandedPeriods, setExpandedPeriods] = useState(() => {
+      const cached = getCache("history", userId);
+      if (Array.isArray(cached) && cached.length > 0) {
+         return { [cached[0]._id]: true };
+      }
+      return {};
+   });
 
    const fetchHistory = async () => {
+      const hasCache = Array.isArray(getCache("history", userId));
       try {
-         setIsLoading(true);
+         if (!hasCache) setIsLoading(true);
          const res = await api.get("/history");
          const data = Array.isArray(res.data) ? res.data : [];
          setHistoryList(data);
+         setCache("history", userId, data);
 
          // Buka periode pertama secara default jika ada
          if (data.length > 0 && Object.keys(expandedPeriods).length === 0) {
@@ -83,6 +93,7 @@ export default function HistoryPage() {
       } catch (error) {
          console.error("Gagal memuat arsip riwayat:", error);
          if (
+            !hasCache &&
             !error?.isAuthError &&
             error?.response?.status !== 401 &&
             error?.response?.status !== 403
@@ -127,7 +138,11 @@ export default function HistoryPage() {
       try {
          setLoadingDelete(historyToDelete._id);
          await api.delete(`/history/${historyToDelete._id}`);
-         setHistoryList((prev) => prev.filter((item) => item._id !== historyToDelete._id));
+         setHistoryList((prev) => {
+            const next = prev.filter((item) => item._id !== historyToDelete._id);
+            setCache("history", userId, next);
+            return next;
+         });
          toast.success("Arsip histori berhasil dihapus!");
          window.dispatchEvent(new CustomEvent("sakuin:history-updated"));
       } catch (error) {

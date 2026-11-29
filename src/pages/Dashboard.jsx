@@ -11,16 +11,68 @@ import WelcomeMessage from "../components/WelcomeMessage";
 import toast from "react-hot-toast";
 import StatsCardKeuangan from "../components/StatsCardKeuangan";
 import { setupScrollReveal } from "../utils/gsapAnimations";
+import { getCache, setCache, getStoredUserId } from "../utils/cacheHelper";
+
+const EMPTY_SPENDING = {
+   Makanan: 0,
+   Transportasi: 0,
+   Hiburan: 0,
+   Kesehatan: 0,
+   Pendidikan: 0,
+   "Kebutuhan Pribadi": 0,
+};
+
+function computeMonthlyMetrics(txList = []) {
+   if (!Array.isArray(txList) || txList.length === 0) {
+      return { spending: { ...EMPTY_SPENDING }, incomeTotal: 0 };
+   }
+
+   const spending = { ...EMPTY_SPENDING };
+   const now = new Date();
+   const currentMonth = now.getMonth();
+   const currentYear = now.getFullYear();
+
+   const currentMonthTransactions = txList.filter((tx) => {
+      const txDate = new Date(tx.date);
+      return (
+         txDate.getMonth() === currentMonth &&
+         txDate.getFullYear() === currentYear
+      );
+   });
+
+   currentMonthTransactions
+      .filter((tx) => tx.type !== "income")
+      .forEach((tx) => {
+         if (spending[tx.category] !== undefined) {
+            spending[tx.category] += tx.amount || 0;
+         } else {
+            spending[tx.category] = (spending[tx.category] || 0) + (tx.amount || 0);
+         }
+      });
+
+   const incomeTotal = currentMonthTransactions
+      .filter((tx) => tx.type === "income")
+      .reduce((sum, tx) => sum + (tx.amount || 0), 0);
+
+   return { spending, incomeTotal };
+}
 
 const Dashboard = () => {
    const { user, logout } = useContext(AuthContext);
    const mainRef = useRef(null);
+   const userId = user?._id || user?.id || getStoredUserId();
 
-   const [transactions, setTransactions] = useState([]);
-   const [budgets, setBudgets] = useState([]);
-   const [monthlyIncome, setMonthlyIncome] = useState(null);
+   const [transactions, setTransactions] = useState(
+      () => getCache("dashboard", userId)?.transactions || []
+   );
+   const [budgets, setBudgets] = useState(
+      () => getCache("dashboard", userId)?.budgets || []
+   );
+   const [monthlyIncome, setMonthlyIncome] = useState(
+      () => getCache("dashboard", userId)?.monthlyIncome ?? null
+   );
    const [isLoadingPengeluaran, setIsLoadingPengeluaran] = useState(false);
-   const [isLoading, setIsLoading] = useState(true);
+   const [isLoading, setIsLoading] = useState(() => !getCache("dashboard", userId));
 
    const [historyUpdateCounter, setHistoryUpdateCounter] = useState(0);
    const [showHistoryModal, setShowHistoryModal] = useState(false);
@@ -61,16 +113,13 @@ const Dashboard = () => {
       };
    }, []);
 
-   const [actualSpending, setActualSpending] = useState({
-      Makanan: 0,
-      Transportasi: 0,
-      Hiburan: 0,
-      Kesehatan: 0,
-      Pendidikan: 0,
-      "Kebutuhan Pribadi": 0,
-   });
+   const [actualSpending, setActualSpending] = useState(
+      () => computeMonthlyMetrics(getCache("dashboard", userId)?.transactions || []).spending
+   );
    // Total pemasukan real-time dari transaksi Quick Add bertipe "income" bulan berjalan
-   const [totalIncomeRealtime, setTotalIncomeRealtime] = useState(0);
+   const [totalIncomeRealtime, setTotalIncomeRealtime] = useState(
+      () => computeMonthlyMetrics(getCache("dashboard", userId)?.transactions || []).incomeTotal
+   );
 
    useEffect(() => {
       if (isLoading || !user) return;
@@ -89,27 +138,50 @@ const Dashboard = () => {
    };
 
    const effectiveUser = user;
+   const hasUser = Boolean(effectiveUser);
 
-   // Fetch data safely with isMounted check
+   // Fetch data safely (stale-while-revalidate: langsung tampil jika ada cache, lalu sinkron di background)
    useEffect(() => {
       let isMounted = true;
       const fetchData = async () => {
+         const hasCache = Boolean(getCache("dashboard", userId));
          try {
-            setIsLoading(true);
+            if (!hasCache) {
+               setIsLoading(true);
+            }
             const [txRes, budgetRes, incomeRes] = await Promise.all([
                api.get("/transactions"),
                api.get("/budgets"),
                api.get("/pemasukan"),
             ]);
             if (isMounted) {
-               setTransactions(Array.isArray(txRes.data) ? txRes.data : []);
-               setBudgets(Array.isArray(budgetRes.data) ? budgetRes.data : []);
-               setMonthlyIncome(incomeRes.data?.[0] || null);
+               const nextTransactions = Array.isArray(txRes.data) ? txRes.data : [];
+               const nextBudgets = Array.isArray(budgetRes.data) ? budgetRes.data : [];
+               const incomes = Array.isArray(incomeRes.data) ? incomeRes.data : [];
+               const now = new Date();
+               const nextMonthlyIncome =
+                  incomes.find(
+                     (item) =>
+                        item.month === now.getMonth() + 1 &&
+                        item.year === now.getFullYear()
+                  ) ||
+                  incomes[0] ||
+                  null;
+
+               setTransactions(nextTransactions);
+               setBudgets(nextBudgets);
+               setMonthlyIncome(nextMonthlyIncome);
+               setCache("dashboard", userId, {
+                  transactions: nextTransactions,
+                  budgets: nextBudgets,
+                  monthlyIncome: nextMonthlyIncome,
+               });
             }
          } catch (error) {
             console.error("Error fetching data", error);
             if (
                isMounted &&
+               !hasCache &&
                !error?.isAuthError &&
                error?.response?.status !== 401 &&
                error?.response?.status !== 403
@@ -123,72 +195,31 @@ const Dashboard = () => {
          }
       };
 
-      if (effectiveUser) {
+      if (hasUser) {
          fetchData();
       }
 
       return () => {
          isMounted = false;
       };
-   }, [effectiveUser?._id || effectiveUser?.id]);
+   }, [userId, hasUser]);
 
-   // Hitung total pengeluaran aktual per kategori
-   // Hitung total pengeluaran aktual per kategori
+   // Sinkronkan cache lokal setiap kali transactions, budgets, atau monthlyIncome berubah setelah muat awal
    useEffect(() => {
-      if (transactions.length) {
-         // Inisialisasi spending categories
-         const spending = {
-            Makanan: 0,
-            Transportasi: 0,
-            Hiburan: 0,
-            Kesehatan: 0,
-            Pendidikan: 0,
-            "Kebutuhan Pribadi": 0,
-         };
-
-         // Get current month and year
-         const now = new Date();
-         const currentMonth = now.getMonth(); // 0-11 (Jan-Dec)
-         const currentYear = now.getFullYear();
-
-         // Filter hanya transaksi bulan berjalan
-         const currentMonthTransactions = transactions.filter((tx) => {
-            const txDate = new Date(tx.date);
-            return (
-               txDate.getMonth() === currentMonth &&
-               txDate.getFullYear() === currentYear
-            );
+      if (!isLoading && userId) {
+         setCache("dashboard", userId, {
+            transactions,
+            budgets,
+            monthlyIncome,
          });
-
-         // Hitung total pengeluaran aktual per kategori (hanya tipe expense)
-         currentMonthTransactions
-            .filter((tx) => tx.type !== "income")
-            .forEach((tx) => {
-               if (spending[tx.category] !== undefined) {
-                  spending[tx.category] += tx.amount || 0;
-               } else {
-                  spending[tx.category] = (spending[tx.category] || 0) + (tx.amount || 0);
-               }
-            });
-
-         // Hitung total pemasukan real-time dari transaksi income bulan berjalan
-         const incomeTotal = currentMonthTransactions
-            .filter((tx) => tx.type === "income")
-            .reduce((sum, tx) => sum + (tx.amount || 0), 0);
-
-         setActualSpending(spending);
-         setTotalIncomeRealtime(incomeTotal);
-      } else {
-         setActualSpending({
-            Makanan: 0,
-            Transportasi: 0,
-            Hiburan: 0,
-            Kesehatan: 0,
-            Pendidikan: 0,
-            "Kebutuhan Pribadi": 0,
-         });
-         setTotalIncomeRealtime(0);
       }
+   }, [transactions, budgets, monthlyIncome, isLoading, userId]);
+
+   // Hitung total pengeluaran aktual per kategori & total pemasukan real-time
+   useEffect(() => {
+      const { spending, incomeTotal } = computeMonthlyMetrics(transactions);
+      setActualSpending(spending);
+      setTotalIncomeRealtime(incomeTotal);
    }, [transactions]);
 
    if (!effectiveUser) {
