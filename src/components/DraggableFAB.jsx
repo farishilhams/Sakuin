@@ -7,7 +7,7 @@ const BUTTON_SIZE = 56; // 56px = w-14 h-14
 const MARGIN = 16; // 16px from screen edge
 
 export default function DraggableFAB({ onOpenQuickAdd }) {
-   const [isReady, setIsReady] = useState(false);
+   const [initialCoords, setInitialCoords] = useState(null);
    const [isDragging, setIsDragging] = useState(false);
    const pointerDownPos = useRef({ x: 0, y: 0, time: 0 });
    const currentPos = useRef({ x: 0, y: 0, side: "right" });
@@ -18,8 +18,8 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
    const getBounds = useCallback(() => {
       const maxX = Math.max(MARGIN, window.innerWidth - BUTTON_SIZE - MARGIN);
       // Keep within viewport, considering mobile bottom navigation (bottom ~80px) and top header (~70px)
-      const minY = 70;
-      const maxY = Math.max(minY, window.innerHeight - BUTTON_SIZE - 90);
+      const minY = 76;
+      const maxY = Math.max(minY, window.innerHeight - BUTTON_SIZE - 96);
       return { minX: MARGIN, maxX, minY, maxY };
    }, []);
 
@@ -33,7 +33,7 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
       return { x: targetX, y: clampedY, side };
    }, [getBounds]);
 
-   // Initialize position from localStorage or default
+   // Initialize position from localStorage or default bottom-right
    useEffect(() => {
       const bounds = getBounds();
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -44,15 +44,14 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
             const parsed = JSON.parse(saved);
             initialPos = calculateSnap(parsed.x, parsed.y);
          } catch {
-            initialPos = { x: bounds.maxX, y: bounds.maxY - 40, side: "right" };
+            initialPos = { x: bounds.maxX, y: bounds.maxY - 24, side: "right" };
          }
       } else {
-         initialPos = { x: bounds.maxX, y: bounds.maxY - 40, side: "right" };
+         initialPos = { x: bounds.maxX, y: bounds.maxY - 24, side: "right" };
       }
 
       currentPos.current = initialPos;
-      controls.set({ x: initialPos.x, y: initialPos.y });
-      setIsReady(true);
+      setInitialCoords(initialPos);
 
       const handleResize = () => {
          const snap = calculateSnap(currentPos.current.x, currentPos.current.y);
@@ -63,6 +62,12 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
       window.addEventListener("resize", handleResize);
       return () => window.removeEventListener("resize", handleResize);
    }, [getBounds, calculateSnap, controls]);
+
+   useEffect(() => {
+      if (initialCoords) {
+         controls.set({ x: initialCoords.x, y: initialCoords.y });
+      }
+   }, [initialCoords, controls]);
 
    // Pointer Down (Mouse & Touch)
    const handlePointerDown = (e) => {
@@ -157,7 +162,7 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
       setTimeout(() => setIsDragging(false), 50);
    };
 
-   if (!isReady) return null;
+   if (!initialCoords) return null;
 
    return (
       <div
@@ -166,6 +171,7 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
       >
          <motion.button
             ref={buttonRef}
+            initial={{ x: initialCoords.x, y: initialCoords.y }}
             animate={controls}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}

@@ -222,32 +222,32 @@ export default function HistoryPage() {
                </div>
 
                {/* Banner Header Riwayat */}
-               <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-8 shadow-xs relative overflow-hidden">
+               <div className="ledger-card rounded-2xl p-6 sm:p-7 relative overflow-hidden">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                      <div className="flex items-center gap-3.5">
-                        <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-                           <Archive size={24} className="stroke-[2.2]" />
+                        <div className="w-11 h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
+                           <Archive size={20} className="stroke-[2]" />
                         </div>
                         <div>
-                           <div className="flex items-center gap-2 flex-wrap">
-                              <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--color-ink)]">
-                                 Riwayat & Arsip Bulanan
+                           <div className="flex items-center gap-2.5 flex-wrap">
+                              <h1 className="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-[-0.025em]">
+                                 Riwayat & arsip bulanan
                               </h1>
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                                 {historyList.length} Periode
+                              <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-medium bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
+                                 {historyList.length} periode
                               </span>
                            </div>
-                           <p className="text-xs text-[var(--color-ink-muted)] mt-0.5">
-                              Rekapitulasi total pengeluaran per bulan yang telah ditutup dan diarsipkan
+                           <p className="text-sm text-[var(--color-ink-muted)] mt-1">
+                              Rekapitulasi total pengeluaran per bulan yang telah diarsipkan
                            </p>
                         </div>
                      </div>
 
                      <div className="sm:text-right pt-3 sm:pt-0 border-t sm:border-t-0 border-[var(--color-border)]">
-                        <span className="text-[11px] font-medium text-[var(--color-ink-muted)] block">
-                           Total Terarsip:
+                        <span className="text-xs font-medium text-[var(--color-ink-muted)] block">
+                           Total terarsip
                         </span>
-                        <span className="text-lg sm:text-2xl font-extrabold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+                        <span className="text-xl sm:text-2xl font-semibold font-mono tabular-nums text-[var(--color-accent)]">
                            Rp {Number(grandTotal).toLocaleString("id-ID")}
                         </span>
                      </div>

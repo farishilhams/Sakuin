@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
     <linearGradient id="sakuinGrad" x1="6" y1="58" x2="58" y2="6" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#059669" />
-      <stop offset="55%" stop-color="#10B981" />
-      <stop offset="100%" stop-color="#14B8A6" />
+      <stop offset="0%" stop-color="#073B40" />
+      <stop offset="60%" stop-color="#0A5C64" />
+      <stop offset="100%" stop-color="#137D85" />
     </linearGradient>
   </defs>
 

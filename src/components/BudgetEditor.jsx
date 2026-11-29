@@ -72,23 +72,23 @@ const BudgetEditor = ({
    }
 
    return (
-      <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 shadow-xs flex flex-col justify-between transition-colors">
+      <div className="ledger-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-colors">
          <div>
-            <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-[var(--color-border)]">
-               <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-                  <PieChart size={20} className="stroke-[2.2]" />
+            <div className="flex items-center gap-3 pb-4 mb-5 border-b border-[var(--color-border)]">
+               <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
+                  <PieChart size={17} className="stroke-[2]" />
                </div>
                <div>
-                  <h2 className="font-bold text-base sm:text-lg text-[var(--color-ink)] leading-tight">
-                     Budget per Kategori
+                  <h2 className="font-semibold text-base text-[var(--color-ink)] leading-tight tracking-[-0.015em]">
+                     Amplop budget 6 kategori
                   </h2>
-                  <p className="text-xs text-[var(--color-ink-muted)]">
-                     Kelola alokasi batas pengeluaran untuk setiap pos belanja
+                  <p className="text-xs text-[var(--color-ink-muted)] mt-0.5">
+                     Atur batas belanja per kategori sesuai plafon pemasukan
                   </p>
                </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3.5">
                {editBudgets.map((item) => {
                   const spending =
                      item.category === "Makanan"

@@ -121,29 +121,37 @@ const DashboardWishlist = () => {
    return (
       <div className="flex-1 w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8">
          <div>
-            <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-8 pb-6">
+            <main className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6 pb-6">
+               {/* Editorial Wishlist Masthead */}
+               <section className="ledger-card rounded-2xl p-5 sm:px-7 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                     <h1 className="font-semibold text-2xl sm:text-[28px] text-[var(--color-ink)] tracking-[-0.03em]">
+                        Target wishlist & rencana belanja
+                     </h1>
+                     <p className="text-sm text-[var(--color-ink-muted)] mt-1">
+                        Catat barang impian dan pantau total dana yang perlu dipersiapkan.
+                     </p>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                     {isLoadingDelete && (
+                        <LoadingIndicatorWishlist message="Menghapus item..." />
+                     )}
+                     <AddWishlistButton onClick={handleAdd} />
+                  </div>
+               </section>
+
                {/* Stats Cards Row */}
-               <div className="flex flex-col sm:flex-row gap-6">
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                   <WishlistStatsCard
-                     number="1"
-                     title="Total Item Wishlist"
+                     title="Total item wishlist"
                      value={totalItem}
                   />
 
                   <WishlistStatsCard
-                     number="2"
-                     title="Total Estimasi Biaya"
+                     title="Total estimasi biaya"
                      value={totalPrice}
                      isPrice={true}
                   />
-               </div>
-
-               {/* Add Button & Status */}
-               <div className="flex items-center justify-between">
-                  <AddWishlistButton onClick={handleAdd} />
-                  {isLoadingDelete && (
-                     <LoadingIndicatorWishlist message="Menghapus item..." />
-                  )}
                </div>
 
                {/* Wishlist Main Section */}
@@ -168,11 +176,11 @@ const DashboardWishlist = () => {
          <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-5 mt-12 mb-0 transition-colors">
             <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--color-ink-muted)]">
                <div className="flex items-center gap-2 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-                  <span>Sakuin — Target Wishlist & Tabungan Cerdas</span>
+                  <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] inline-block" />
+                  <span>Sakuin — Perencanaan wishlist & tabungan terukur</span>
                </div>
-               <div className="text-[11px]">
-                  © {new Date().getFullYear()} Sakuin. Hak Cipta Dilindungi.
+               <div className="font-mono text-[12px]">
+                  © {new Date().getFullYear()} Sakuin
                </div>
             </div>
          </footer>

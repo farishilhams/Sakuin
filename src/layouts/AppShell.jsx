@@ -24,7 +24,7 @@ export default function AppShell() {
    };
 
    return (
-      <div className="min-h-[100dvh] w-full relative flex flex-col bg-[var(--color-bg)] text-[var(--color-ink)] selection:bg-emerald-500 selection:text-white">
+      <div className="min-h-[100dvh] w-full relative flex flex-col bg-[var(--color-bg)] text-[var(--color-ink)] selection:bg-[var(--color-accent)] selection:text-white">
          {/* Persistent Top Navigation Bar - Never unmounts or jumps across route changes */}
          <Header onOpenScanner={() => setShowScanner(true)} />
 
@@ -37,7 +37,12 @@ export default function AppShell() {
                animate="animate"
                className="w-full flex-1 flex flex-col"
             >
-               <Outlet />
+               <Outlet
+                  context={{
+                     openQuickAdd: () => setShowQuickAdd(true),
+                     openScanner: () => setShowScanner(true),
+                  }}
+               />
             </motion.div>
          </div>
 

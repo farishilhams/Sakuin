@@ -1,15 +1,16 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import TransactionTable from "../components/TransactionTable";
 import BudgetEditor from "../components/BudgetEditor";
 import HistoryModal from "../components/HistoryModal";
 import MonthlyIncomeCard from "../components/MonthlyIncomeCard";
 import HistoryButtons from "../components/HistoryButtons";
+import SpendingInsightPanel from "../components/SpendingInsightPanel";
 import api from "../utils/api";
 import WelcomeMessage from "../components/WelcomeMessage";
 import toast from "react-hot-toast";
 import StatsCardKeuangan from "../components/StatsCardKeuangan";
-import { setupScrollReveal } from "../utils/gsapAnimations";
 import { getCache, setCache, getStoredUserId } from "../utils/cacheHelper";
 
 const EMPTY_SPENDING = {
@@ -58,7 +59,7 @@ function computeMonthlyMetrics(txList = []) {
 
 const Dashboard = () => {
    const { user } = useContext(AuthContext);
-   const mainRef = useRef(null);
+   const outletContext = useOutletContext() || {};
    const userId = user?._id || user?.id || getStoredUserId();
 
    const [transactions, setTransactions] = useState(
@@ -119,16 +120,6 @@ const Dashboard = () => {
    const [totalIncomeRealtime, setTotalIncomeRealtime] = useState(
       () => computeMonthlyMetrics(getCache("dashboard", userId)?.transactions || []).incomeTotal
    );
-
-   useEffect(() => {
-      if (isLoading || !user) return;
-      return setupScrollReveal(mainRef.current, "[data-gsap-reveal]", {
-         y: 22,
-         duration: 0.55,
-         stagger: 0.08,
-         start: "top 92%",
-      });
-   }, [isLoading, user]);
 
    const handleHistoryDeleted = () => {
       setTimeout(() => {
@@ -224,20 +215,33 @@ const Dashboard = () => {
    if (!effectiveUser) {
       return (
          <div className="min-h-[100dvh] w-full flex flex-col items-center justify-center bg-transparent py-20 text-[var(--color-ink-muted)]">
-            <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mb-3" />
+            <div className="w-8 h-8 border-2 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin mb-3" />
             <span className="text-xs font-medium">Memuat data akun...</span>
          </div>
       );
    }
 
+   const totalSpendingAmount = Object.values(actualSpending || {}).reduce(
+      (sum, val) => sum + (val || 0),
+      0
+   );
+   const incomeAmount = monthlyIncome?.amount || 0;
+   const remainingBalanceAmount = incomeAmount - totalSpendingAmount;
+
    return (
       <div className="flex-1 w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8">
          <div>
-            <main ref={mainRef} className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
-               {/* Welcome Banner */}
-               <WelcomeMessage user={effectiveUser} />
+            <main className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6 sm:space-y-7">
+               {/* Editorial Financial Masthead */}
+               <WelcomeMessage
+                  user={effectiveUser}
+                  onOpenQuickAdd={outletContext.openQuickAdd}
+                  onOpenScanner={outletContext.openScanner}
+                  monthlyIncomeAmount={incomeAmount}
+                  remainingBalance={remainingBalanceAmount}
+               />
 
-               {/* Stats Cards (#1, #2, #3) */}
+               {/* Asymmetric Bento Overview (Focal Balance + Companion KPIs) */}
                <StatsCardKeuangan
                   budgets={budgets}
                   actualSpending={actualSpending}
@@ -246,16 +250,15 @@ const Dashboard = () => {
                   isLoading={isLoading}
                />
 
-               {/* Pemasukan & Budget Grid */}
-               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-                  <div data-gsap-reveal>
+               {/* Two-Column Editorial Ledger Cockpit */}
+               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  {/* Left Sidebar (5 cols): Capital Plafon, Budget Envelopes, Archive */}
+                  <div className="lg:col-span-5 space-y-6">
                      <MonthlyIncomeCard
                         monthlyIncome={monthlyIncome}
                         setMonthlyIncome={setMonthlyIncome}
                      />
-                  </div>
 
-                  <div data-gsap-reveal>
                      <BudgetEditor
                         budgets={budgets}
                         setBudgets={setBudgets}
@@ -263,26 +266,28 @@ const Dashboard = () => {
                         monthlyIncome={monthlyIncome}
                         isLoadingEditor={isLoading}
                      />
+
+                     <HistoryButtons
+                        onOpenHistoryModal={() => setShowHistoryModal(true)}
+                        isLoadingPengeluaran={isLoadingPengeluaran}
+                        setIsLoadingPengeluaran={setIsLoadingPengeluaran}
+                        historyUpdated={historyUpdateCounter}
+                     />
                   </div>
-               </div>
 
-               {/* History Archive Action Strip */}
-               <div data-gsap-reveal>
-                  <HistoryButtons
-                     onOpenHistoryModal={() => setShowHistoryModal(true)}
-                     isLoadingPengeluaran={isLoadingPengeluaran}
-                     setIsLoadingPengeluaran={setIsLoadingPengeluaran}
-                     historyUpdated={historyUpdateCounter}
-                  />
-               </div>
+                  {/* Right Workspace (7 cols): Spending Analytics + Transaction Journal */}
+                  <div className="lg:col-span-7 space-y-6">
+                     <SpendingInsightPanel
+                        transactions={transactions}
+                        isLoading={isLoading}
+                     />
 
-               {/* Transaction Journal Table */}
-               <div data-gsap-reveal>
-                  <TransactionTable
-                     isLoadingTransactions={isLoading}
-                     transactions={transactions}
-                     setTransactions={setTransactions}
-                  />
+                     <TransactionTable
+                        isLoadingTransactions={isLoading}
+                        transactions={transactions}
+                        setTransactions={setTransactions}
+                     />
+                  </div>
                </div>
             </main>
          </div>
@@ -295,17 +300,15 @@ const Dashboard = () => {
             />
          )}
 
-
-
          {/* Footer */}
          <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-5 mt-12 mb-0 transition-colors">
             <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--color-ink-muted)]">
                <div className="flex items-center gap-2 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-                  <span>Sakuin — Kelola Uang Saku & Anggaran Cerdas</span>
+                  <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] inline-block" />
+                  <span>Sakuin — Pencatatan arus kas & amplop anggaran</span>
                </div>
-               <div className="text-[11px]">
-                  © {new Date().getFullYear()} Sakuin. Hak Cipta Dilindungi.
+               <div className="font-mono text-[12px]">
+                  © {new Date().getFullYear()} Sakuin
                </div>
             </div>
          </footer>

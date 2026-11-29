@@ -343,7 +343,7 @@ export default function ProfilePage() {
                </div>
 
                {/* Profile Hero Card */}
-               <div data-gsap-reveal className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-8 shadow-xs relative overflow-hidden">
+               <div data-gsap-reveal className="ledger-card rounded-2xl p-6 sm:p-7 relative overflow-hidden">
                   <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
                      {/* Avatar container with instant camera trigger */}
                      <div className="relative group shrink-0">
@@ -383,11 +383,11 @@ export default function ProfilePage() {
                      {/* Info */}
                      <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
-                           <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--color-ink)] truncate">
+                           <h1 className="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-[-0.025em] truncate">
                               {profileData.name || "Pengguna Sakuin"}
                            </h1>
-                           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                              {user?.provider === "google" ? "Google Akun" : "Akun Terverifikasi"}
+                           <span className="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
+                              {user?.provider === "google" ? "Akun Google" : "Terverifikasi"}
                            </span>
                         </div>
 
@@ -396,9 +396,9 @@ export default function ProfilePage() {
                            <span className="truncate">{profileData.email}</span>
                         </p>
 
-                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-[11px] text-[var(--color-ink-muted)] pt-2 border-t border-[var(--color-border)]">
+                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs text-[var(--color-ink-muted)] pt-2 border-t border-[var(--color-border)]">
                            <span className="flex items-center gap-1.5">
-                              <Calendar size={13} className="text-emerald-500" />
+                              <Calendar size={13} className="text-[var(--color-accent)]" />
                               <span>
                                  Bergabung:{" "}
                                  {user?.createdAt
@@ -429,13 +429,13 @@ export default function ProfilePage() {
                {/* Split Columns: Edit Profile & Change Password */}
                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Card 1: Form Edit Profil */}
-                  <div data-gsap-reveal className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-7 shadow-xs">
+                  <div data-gsap-reveal className="ledger-card rounded-2xl p-6 sm:p-7">
                      <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-[var(--color-border)]">
-                        <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-                           <User size={20} className="stroke-[2.2]" />
+                        <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
+                           <User size={18} className="stroke-[2]" />
                         </div>
                         <div>
-                           <h2 className="font-bold text-base text-[var(--color-ink)]">
+                           <h2 className="font-semibold text-base text-[var(--color-ink)]">
                               Informasi Akun
                            </h2>
                            <p className="text-xs text-[var(--color-ink-muted)]">

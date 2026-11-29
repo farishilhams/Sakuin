@@ -5,7 +5,6 @@ import ThemeSwitcher from "./ThemeSwitcher";
 import ReceiptScannerModal from "./ReceiptScannerModal";
 import {
    LogOut,
-   Wallet,
    Receipt,
    User,
    ShieldCheck,
@@ -62,7 +61,21 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
 
       updatePillPosition();
       window.addEventListener("resize", updatePillPosition);
-      return () => window.removeEventListener("resize", updatePillPosition);
+
+      let ro = null;
+      if (typeof ResizeObserver !== "undefined" && navContainerRef.current) {
+         ro = new ResizeObserver(updatePillPosition);
+         ro.observe(navContainerRef.current);
+      }
+
+      if (typeof document !== "undefined" && document.fonts?.ready) {
+         document.fonts.ready.then(updatePillPosition).catch(() => {});
+      }
+
+      return () => {
+         window.removeEventListener("resize", updatePillPosition);
+         ro?.disconnect();
+      };
    }, [activeTabKey]);
 
    const handleOpenScanner = () => {
@@ -125,26 +138,30 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                   onClick={() => navigate("/")}
                   className="cursor-pointer flex items-center gap-2.5 select-none"
                >
-                  <div className="w-9 h-9 rounded-xl bg-[var(--color-accent)] flex items-center justify-center text-white">
-                     <Wallet size={18} className="stroke-[2.2]" />
+                  <div className="w-9 h-9 rounded-xl bg-[var(--color-accent)] flex items-center justify-center text-white shrink-0">
+                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" strokeWidth="2" />
+                        <path d="M15 12H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                        <circle cx="15" cy="12" r="1.5" fill="currentColor" />
+                     </svg>
                   </div>
                   <div className="flex flex-col">
                      <span className="font-semibold text-xl sm:text-2xl tracking-[-0.03em] text-[var(--color-ink)] leading-none">
                         Saku<span className="text-[var(--color-accent)]">in</span>
                      </span>
-                     <span className="text-[11px] font-medium text-[var(--color-ink-muted)] mt-0.5">
+                     <span className="text-[11px] font-medium text-[var(--color-ink-muted)] mt-0.5 hidden min-[420px]:block whitespace-nowrap">
                         Pengelola uang saku
                      </span>
                   </div>
                </motion.div>
 
-               {/* Desktop Navigation Links (Client-Side NavLinks) */}
-               <nav className="hidden md:flex items-center gap-2">
+               {/* Desktop Navigation Links — Architectural Underline Indicator */}
+               <nav className="hidden md:flex items-center gap-4">
                   <div
                      ref={navContainerRef}
-                     className="relative flex items-center bg-[var(--color-surface)] p-1 rounded-2xl border border-[var(--color-border)] shadow-xs"
+                     className="relative flex items-center gap-1 border-b border-[var(--color-border)]"
                   >
-                     {/* Horizontal-only Sliding Pill (tidak pernah melompat vertikal saat scroll reset) */}
+                     {/* Horizontal-only Crisp 2px Underline Indicator */}
                      <motion.div
                         aria-hidden="true"
                         initial={false}
@@ -154,11 +171,10 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                            opacity: pillStyle.opacity,
                         }}
                         transition={{
-                           type: "spring",
-                           stiffness: 380,
-                           damping: 32,
+                           duration: 0.24,
+                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="absolute top-1 bottom-1 left-0 bg-emerald-600 rounded-xl shadow-xs pointer-events-none"
+                        className="absolute -bottom-[1px] left-0 h-[2px] bg-[var(--color-accent)] pointer-events-none"
                      />
 
                      {/* Nav Tab: Arus Kas */}
@@ -169,14 +185,14 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                         to="/"
                         end
                         className={({ isActive }) =>
-                           `relative z-10 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
+                           `relative z-10 px-3.5 py-2.5 text-[13px] font-medium transition-colors duration-150 cursor-pointer ${
                               isActive
-                                 ? "text-white"
+                                 ? "text-[var(--color-ink)] font-semibold"
                                  : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
                            }`
                         }
                      >
-                        <span>Arus Kas & Anggaran</span>
+                        <span>Arus kas & anggaran</span>
                      </NavLink>
 
                      {/* Nav Tab: Wishlist */}
@@ -186,14 +202,14 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                         }}
                         to="/wishlist"
                         className={({ isActive }) =>
-                           `relative z-10 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
+                           `relative z-10 px-3.5 py-2.5 text-[13px] font-medium transition-colors duration-150 cursor-pointer ${
                               isActive
-                                 ? "text-white"
+                                 ? "text-[var(--color-ink)] font-semibold"
                                  : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
                            }`
                         }
                      >
-                        <span>Target Wishlist</span>
+                        <span>Target wishlist</span>
                      </NavLink>
 
                      {/* Nav Tab: Riwayat & Arsip */}
@@ -203,14 +219,14 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                         }}
                         to="/history"
                         className={() =>
-                           `relative z-10 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
+                           `relative z-10 px-3.5 py-2.5 text-[13px] font-medium transition-colors duration-150 cursor-pointer ${
                               isHistory
-                                 ? "text-white"
+                                 ? "text-[var(--color-ink)] font-semibold"
                                  : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
                            }`
                         }
                      >
-                        <span>Riwayat & Arsip</span>
+                        <span>Riwayat & arsip</span>
                      </NavLink>
                   </div>
 

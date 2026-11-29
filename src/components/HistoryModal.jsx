@@ -137,7 +137,7 @@ const HistoryModal = ({ onClose, onDelete }) => {
                      <span>Memuat data arsip...</span>
                   </div>
                ) : history.length ? (
-                  history.map((item) => {
+                  history.map((item, index) => {
                      const total = calculateTotal(item.totals);
 
                      return (

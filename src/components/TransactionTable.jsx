@@ -242,19 +242,19 @@ const TransactionTable = ({
    }, [currentPage, totalPages]);
 
    return (
-      <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 sm:p-6 shadow-xs transition-colors">
+      <div className="ledger-card rounded-2xl p-5 sm:p-6 transition-colors">
          {/* Top Section */}
          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 border-b border-[var(--color-border)] pb-4">
-            <div className="flex items-center gap-2.5">
-               <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-                  <ReceiptText size={20} className="stroke-[2.2]" />
+            <div className="flex items-center gap-3">
+               <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
+                  <ReceiptText size={17} className="stroke-[2]" />
                </div>
                <div>
-                  <h2 className="font-bold text-base sm:text-lg text-[var(--color-ink)] leading-tight">
-                     Transaksi Pengeluaran
+                  <h2 className="font-semibold text-base text-[var(--color-ink)] leading-tight tracking-[-0.015em]">
+                     Jurnal transaksi
                   </h2>
-                  <p className="text-xs text-[var(--color-ink-muted)]">
-                     Catatan riwayat semua pos belanja dan pengeluaran harian
+                  <p className="text-xs text-[var(--color-ink-muted)] mt-0.5">
+                     Riwayat lengkap pengeluaran dan pemasukan harian
                   </p>
                </div>
             </div>
@@ -271,19 +271,18 @@ const TransactionTable = ({
                   filteredTransactions={filteredTransactions}
                />
 
-               <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+               <button
+                  type="button"
                   onClick={() => {
                      setEditData(null);
                      setShowModal(true);
                   }}
                   disabled={isLoadingTransactions}
-                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs tracking-wide shadow-xs disabled:opacity-50 transition-colors flex items-center justify-center gap-1.5 flex-1 sm:flex-initial cursor-pointer"
+                  className="btn-tactile min-h-[40px] px-4 py-2 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white font-medium text-xs sm:text-sm disabled:opacity-50 flex items-center justify-center gap-1.5 flex-1 sm:flex-initial cursor-pointer"
                >
-                  <Plus size={15} className="stroke-[2.5]" />
-                  <span>Tambah Transaksi</span>
-               </motion.button>
+                  <Plus size={15} className="stroke-[2.2]" />
+                  <span>Tambah transaksi</span>
+               </button>
             </div>
          </div>
 

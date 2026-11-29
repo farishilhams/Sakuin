@@ -8,19 +8,28 @@
 }
 
 :root {
-   /* taste-skill Clean Fintech — Light Mode (Paper Neutral) */
-   --color-bg: #f6f7f6;
+   /* taste-skill Editorial Fintech — Light Mode ("Alabaster Paper & Petrol Teal") */
+   --color-bg: #f4f5f2;
    --color-surface: #ffffff;
-   --color-surface-subtle: #eef1ef;
-   --color-ink: #11181c;
-   --color-ink-muted: #5b6661;
-   --color-border: rgba(17, 24, 28, 0.09);
-   --color-accent: #059669;
-   --color-accent-hover: #047857;
-   --color-danger: #dc2626;
-   --color-warning: #d97706;
+   --color-surface-subtle: #eaece7;
+   --color-surface-hover: #e5e8e2;
+   --color-ink: #0e2428;
+   --color-ink-muted: #53676a;
+   --color-border: rgba(14, 36, 40, 0.09);
+   --color-accent: #0a5c64;
+   --color-accent-hover: #07454b;
+   --color-accent-soft: rgba(10, 92, 100, 0.09);
+   --color-warm: #a8794a;
+   --color-danger: #c83232;
+   --color-warning: #c47612;
 
-   /* taste-skill Rhythm & Radius Tokens */
+   /* taste-skill Lit Panel Ground (Cards.css radial warmth) */
+   --panel-lit-bg: #ebe9e1;
+   --panel-lit-tint: rgba(168, 121, 74, 0.16);
+   --panel-lit-highlight: rgba(10, 92, 100, 0.08);
+   --card-inner-hi: rgba(255, 255, 255, 0.7);
+
+   /* Rhythm, Radius & Motion Curves */
    --r-lg: 16px;
    --r-md: 12px;
    --r-btn: 10px;
@@ -29,17 +38,25 @@
 }
 
 .dark {
-   /* taste-skill Clean Fintech — Dark Mode (Obsidian Slate) */
-   --color-bg: #0b0e11;
-   --color-surface: #13181e;
-   --color-surface-subtle: #1a2028;
-   --color-ink: #f0f4f3;
-   --color-ink-muted: #8c9b96;
-   --color-border: rgba(240, 244, 243, 0.09);
-   --color-accent: #10b981;
-   --color-accent-hover: #059669;
-   --color-danger: #f87171;
-   --color-warning: #fbbf24;
+   /* taste-skill Editorial Fintech — Dark Mode ("Obsidian Charcoal & Sage Mint") */
+   --color-bg: #0f1111;
+   --color-surface: #171a1a;
+   --color-surface-subtle: #1f2424;
+   --color-surface-hover: #222727;
+   --color-ink: #f1f3f0;
+   --color-ink-muted: #919994;
+   --color-border: rgba(241, 243, 240, 0.09);
+   --color-accent: #4db693;
+   --color-accent-hover: #3ca17f;
+   --color-accent-soft: rgba(77, 182, 147, 0.14);
+   --color-warm: #c9a45a;
+   --color-danger: #f06a6a;
+   --color-warning: #e5a94c;
+
+   --panel-lit-bg: #1c2120;
+   --panel-lit-tint: rgba(77, 182, 147, 0.14);
+   --panel-lit-highlight: rgba(201, 164, 90, 0.1);
+   --card-inner-hi: rgba(255, 255, 255, 0.05);
 }
 
 @layer base {
@@ -61,19 +78,16 @@
       transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui);
    }
 
-   /* Monospace tabular alignment for financial figures */
    .font-mono,
    .tabular-nums {
       font-variant-numeric: tabular-nums;
    }
 
-   /* Accessible, zero-delay focus ring */
    :focus-visible {
       outline: 2px solid var(--color-accent);
       outline-offset: 2px;
    }
 
-   /* Prevent iOS Safari zoom on input focus */
    @media (max-width: 639px) {
       input,
       select,
@@ -107,11 +121,29 @@ html.lenis body {
    box-shadow: inset 0 -1px 0 0 var(--color-border);
 }
 
-/* Subtle interactive press micro-motion */
+/* Editorial card top inner edge + 1px hairline */
+.ledger-card {
+   background-color: var(--color-surface);
+   border: 1px solid var(--color-border);
+   box-shadow: inset 0 1px 0 var(--card-inner-hi);
+}
+
+/* taste-skill Lit Focal Balance Panel */
+.panel-lit {
+   background-color: var(--panel-lit-bg);
+   background-image:
+      radial-gradient(80% 100% at 95% 0%, var(--panel-lit-highlight), transparent 65%),
+      radial-gradient(65% 85% at 8% 100%, var(--panel-lit-tint), transparent 70%);
+   border: 1px solid var(--color-border);
+   box-shadow: inset 0 1px 0 var(--card-inner-hi);
+}
+
+/* Crisp tactile button hover/press step */
 .btn-tactile {
    transition:
       background-color 150ms var(--ease-ui),
       border-color 150ms var(--ease-ui),
+      color 150ms var(--ease-ui),
       transform 120ms var(--ease-ui);
 }
 
@@ -136,7 +168,6 @@ html.lenis body {
    }
 }
 
-/* Custom calm scrollbar */
 ::-webkit-scrollbar {
    width: 8px;
    height: 8px;

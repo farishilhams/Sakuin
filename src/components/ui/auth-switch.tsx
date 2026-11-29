@@ -209,30 +209,30 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
    };
 
    return (
-      <div className="w-full min-h-[100dvh] flex flex-col justify-center items-center bg-slate-950 font-sans select-none overflow-x-hidden">
+      <div className="w-full min-h-[100dvh] flex flex-col justify-center items-center bg-[#0F1111] font-sans select-none overflow-x-hidden">
          {/* ========================================================================= */}
          {/* 1. MOBILE & TABLET LAYOUT (< 1024px) - Fluid, Scrollable, No Letterboxing */}
          {/* ========================================================================= */}
          <div className="w-full min-h-[100dvh] flex lg:hidden flex-col justify-center items-center px-4 py-8 pb-14 overflow-y-auto">
-            <div className="w-full max-w-md mx-auto bg-slate-900 border border-slate-800/90 rounded-2xl p-5 sm:p-7 shadow-2xl">
+            <div className="w-full max-w-md mx-auto bg-[#171A1A] border border-white/10 rounded-2xl p-5 sm:p-7 shadow-2xl">
                {/* Brand Header */}
                <div className="flex items-center justify-center gap-2.5 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                  <div className="w-10 h-10 rounded-xl bg-[#0A5C64] flex items-center justify-center text-white">
                      <Wallet size={20} className="stroke-[2.2]" />
                   </div>
                   <span className="font-extrabold text-2xl tracking-tight text-white">
-                     Saku<span className="text-emerald-400">in</span>
+                     Saku<span className="text-[#4DB693]">in</span>
                   </span>
                </div>
 
                {/* Tab Switcher: Balanced Grid 2 Columns */}
-               <div className="grid grid-cols-2 p-1 w-full rounded-xl bg-slate-950 border border-slate-800 mb-5">
+               <div className="grid grid-cols-2 p-1 w-full rounded-xl bg-[#0F1111] border border-white/10 mb-5">
                   <button
                      type="button"
                      onClick={() => handleToggleMode(false)}
                      className={`w-full py-2.5 text-center text-sm font-semibold transition-all rounded-lg cursor-pointer ${
                         !isSignUp
-                           ? "bg-emerald-600 text-white shadow-sm"
+                           ? "bg-[#0A5C64] text-white shadow-sm"
                            : "text-slate-400 hover:text-white"
                      }`}
                   >
@@ -243,7 +243,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                      onClick={() => handleToggleMode(true)}
                      className={`w-full py-2.5 text-center text-sm font-semibold transition-all rounded-lg cursor-pointer ${
                         isSignUp
-                           ? "bg-emerald-600 text-white shadow-sm"
+                           ? "bg-[#0A5C64] text-white shadow-sm"
                            : "text-slate-400 hover:text-white"
                      }`}
                   >
@@ -271,7 +271,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                   {/* Name field: only on sign-up */}
                   {isSignUp && (
                      <div className="relative w-full">
-                        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none">
+                        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4DB693] pointer-events-none">
                            <User size={18} className="stroke-[2.2]" />
                         </div>
                         <input
@@ -280,7 +280,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                            value={signUpData.name}
                            onChange={handleSignUpChange}
                            placeholder="Masukkan nama lengkap"
-                           className="w-full h-12 bg-slate-950/80 border border-slate-800 text-white rounded-xl pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all placeholder:text-slate-500"
+                           className="w-full h-12 bg-[#0F1111] border border-white/10 text-white rounded-xl pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#4DB693]/30 focus:border-[#4DB693] transition-all placeholder:text-slate-500"
                         />
                         {signUpErrors.name && (
                            <p className="text-[11px] text-rose-400 font-medium mt-1 ml-1">
@@ -292,7 +292,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
 
                   {/* Email Field */}
                   <div className="relative w-full">
-                     <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none">
+                     <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4DB693] pointer-events-none">
                         <Mail size={18} className="stroke-[2.2]" />
                      </div>
                      <input
@@ -303,7 +303,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                            isSignUp ? handleSignUpChange : handleSignInChange
                         }
                         placeholder="Masukkan alamat email"
-                        className="w-full h-12 bg-slate-950/80 border border-slate-800 text-white rounded-xl pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all placeholder:text-slate-500"
+                        className="w-full h-12 bg-[#0F1111] border border-white/10 text-white rounded-xl pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#4DB693]/30 focus:border-[#4DB693] transition-all placeholder:text-slate-500"
                      />
                      {(isSignUp ? signUpErrors.email : signInErrors.email) && (
                         <p className="text-[11px] text-rose-400 font-medium mt-1 ml-1">
@@ -316,7 +316,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
 
                   {/* Password Field */}
                   <div className="relative w-full">
-                     <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none">
+                     <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4DB693] pointer-events-none">
                         <Lock size={18} className="stroke-[2.2]" />
                      </div>
                      <input
@@ -339,7 +339,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                            isSignUp ? handleSignUpChange : handleSignInChange
                         }
                         placeholder="Masukkan kata sandi"
-                        className="w-full h-12 bg-slate-950/80 border border-slate-800 text-white rounded-xl pl-11 pr-11 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all placeholder:text-slate-500"
+                        className="w-full h-12 bg-[#0F1111] border border-white/10 text-white rounded-xl pl-11 pr-11 text-sm focus:outline-none focus:ring-2 focus:ring-[#4DB693]/30 focus:border-[#4DB693] transition-all placeholder:text-slate-500"
                      />
                      <button
                         type="button"
@@ -371,7 +371,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                   {/* Confirm Password field: only on sign-up */}
                   {isSignUp && (
                      <div className="relative w-full">
-                        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none">
+                        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4DB693] pointer-events-none">
                            <Lock size={18} className="stroke-[2.2]" />
                         </div>
                         <input
@@ -380,7 +380,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                            value={signUpData.confirmPassword}
                            onChange={handleSignUpChange}
                            placeholder="Masukkan konfirmasi kata sandi"
-                           className="w-full h-12 bg-slate-950/80 border border-slate-800 text-white rounded-xl pl-11 pr-11 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all placeholder:text-slate-500"
+                           className="w-full h-12 bg-[#0F1111] border border-white/10 text-white rounded-xl pl-11 pr-11 text-sm focus:outline-none focus:ring-2 focus:ring-[#4DB693]/30 focus:border-[#4DB693] transition-all placeholder:text-slate-500"
                         />
                         <button
                            type="button"
@@ -410,7 +410,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         <button
                            type="button"
                            onClick={() => navigate("/forgot-password")}
-                           className="text-xs font-semibold text-emerald-400 hover:underline cursor-pointer"
+                           className="text-xs font-semibold text-[#4DB693] hover:underline cursor-pointer"
                         >
                            Lupa Kata Sandi?
                         </button>
@@ -421,7 +421,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                   <button
                      type="submit"
                      disabled={isSubmitting}
-                     className="w-full h-12 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm tracking-wide shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-50 mt-1"
+                     className="w-full h-12 rounded-xl bg-[#0A5C64] hover:bg-[#07454B] text-white font-semibold text-sm tracking-wide  transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-50 mt-1"
                   >
                      {isSubmitting ? (
                         <>
@@ -443,9 +443,9 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                   {/* Divider ATAU */}
                   <div className="relative w-full my-4 text-center">
                      <div className="absolute inset-0 flex items-center">
-                        <div className="w-full border-t border-slate-800" />
+                        <div className="w-full border-t border-white/10" />
                      </div>
-                     <span className="relative bg-slate-900 px-3 text-[11px] font-semibold text-slate-400">
+                     <span className="relative bg-[#171A1A] px-3 text-[11px] font-semibold text-slate-400">
                         ATAU
                      </span>
                   </div>
@@ -455,13 +455,13 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                      type="button"
                      onClick={loginWithGoogle}
                      disabled={googleLoginLoading}
-                     className="w-full h-12 rounded-xl border border-slate-800 bg-slate-950/80 hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-colors flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
+                     className="w-full h-12 rounded-xl border border-white/10 bg-[#0F1111] hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-colors flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
                   >
                      {googleLoginLoading ? (
                         <>
                            <Loader2
                               size={16}
-                              className="animate-spin text-emerald-400"
+                              className="animate-spin text-[#4DB693]"
                            />
                            <span>Menghubungkan Google...</span>
                         </>
@@ -506,7 +506,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         <button
                            type="button"
                            onClick={() => handleToggleMode(!isSignUp)}
-                           className="font-semibold text-emerald-400 hover:underline cursor-pointer ml-1"
+                           className="font-semibold text-[#4DB693] hover:underline cursor-pointer ml-1"
                         >
                            {isSignUp ? "Masuk ke Akun" : "Daftar Sekarang"}
                         </button>
@@ -519,18 +519,18 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
          {/* ========================================================================= */}
          {/* 2. DESKTOP SLIDING LAYOUT (>= 1024px) - Clean Two-Half Sliding Animation */}
          {/* ========================================================================= */}
-         <div className="hidden lg:flex w-full max-w-[1020px] min-h-[640px] bg-slate-900 border border-slate-800 rounded-3xl relative overflow-hidden shadow-2xl my-8">
+         <div className="hidden lg:flex w-full max-w-[1020px] min-h-[640px] bg-[#171A1A] border border-white/10 rounded-3xl relative overflow-hidden shadow-2xl my-8">
             {/* Left Column (50% width) */}
             <div className="w-1/2 min-h-[640px] flex items-center justify-center p-10 z-10">
                {isSignUp ? (
                   /* When isSignUp is true, Left Column hosts the SIGN UP FORM */
                   <div className="w-full max-w-[360px]">
                      <div className="flex items-center gap-2 mb-4">
-                        <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                        <div className="w-9 h-9 rounded-xl bg-[#0A5C64] flex items-center justify-center text-white">
                            <Wallet size={18} className="stroke-[2.2]" />
                         </div>
                         <span className="font-extrabold text-2xl tracking-tight text-white">
-                           Saku<span className="text-emerald-400">in</span>
+                           Saku<span className="text-[#4DB693]">in</span>
                         </span>
                      </div>
                      <h2 className="text-2xl font-bold text-white tracking-tight mb-1">
@@ -543,7 +543,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         <div className="relative">
                            <User
                               size={17}
-                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none"
+                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4DB693] pointer-events-none"
                            />
                            <input
                               type="text"
@@ -551,7 +551,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                               value={signUpData.name}
                               onChange={handleSignUpChange}
                               placeholder="Masukkan nama lengkap"
-                              className="w-full h-11 bg-slate-950 border border-slate-800 text-white rounded-xl pl-10 pr-4 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+                              className="w-full h-11 bg-[#0F1111] border border-white/10 text-white rounded-xl pl-10 pr-4 text-xs focus:outline-none focus:ring-2 focus:ring-[#4DB693]/30 focus:border-[#4DB693]"
                            />
                            {signUpErrors.name && (
                               <p className="text-[11px] text-rose-400 mt-1">
@@ -562,7 +562,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         <div className="relative">
                            <Mail
                               size={17}
-                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none"
+                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4DB693] pointer-events-none"
                            />
                            <input
                               type="email"
@@ -570,7 +570,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                               value={signUpData.email}
                               onChange={handleSignUpChange}
                               placeholder="Masukkan alamat email"
-                              className="w-full h-11 bg-slate-950 border border-slate-800 text-white rounded-xl pl-10 pr-4 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+                              className="w-full h-11 bg-[#0F1111] border border-white/10 text-white rounded-xl pl-10 pr-4 text-xs focus:outline-none focus:ring-2 focus:ring-[#4DB693]/30 focus:border-[#4DB693]"
                            />
                            {signUpErrors.email && (
                               <p className="text-[11px] text-rose-400 mt-1">
@@ -581,7 +581,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         <div className="relative">
                            <Lock
                               size={17}
-                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none"
+                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4DB693] pointer-events-none"
                            />
                            <input
                               type={showSignUpPassword ? "text" : "password"}
@@ -589,7 +589,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                               value={signUpData.password}
                               onChange={handleSignUpChange}
                               placeholder="Masukkan kata sandi"
-                              className="w-full h-11 bg-slate-950 border border-slate-800 text-white rounded-xl pl-10 pr-10 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+                              className="w-full h-11 bg-[#0F1111] border border-white/10 text-white rounded-xl pl-10 pr-10 text-xs focus:outline-none focus:ring-2 focus:ring-[#4DB693]/30 focus:border-[#4DB693]"
                            />
                            <button
                               type="button"
@@ -607,7 +607,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         <div className="relative">
                            <Lock
                               size={17}
-                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none"
+                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4DB693] pointer-events-none"
                            />
                            <input
                               type={
@@ -617,7 +617,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                               value={signUpData.confirmPassword}
                               onChange={handleSignUpChange}
                               placeholder="Masukkan konfirmasi kata sandi"
-                              className="w-full h-11 bg-slate-950 border border-slate-800 text-white rounded-xl pl-10 pr-10 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+                              className="w-full h-11 bg-[#0F1111] border border-white/10 text-white rounded-xl pl-10 pr-10 text-xs focus:outline-none focus:ring-2 focus:ring-[#4DB693]/30 focus:border-[#4DB693]"
                            />
                            <button
                               type="button"
@@ -641,7 +641,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         <button
                            type="submit"
                            disabled={isSubmitting}
-                           className="w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+                           className="w-full h-11 rounded-xl bg-[#0A5C64] hover:bg-[#07454B] text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
                         >
                            {isSubmitting ? (
                               <Loader2 size={16} className="animate-spin" />
@@ -656,7 +656,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                            type="button"
                            onClick={loginWithGoogle}
                            disabled={googleLoginLoading}
-                           className="w-full h-11 rounded-xl border border-slate-800 bg-slate-950 hover:bg-slate-800 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                           className="w-full h-11 rounded-xl border border-white/10 bg-[#0F1111] hover:bg-slate-800 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                         >
                            <span>Daftar dengan Google</span>
                         </button>
@@ -671,7 +671,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                      <h3 className="text-3xl font-extrabold tracking-tight mb-3">
                         Baru di Sakuin?
                      </h3>
-                     <p className="text-xs text-emerald-100/90 leading-relaxed max-w-xs mx-auto mb-6">
+                     <p className="text-xs text-[#D6E7E3] leading-relaxed max-w-xs mx-auto mb-6">
                         Daftarkan akun gratis untuk mengontrol pengeluaran harian, mencegah boncos dengan anggaran amplop, dan merencanakan barang impian dengan tenang.
                      </p>
                      <button
@@ -692,11 +692,11 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                   /* When isSignUp is false, Right Column hosts the SIGN IN FORM */
                   <div className="w-full max-w-[360px]">
                      <div className="flex items-center gap-2 mb-5">
-                        <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                        <div className="w-9 h-9 rounded-xl bg-[#0A5C64] flex items-center justify-center text-white">
                            <Wallet size={18} className="stroke-[2.2]" />
                         </div>
                         <span className="font-extrabold text-2xl tracking-tight text-white">
-                           Saku<span className="text-emerald-400">in</span>
+                           Saku<span className="text-[#4DB693]">in</span>
                         </span>
                      </div>
                      <h2 className="text-2xl font-bold text-white tracking-tight mb-1">
@@ -709,7 +709,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         <div className="relative">
                            <Mail
                               size={17}
-                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none"
+                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4DB693] pointer-events-none"
                            />
                            <input
                               type="email"
@@ -717,7 +717,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                               value={signInData.email}
                               onChange={handleSignInChange}
                               placeholder="Masukkan alamat email"
-                              className="w-full h-12 bg-slate-950 border border-slate-800 text-white rounded-xl pl-11 pr-4 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+                              className="w-full h-12 bg-[#0F1111] border border-white/10 text-white rounded-xl pl-11 pr-4 text-xs focus:outline-none focus:ring-2 focus:ring-[#4DB693]/30 focus:border-[#4DB693]"
                            />
                            {signInErrors.email && (
                               <p className="text-[11px] text-rose-400 mt-1">
@@ -728,7 +728,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         <div className="relative">
                            <Lock
                               size={17}
-                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none"
+                              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4DB693] pointer-events-none"
                            />
                            <input
                               type={showSignInPassword ? "text" : "password"}
@@ -736,7 +736,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                               value={signInData.password}
                               onChange={handleSignInChange}
                               placeholder="Masukkan kata sandi"
-                              className="w-full h-12 bg-slate-950 border border-slate-800 text-white rounded-xl pl-11 pr-11 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+                              className="w-full h-12 bg-[#0F1111] border border-white/10 text-white rounded-xl pl-11 pr-11 text-xs focus:outline-none focus:ring-2 focus:ring-[#4DB693]/30 focus:border-[#4DB693]"
                            />
                            <button
                               type="button"
@@ -755,7 +755,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                            <button
                               type="button"
                               onClick={() => navigate("/forgot-password")}
-                              className="text-xs font-semibold text-emerald-400 hover:underline cursor-pointer"
+                              className="text-xs font-semibold text-[#4DB693] hover:underline cursor-pointer"
                            >
                               Lupa Kata Sandi?
                            </button>
@@ -763,7 +763,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         <button
                            type="submit"
                            disabled={isSubmitting}
-                           className="w-full h-12 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+                           className="w-full h-12 rounded-xl bg-[#0A5C64] hover:bg-[#07454B] text-white font-semibold text-xs tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
                         >
                            {isSubmitting ? (
                               <Loader2 size={16} className="animate-spin" />
@@ -778,7 +778,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                            type="button"
                            onClick={loginWithGoogle}
                            disabled={googleLoginLoading}
-                           className="w-full h-12 rounded-xl border border-slate-800 bg-slate-950 hover:bg-slate-800 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                           className="w-full h-12 rounded-xl border border-white/10 bg-[#0F1111] hover:bg-slate-800 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                         >
                            <span>Masuk dengan Google</span>
                         </button>
@@ -793,7 +793,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                      <h3 className="text-3xl font-extrabold tracking-tight mb-3">
                         Sudah Punya Akun?
                      </h3>
-                     <p className="text-xs text-emerald-100/90 leading-relaxed max-w-xs mx-auto mb-6">
+                     <p className="text-xs text-[#D6E7E3] leading-relaxed max-w-xs mx-auto mb-6">
                         Masuk kembali untuk memantau arus kas, alokasi amplop anggaran, dan ringkasan transaksi terbaru Anda.
                      </p>
                      <button
@@ -810,7 +810,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
 
             {/* Sliding Background Ribbon (Hardware-accelerated) */}
             <div
-               className={`absolute top-0 bottom-0 w-1/2 bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900 transition-transform duration-700 ease-in-out z-0 pointer-events-none ${
+               className={`absolute top-0 bottom-0 w-1/2 bg-[#073B40] border-x border-white/10 transition-transform duration-700 ease-in-out z-0 pointer-events-none ${
                   isSignUp ? "translate-x-full" : "translate-x-0"
                }`}
             />

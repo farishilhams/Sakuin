@@ -31,8 +31,8 @@ export default defineConfig({
             name: "Sakuin — Smart Personal Finance & Quick Expense Tracker",
             short_name: "Sakuin",
             description: "Catat pengeluaran sat-set, alokasikan anggaran bulanan, dan kelola uang saku pribadi secara cerdas.",
-            theme_color: "#10B981",
-            background_color: "#F8FAFC",
+            theme_color: "#0A5C64",
+            background_color: "#F4F5F2",
             display: "standalone",
             orientation: "portrait",
             icons: [

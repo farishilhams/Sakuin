@@ -3,7 +3,6 @@ import api from "../utils/api";
 import toast from "react-hot-toast";
 import TipsPenggunaanAtDashboard from "./TipsPenggunaanAtDashboard";
 import { Check, Coins, Loader2, CalendarDays, Pencil } from "lucide-react";
-import { motion } from "framer-motion";
 
 /**
  * Menghitung label periode aktif: "September 2026"
@@ -72,34 +71,33 @@ const MonthlyIncomeCard = ({ monthlyIncome, setMonthlyIncome }) => {
    };
 
    return (
-      <section className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 shadow-xs flex flex-col justify-between transition-colors">
+      <section className="ledger-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-colors">
          <div>
             {/* Header */}
-            <div className="flex items-start gap-2.5 pb-4 mb-5 border-b border-[var(--color-border)]">
-               <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-ink)] flex items-center justify-center shrink-0">
-                  <Coins size={18} className="stroke-[2]" />
+            <div className="flex items-start gap-3 pb-4 mb-5 border-b border-[var(--color-border)]">
+               <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
+                  <Coins size={17} className="stroke-[2]" />
                </div>
                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                     <h2 className="font-bold text-base sm:text-lg text-[var(--color-ink)] leading-tight">
-                        Pemasukan Bulanan
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                     <h2 className="font-semibold text-base text-[var(--color-ink)] leading-tight tracking-[-0.015em]">
+                        Plafon pemasukan bulanan
                      </h2>
-                     {/* Badge Periode Aktif Dinamis */}
-                     <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full whitespace-nowrap">
-                        <CalendarDays size={10} strokeWidth={2.5} />
-                        Plafon Aktif {activePeriodLabel}
+                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-accent)] bg-[var(--color-accent-soft)] px-2.5 py-0.5 rounded-lg whitespace-nowrap font-mono">
+                        <CalendarDays size={12} strokeWidth={2} />
+                        {activePeriodLabel}
                      </span>
                   </div>
-                  <p className="text-xs text-[var(--color-ink-muted)] mt-0.5">
-                     Atur estimasi dana masuk atau uang saku bulan ini
+                  <p className="text-xs text-[var(--color-ink-muted)] mt-1">
+                     Acuan batas pengeluaran dan alokasi zero-based bulan berjalan
                   </p>
                </div>
             </div>
 
             {/* Input + Button Row */}
-            <div className="flex flex-col sm:flex-row gap-3 items-stretch">
+            <div className="flex flex-col sm:flex-row gap-2.5 items-stretch">
                <div className="relative flex-1">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[var(--color-ink-muted)]">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-semibold text-[var(--color-ink-muted)]">
                      Rp
                   </span>
                   <input
@@ -108,55 +106,64 @@ const MonthlyIncomeCard = ({ monthlyIncome, setMonthlyIncome }) => {
                      value={incomeValue}
                      onChange={(e) => setIncomeValue(e.target.value)}
                      min={0}
-                     className="w-full border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-ink)] rounded-xl py-2.5 pl-10 pr-4 font-mono text-sm sm:text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
+                     className="w-full border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-ink)] rounded-xl py-2.5 pl-10 pr-4 font-mono text-sm sm:text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/25 focus:border-[var(--color-accent)] transition-all"
                   />
                </div>
 
-               <motion.button
-                  whileHover={isDirty ? { scale: 1.02 } : {}}
-                  whileTap={isDirty ? { scale: 0.98 } : {}}
+               <button
+                  type="button"
                   onClick={handleSaveIncome}
                   disabled={!isDirty || isSavingIncome}
-                  className={`btn-tactile min-h-[42px] px-5 py-2.5 rounded-xl font-medium text-xs sm:text-sm flex items-center justify-center gap-2 ${
+                  className={`btn-tactile min-h-[42px] px-4 py-2.5 rounded-xl font-medium text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0 ${
                      isSavingIncome
                         ? "bg-[var(--color-accent)] text-white cursor-wait opacity-80"
                         : isDirty
                         ? "bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white cursor-pointer"
                         : "bg-[var(--color-surface-subtle)] text-[var(--color-ink-muted)] border border-[var(--color-border)] cursor-default"
                   }`}
-                  aria-label={isDirty ? "Perbarui Pemasukan" : "Nilai sudah tersimpan"}
+                  aria-label={isDirty ? "Simpan Pemasukan" : "Nilai sudah tersimpan"}
                >
                   {isSavingIncome ? (
                      <>
-                        <Loader2 size={16} className="animate-spin" />
+                        <Loader2 size={15} className="animate-spin" />
                         <span>Menyimpan...</span>
                      </>
                   ) : isDirty ? (
                      <>
-                        <Pencil size={14} className="stroke-[2.5]" />
-                        <span>Perbarui Pemasukan</span>
+                        <Pencil size={14} className="stroke-[2]" />
+                        <span>Simpan</span>
                      </>
                   ) : (
                      <>
-                        <Check size={16} className="stroke-[2.5]" />
+                        <Check size={15} className="stroke-[2.2]" />
                         <span>Tersimpan</span>
                      </>
                   )}
-               </motion.button>
+               </button>
             </div>
 
-            {/* Microcopy */}
-            <p className="mt-2.5 text-[11px] text-[var(--color-ink-muted)] leading-relaxed">
-               Acuan pemasukan bulanan untuk mengukur batas aman pengeluaran dan rasio tabungan bulan ini.
+            {/* Quick Increment Preset Chips */}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+               <span className="text-xs text-[var(--color-ink-muted)]">Tambah cepat:</span>
+               {[500000, 1000000, 2500000].map((step) => (
+                  <button
+                     key={step}
+                     type="button"
+                     onClick={() => setIncomeValue(String((Number(incomeValue) || 0) + step))}
+                     className="btn-tactile px-2.5 py-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] hover:bg-[var(--color-surface-subtle)] text-xs font-mono font-medium text-[var(--color-ink)] cursor-pointer"
+                  >
+                     +{(step / 1000000 >= 1 ? `${step / 1000000}jt` : `${step / 1000}rb`)}
+                  </button>
+               ))}
                {!isDirty && savedAmount > 0 && (
-                  <span className="ml-1 font-semibold text-emerald-600 dark:text-emerald-400">
-                     Rp {savedAmount.toLocaleString("id-ID")} aktif.
+                  <span className="ml-auto text-xs font-mono font-medium text-[var(--color-accent)]">
+                     Rp {savedAmount.toLocaleString("id-ID")} aktif
                   </span>
                )}
-            </p>
+            </div>
          </div>
 
-         <div className="mt-6 pt-4 border-t border-[var(--color-border)]">
+         <div className="mt-5 pt-4 border-t border-[var(--color-border)]">
             <TipsPenggunaanAtDashboard />
          </div>
       </section>
