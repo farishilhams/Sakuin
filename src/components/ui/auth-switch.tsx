@@ -217,8 +217,8 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
             <div className="w-full max-w-md mx-auto bg-slate-900 border border-slate-800/90 rounded-2xl p-5 sm:p-7 shadow-2xl">
                {/* Brand Header */}
                <div className="flex items-center justify-center gap-2.5 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                     <Wallet size={20} className="stroke-[2.5]" />
+                  <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                     <Wallet size={20} className="stroke-[2.2]" />
                   </div>
                   <span className="font-extrabold text-2xl tracking-tight text-white">
                      Saku<span className="text-emerald-400">in</span>
@@ -526,8 +526,8 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                   /* When isSignUp is true, Left Column hosts the SIGN UP FORM */
                   <div className="w-full max-w-[360px]">
                      <div className="flex items-center gap-2 mb-4">
-                        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                           <Wallet size={18} className="stroke-[2.5]" />
+                        <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                           <Wallet size={18} className="stroke-[2.2]" />
                         </div>
                         <span className="font-extrabold text-2xl tracking-tight text-white">
                            Saku<span className="text-emerald-400">in</span>
@@ -692,8 +692,8 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                   /* When isSignUp is false, Right Column hosts the SIGN IN FORM */
                   <div className="w-full max-w-[360px]">
                      <div className="flex items-center gap-2 mb-5">
-                        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                           <Wallet size={18} className="stroke-[2.5]" />
+                        <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                           <Wallet size={18} className="stroke-[2.2]" />
                         </div>
                         <span className="font-extrabold text-2xl tracking-tight text-white">
                            Saku<span className="text-emerald-400">in</span>

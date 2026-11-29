@@ -171,13 +171,13 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
-            whileHover={{ scale: 1.08 }}
+            whileHover={{ scale: 1.04 }}
             onClick={(e) => {
                e.preventDefault();
                e.stopPropagation();
             }}
-            className={`pointer-events-auto absolute top-0 left-0 w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 text-white shadow-xl shadow-emerald-600/35 border-2 border-[var(--color-surface)] flex items-center justify-center cursor-pointer select-none transition-shadow ${
-               isDragging ? "shadow-2xl shadow-emerald-500/50 scale-105" : ""
+            className={`pointer-events-auto absolute top-0 left-0 w-14 h-14 rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white shadow-lg border-2 border-[var(--color-surface)] flex items-center justify-center cursor-pointer select-none transition-colors ${
+               isDragging ? "shadow-xl scale-105" : ""
             }`}
             style={{
                touchAction: "none",

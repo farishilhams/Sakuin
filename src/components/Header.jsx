@@ -125,15 +125,15 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                   onClick={() => navigate("/")}
                   className="cursor-pointer flex items-center gap-2.5 select-none"
                >
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
-                     <Wallet size={18} className="stroke-[2.5]" />
+                  <div className="w-9 h-9 rounded-xl bg-[var(--color-accent)] flex items-center justify-center text-white">
+                     <Wallet size={18} className="stroke-[2.2]" />
                   </div>
                   <div className="flex flex-col">
-                     <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-[var(--color-ink)] leading-none">
-                        Saku<span className="text-emerald-500">in</span>
+                     <span className="font-semibold text-xl sm:text-2xl tracking-[-0.03em] text-[var(--color-ink)] leading-none">
+                        Saku<span className="text-[var(--color-accent)]">in</span>
                      </span>
-                     <span className="text-[10px] font-medium tracking-wider uppercase text-[var(--color-ink-muted)]">
-                        Pengelola Uang Saku
+                     <span className="text-[11px] font-medium text-[var(--color-ink-muted)] mt-0.5">
+                        Pengelola uang saku
                      </span>
                   </div>
                </motion.div>
@@ -220,7 +220,7 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                      whileTap={tapScale}
                      type="button"
                      onClick={handleOpenScanner}
-                     className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold text-xs shadow-md shadow-emerald-600/20 hover:shadow-lg transition-all cursor-pointer"
+                     className="btn-tactile flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white font-medium text-xs cursor-pointer"
                      title="Pindai Struk atau Bukti Transfer QRIS"
                   >
                      <Receipt size={15} className="stroke-[2.2]" />
@@ -241,7 +241,7 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                         whileTap={tapScaleSubtle}
                         type="button"
                         onClick={handleOpenScanner}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-medium shadow-xs cursor-pointer"
+                        className="btn-tactile flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white text-xs font-medium cursor-pointer"
                         aria-label="Pindai Struk"
                      >
                         <Receipt size={14} />
@@ -282,7 +282,7 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                               }}
                            />
                         ) : (
-                           <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-xs shadow-xs">
+                           <div className="w-8 h-8 rounded-xl bg-[var(--color-accent)] text-white flex items-center justify-center font-semibold text-xs">
                               {initials}
                            </div>
                         )}
@@ -316,7 +316,7 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                                        className="w-10 h-10 rounded-xl object-cover border border-emerald-500/30 shrink-0"
                                     />
                                  ) : (
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+                                    <div className="w-10 h-10 rounded-xl bg-[var(--color-accent)] text-white flex items-center justify-center font-semibold text-sm shrink-0">
                                        {initials}
                                     </div>
                                  )}

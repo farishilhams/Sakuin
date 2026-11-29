@@ -102,10 +102,10 @@ const BudgetEditor = ({
                   const isNear = spending >= budget * 0.8 && !isOver && budget > 0;
 
                   const progressColor = isOver
-                     ? "from-rose-500 to-red-600"
+                     ? "bg-rose-500"
                      : isNear
-                     ? "from-amber-400 to-amber-500"
-                     : "from-emerald-400 to-teal-500";
+                     ? "bg-amber-500"
+                     : "bg-[var(--color-accent)]";
 
                   const badgeStyle = isOver
                      ? "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20"
@@ -133,8 +133,8 @@ const BudgetEditor = ({
 
                            {/* Input Budget */}
                            <div className="mb-3">
-                              <label className="text-[10px] font-medium text-[var(--color-ink-muted)] uppercase tracking-wider block mb-1">
-                                 Alokasi Target:
+                              <label className="text-xs font-medium text-[var(--color-ink-muted)] block mb-1.5">
+                                 Alokasi target
                               </label>
                               <div className="relative">
                                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[var(--color-ink-muted)]">
@@ -163,12 +163,12 @@ const BudgetEditor = ({
                            </div>
 
                            {/* Smooth Progress Bar */}
-                           <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+                           <div className="h-2 w-full bg-[var(--color-surface-subtle)] rounded-full overflow-hidden mb-3">
                               <motion.div
                                  initial={{ width: 0 }}
                                  animate={{ width: `${Math.min(100, actualRatio)}%` }}
-                                 transition={{ duration: 0.5, ease: "easeOut" }}
-                                 className={`h-full rounded-full bg-gradient-to-r ${progressColor}`}
+                                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                                 className={`h-full rounded-full ${progressColor}`}
                               />
                            </div>
                         </div>
@@ -207,12 +207,11 @@ const BudgetEditor = ({
                </span>
             </div>
 
-            <motion.button
-               whileHover={{ scale: 1.02 }}
-               whileTap={{ scale: 0.98 }}
+            <button
+               type="button"
                onClick={handleSave}
                disabled={loading}
-               className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs tracking-wide shadow-xs disabled:opacity-50 disabled:pointer-events-none transition-colors flex items-center justify-center gap-2 cursor-pointer"
+               className="btn-tactile min-h-[42px] w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white font-medium text-sm disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 cursor-pointer"
             >
                {loading ? (
                   <>
@@ -221,11 +220,11 @@ const BudgetEditor = ({
                   </>
                ) : (
                   <>
-                     <Check size={15} className="stroke-[2.5]" />
-                     <span>Simpan Alokasi</span>
+                     <Check size={15} className="stroke-[2.2]" />
+                     <span>Simpan alokasi</span>
                   </>
                )}
-            </motion.button>
+            </button>
          </div>
       </div>
    );

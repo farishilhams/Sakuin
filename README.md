@@ -20,7 +20,7 @@ Open [http://localhost:5173](http://localhost:5173/) with your browser to see th
 
 You can start editing the page by modifying `src/App.jsx` or components in `src/pages/`. The page auto-updates as you edit the file.
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for modern glassmorphism styling, [Lucide Icons](https://lucide.dev/), [Framer Motion](https://www.framer.com/motion/) for fluid animations, and [MongoDB Atlas](https://www.mongodb.com/) for cloud database management.
+This project uses [Tailwind CSS](https://tailwindcss.com/) with clean fintech design tokens, [Lucide Icons](https://lucide.dev/), [Framer Motion](https://www.framer.com/motion/), [GSAP](https://gsap.com/), and [Lenis](https://lenis.darkroom.engineering/) for fluid animations, and [MongoDB Atlas](https://www.mongodb.com/) for cloud database management.
 
 ## Learn More
 

@@ -137,7 +137,7 @@ const HistoryModal = ({ onClose, onDelete }) => {
                      <span>Memuat data arsip...</span>
                   </div>
                ) : history.length ? (
-                  history.map((item, index) => {
+                  history.map((item) => {
                      const total = calculateTotal(item.totals);
 
                      return (
@@ -148,10 +148,7 @@ const HistoryModal = ({ onClose, onDelete }) => {
                            {/* Period & Delete */}
                            <div className="flex items-center justify-between pb-3 border-b border-[var(--color-border)] mb-3">
                               <div className="flex items-center gap-2">
-                                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                                    #{index + 1}
-                                 </span>
-                                 <span className="font-bold text-sm text-[var(--color-ink)]">
+                                 <span className="font-semibold text-sm text-[var(--color-ink)]">
                                     {getMonthName(item.month)} {item.year}
                                  </span>
                               </div>

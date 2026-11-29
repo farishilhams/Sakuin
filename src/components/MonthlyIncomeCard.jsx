@@ -76,8 +76,8 @@ const MonthlyIncomeCard = ({ monthlyIncome, setMonthlyIncome }) => {
          <div>
             {/* Header */}
             <div className="flex items-start gap-2.5 pb-4 mb-5 border-b border-[var(--color-border)]">
-               <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
-                  <Coins size={20} className="stroke-[2.2]" />
+               <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-ink)] flex items-center justify-center shrink-0">
+                  <Coins size={18} className="stroke-[2]" />
                </div>
                <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -117,12 +117,12 @@ const MonthlyIncomeCard = ({ monthlyIncome, setMonthlyIncome }) => {
                   whileTap={isDirty ? { scale: 0.98 } : {}}
                   onClick={handleSaveIncome}
                   disabled={!isDirty || isSavingIncome}
-                  className={`px-5 py-2.5 rounded-xl font-semibold text-xs tracking-wide shadow-xs transition-all flex items-center justify-center gap-2 ${
+                  className={`btn-tactile min-h-[42px] px-5 py-2.5 rounded-xl font-medium text-xs sm:text-sm flex items-center justify-center gap-2 ${
                      isSavingIncome
-                        ? "bg-emerald-600 text-white cursor-wait opacity-80"
+                        ? "bg-[var(--color-accent)] text-white cursor-wait opacity-80"
                         : isDirty
-                        ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/25 cursor-pointer"
-                        : "bg-emerald-950/40 dark:bg-emerald-900/30 text-emerald-400 border border-emerald-800/50 cursor-default"
+                        ? "bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white cursor-pointer"
+                        : "bg-[var(--color-surface-subtle)] text-[var(--color-ink-muted)] border border-[var(--color-border)] cursor-default"
                   }`}
                   aria-label={isDirty ? "Perbarui Pemasukan" : "Nilai sudah tersimpan"}
                >

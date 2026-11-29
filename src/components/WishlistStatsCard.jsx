@@ -3,31 +3,27 @@ import { motion } from "framer-motion";
 import { Target, Coins } from "lucide-react";
 import { useCountUp } from "../utils/gsapAnimations";
 
-const WishlistStatsCard = ({ number, title, value, isPrice = false }) => {
+const WishlistStatsCard = ({ title, value, isPrice = false }) => {
    const Icon = isPrice ? Coins : Target;
-   const animatedValue = useCountUp(value, 0.75);
+   const animatedValue = useCountUp(value, 0.55);
 
    return (
       <motion.div
-         initial={{ opacity: 0, y: 15 }}
+         initial={{ opacity: 0, y: 10 }}
          animate={{ opacity: 1, y: 0 }}
-         whileHover={{ y: -3 }}
-         className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 shadow-xs flex-1 flex flex-col justify-between transition-all"
+         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+         className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 sm:p-6 flex-1 flex flex-col justify-between"
       >
-         <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-               <Icon size={20} className="stroke-[2.2]" />
+         <div className="flex items-center justify-between gap-3 mb-4">
+            <h3 className="text-[13px] font-medium text-[var(--color-ink-muted)]">
+               {title}
+            </h3>
+            <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
+               <Icon size={18} className="stroke-[2]" />
             </div>
-            <span className="text-[11px] font-semibold text-[var(--color-ink-muted)] bg-[var(--color-bg)] px-2.5 py-0.5 rounded-full border border-[var(--color-border)]">
-               #{number}
-            </span>
          </div>
 
-         <h3 className="text-xs font-medium text-[var(--color-ink-muted)] mb-1.5">
-            {title}
-         </h3>
-
-         <p className="font-extrabold text-2xl sm:text-3xl text-[var(--color-ink)] tabular-nums tracking-tight font-mono">
+         <p className="font-semibold text-2xl sm:text-[26px] text-[var(--color-ink)] tabular-nums tracking-[-0.02em] font-mono">
             {isPrice ? `Rp ${Number(animatedValue || 0).toLocaleString("id-ID")}` : animatedValue}
          </p>
       </motion.div>

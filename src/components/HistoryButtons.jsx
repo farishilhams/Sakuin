@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import api from "../utils/api";
 import toast from "react-hot-toast";
 import { History, Archive, AlertTriangle, Check, Loader2 } from "lucide-react";
-import { motion } from "framer-motion";
 import { getCache, setCache, getStoredUserId } from "../utils/cacheHelper";
 
 const HistoryButtons = ({
@@ -93,16 +92,16 @@ const HistoryButtons = ({
       <div className="flex flex-col gap-4 mb-8">
          {/* End of Month Alert */}
          {isEndOfMonth && !alreadySaved && (
-            <div className="border border-amber-500/30 bg-amber-500/10 rounded-2xl p-4 flex items-center gap-3.5">
-               <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                  <AlertTriangle size={20} className="stroke-[2.2]" />
+            <div className="border border-amber-500/30 bg-amber-500/8 rounded-2xl p-4 flex items-center gap-3.5">
+               <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-[var(--color-warning)] flex items-center justify-center shrink-0">
+                  <AlertTriangle size={18} className="stroke-[2]" />
                </div>
                <div>
-                  <h3 className="text-xs font-bold text-amber-700 dark:text-amber-300">
-                     Peringatan Akhir Bulan
+                  <h3 className="text-sm font-semibold text-[var(--color-ink)]">
+                     Akhir periode bulan berjalan
                   </h3>
-                  <p className="text-xs text-[var(--color-ink)] mt-0.5">
-                     Bulan berjalan segera berakhir. Segera arsipkan rekapan pengeluaran sebelum memasuki periode baru.
+                  <p className="text-xs sm:text-sm text-[var(--color-ink-muted)] mt-0.5">
+                     Bulan ini segera berakhir. Arsipkan rekapan pengeluaran sebelum memasuki periode baru.
                   </p>
                </div>
             </div>
@@ -111,47 +110,45 @@ const HistoryButtons = ({
          {/* Action Buttons */}
          <div className="flex flex-col sm:flex-row justify-end gap-2.5">
             {/* View History Button */}
-            <motion.button
-               whileHover={{ scale: 1.02 }}
-               whileTap={{ scale: 0.98 }}
+            <button
+               type="button"
                onClick={onOpenHistoryModal}
-               className="px-4 py-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:bg-[var(--color-bg)] font-semibold text-xs transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+               className="btn-tactile min-h-[42px] px-4 py-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] font-medium text-sm flex items-center justify-center gap-2 cursor-pointer"
             >
-               <History size={16} className="stroke-[2.2] text-emerald-500" />
-               <span>Lihat Arsip Histori</span>
-            </motion.button>
+               <History size={16} className="stroke-[2] text-[var(--color-accent)]" />
+               <span>Lihat arsip histori</span>
+            </button>
 
             {/* Save History Button */}
-            <motion.button
-               whileHover={{ scale: alreadySaved ? 1 : 1.02 }}
-               whileTap={{ scale: alreadySaved ? 1 : 0.98 }}
+            <button
+               type="button"
                onClick={handleSaveHistory}
                disabled={isLoadingPengeluaran || alreadySaved || checking}
-               className={`px-5 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-xs ${
+               className={`btn-tactile min-h-[42px] px-5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 ${
                   alreadySaved
-                     ? "bg-[var(--color-bg)] text-[var(--color-ink-muted)] border border-[var(--color-border)] cursor-not-allowed opacity-75"
-                     : "bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                     ? "bg-[var(--color-surface-subtle)] text-[var(--color-ink-muted)] border border-[var(--color-border)] cursor-not-allowed"
+                     : "bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white cursor-pointer"
                }`}
             >
                {isLoadingPengeluaran ? (
                   <>
-                     <Loader2 size={15} className="animate-spin" />
-                     <span>Menyimpan Arsip...</span>
+                     <Loader2 size={16} className="animate-spin" />
+                     <span>Menyimpan arsip...</span>
                   </>
                ) : checking ? (
-                  <span>Memeriksa Status...</span>
+                  <span>Memeriksa status...</span>
                ) : alreadySaved ? (
                   <>
-                     <Check size={16} className="text-emerald-500 stroke-[3]" />
-                     <span>Periode Ini Sudah Diarsip</span>
+                     <Check size={16} className="text-[var(--color-accent)] stroke-[2.5]" />
+                     <span>Periode ini sudah diarsipkan</span>
                   </>
                ) : (
                   <>
-                     <Archive size={16} className="stroke-[2.2]" />
-                     <span>Arsipkan Pengeluaran Bulan Ini</span>
+                     <Archive size={16} className="stroke-[2]" />
+                     <span>Arsipkan bulan ini</span>
                   </>
                )}
-            </motion.button>
+            </button>
          </div>
       </div>
    );

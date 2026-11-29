@@ -48,22 +48,22 @@ export default function ResetPassword() {
    };
 
    return (
-      <div className="min-h-screen bg-[var(--color-bg)] flex items-center justify-center p-4 select-none transition-colors">
+      <div className="min-h-screen bg-[var(--color-bg)] flex items-center justify-center p-4 transition-colors">
          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.3 }}
-            className="w-full max-w-md bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl shadow-xl p-6 sm:p-8"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-md bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8"
          >
             <div className="text-center mb-6">
-               <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-3 shadow-xs">
-                  <KeyRound size={24} className="stroke-[2.2]" />
+               <div className="w-11 h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center mx-auto mb-3.5">
+                  <KeyRound size={20} className="stroke-[2]" />
                </div>
-               <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--color-ink)] tracking-tight">
-                  Atur Ulang Kata Sandi
+               <h1 className="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-[-0.025em]">
+                  Atur ulang kata sandi
                </h1>
-               <p className="text-xs text-[var(--color-ink-muted)] mt-1 max-w-xs mx-auto">
-                  Buat kata sandi baru yang kuat untuk mengamankan akun Sakuin Anda.
+               <p className="text-sm text-[var(--color-ink-muted)] mt-1.5 max-w-xs mx-auto leading-relaxed">
+                  Buat kata sandi baru untuk mengamankan akun Sakuin Anda.
                </p>
             </div>
 
@@ -164,22 +164,20 @@ export default function ResetPassword() {
                      </div>
                   </div>
 
-                  <motion.button
-                     whileHover={{ scale: 1.01 }}
-                     whileTap={{ scale: 0.99 }}
+                  <button
                      type="submit"
                      disabled={loading}
-                     className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs tracking-wide shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                     className="btn-tactile min-h-[44px] w-full py-2.5 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white font-medium text-sm disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                   >
                      {loading ? (
                         <>
                            <Loader2 size={16} className="animate-spin" />
-                           <span>Menyimpan Kata Sandi...</span>
+                           <span>Menyimpan kata sandi...</span>
                         </>
                      ) : (
-                        <span>Simpan Kata Sandi Baru</span>
+                        <span>Simpan kata sandi baru</span>
                      )}
-                  </motion.button>
+                  </button>
 
                   <div className="text-center pt-2">
                      <Link

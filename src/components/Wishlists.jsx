@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import WishlistCard from "./WishlistCard";
 import WishlistFilter from "./WishlistFilter";
-import { Filter, Sparkles, FolderX } from "lucide-react";
+import { Filter, Target, FolderX } from "lucide-react";
 import { motion } from "framer-motion";
 import { setupScrollReveal } from "../utils/gsapAnimations";
 
@@ -98,15 +98,15 @@ const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
 
    if (!items || items.length === 0) {
       return (
-         <div className="border border-dashed border-[var(--color-border)] rounded-3xl p-10 sm:p-14 text-center bg-[var(--color-surface)] shadow-xs">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
-               <Sparkles size={28} />
+         <div className="border border-dashed border-[var(--color-border)] rounded-2xl p-10 sm:p-14 text-center bg-[var(--color-surface)]">
+            <div className="w-12 h-12 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center mx-auto mb-4">
+               <Target size={22} className="stroke-[2]" />
             </div>
-            <h3 className="font-bold text-lg sm:text-xl tracking-tight text-[var(--color-ink)] mb-2">
-               Target Wishlist Masih Kosong
+            <h3 className="font-semibold text-lg tracking-tight text-[var(--color-ink)] mb-1.5">
+               Target wishlist masih kosong
             </h3>
-            <p className="text-xs sm:text-sm text-[var(--color-ink-muted)] max-w-md mx-auto mb-5">
-               Mulai catat barang impian, gadget idaman, atau tabungan rencana Anda untuk memantau akumulasi target tabungan.
+            <p className="text-sm text-[var(--color-ink-muted)] max-w-md mx-auto">
+               Catat barang impian atau rencana tabungan Anda untuk memantau total dana yang perlu disiapkan.
             </p>
          </div>
       );

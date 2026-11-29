@@ -37,22 +37,22 @@ import {
 
 const defaultCategories = [
    { name: "Makanan & Minuman", icon: Utensils, color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/20" },
-   { name: "Transportasi", icon: Car, color: "text-blue-500 bg-blue-500/10 border-blue-500/20 hover:bg-blue-500/20" },
-   { name: "Belanja", icon: ShoppingBag, color: "text-violet-500 bg-violet-500/10 border-violet-500/20 hover:bg-violet-500/20" },
-   { name: "Tagihan", icon: Receipt, color: "text-amber-500 bg-amber-500/10 border-amber-500/20 hover:bg-amber-500/20" },
-   { name: "Hiburan", icon: Gamepad2, color: "text-purple-500 bg-purple-500/10 border-purple-500/20 hover:bg-purple-500/20" },
-   { name: "Kesehatan", icon: HeartPulse, color: "text-rose-500 bg-rose-500/10 border-rose-500/20 hover:bg-rose-500/20" },
+   { name: "Transportasi", icon: Car, color: "text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20 hover:bg-blue-500/15" },
+   { name: "Belanja", icon: ShoppingBag, color: "text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/20 hover:bg-sky-500/15" },
+   { name: "Tagihan", icon: Receipt, color: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20 hover:bg-amber-500/15" },
+   { name: "Hiburan", icon: Gamepad2, color: "text-teal-600 dark:text-teal-400 bg-teal-500/10 border-teal-500/20 hover:bg-teal-500/15" },
+   { name: "Kesehatan", icon: HeartPulse, color: "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20 hover:bg-rose-500/15" },
    { name: "Lainnya", icon: MoreHorizontal, color: "text-slate-500 bg-slate-500/10 border-slate-500/20 hover:bg-slate-500/20" },
 ];
 
 // Kategori khusus untuk transaksi Pemasukan
 const incomeCategories = [
-   { name: "Gaji", icon: Briefcase, color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/20" },
-   { name: "Freelance", icon: Star, color: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20 hover:bg-indigo-500/20" },
-   { name: "Bonus", icon: TrendingUp, color: "text-amber-500 bg-amber-500/10 border-amber-500/20 hover:bg-amber-500/20" },
-   { name: "Transfer Masuk", icon: ArrowDownLeft, color: "text-blue-500 bg-blue-500/10 border-blue-500/20 hover:bg-blue-500/20" },
-   { name: "Investasi", icon: Banknote, color: "text-purple-500 bg-purple-500/10 border-purple-500/20 hover:bg-purple-500/20" },
-   { name: "Hadiah", icon: Gift, color: "text-rose-500 bg-rose-500/10 border-rose-500/20 hover:bg-rose-500/20" },
+   { name: "Gaji", icon: Briefcase, color: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/15" },
+   { name: "Freelance", icon: Star, color: "text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/20 hover:bg-sky-500/15" },
+   { name: "Bonus", icon: TrendingUp, color: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20 hover:bg-amber-500/15" },
+   { name: "Transfer Masuk", icon: ArrowDownLeft, color: "text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20 hover:bg-blue-500/15" },
+   { name: "Investasi", icon: Banknote, color: "text-teal-600 dark:text-teal-400 bg-teal-500/10 border-teal-500/20 hover:bg-teal-500/15" },
+   { name: "Hadiah", icon: Gift, color: "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20 hover:bg-rose-500/15" },
    { name: "Lainnya Pemasukan", icon: MoreHorizontal, color: "text-slate-500 bg-slate-500/10 border-slate-500/20 hover:bg-slate-500/20" },
 ];
 

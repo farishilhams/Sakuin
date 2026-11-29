@@ -22,8 +22,8 @@ const ThemeSwitcher = () => {
             </>
          ) : (
             <>
-               <Moon size={15} className="text-indigo-500 stroke-[2.2]" />
-               <span className="text-[11px]">Gelap</span>
+               <Moon size={15} className="text-[var(--color-ink)] stroke-[2]" />
+               <span className="text-xs">Gelap</span>
             </>
          )}
       </motion.button>

@@ -26,48 +26,39 @@ const WishlistCard = ({ item, onUpdate, onDelete, index }) => {
    return (
       <>
          <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.05, duration: 0.3 }}
-            className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
+            transition={{ delay: index * 0.04, duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl overflow-hidden hover:-translate-y-0.5 transition-transform duration-150 flex flex-col justify-between group"
          >
-            {/* Image Container with Top Badges */}
-            <div className="relative aspect-[16/10] w-full bg-[var(--color-bg)] overflow-hidden">
+            {/* Image Container */}
+            <div className="relative aspect-[16/10] w-full bg-[var(--color-surface-subtle)] overflow-hidden border-b border-[var(--color-border)]">
                <img
                   src={
                      (Array.isArray(item.imageUrls)
                         ? item.imageUrls[0]
                         : item.imageUrls) ||
-                     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%2394a3b8'%3ETidak Ada Foto Produk%3C/text%3E%3C/svg%3E"
+                     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23eef1ef'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%235b6661'%3ETidak ada foto produk%3C/text%3E%3C/svg%3E"
                   }
                   alt={item.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                   onError={(e) => {
                      e.target.onerror = null;
                      e.target.src =
-                        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%2394a3b8'%3ETidak Ada Foto Produk%3C/text%3E%3C/svg%3E";
+                        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23eef1ef'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%235b6661'%3ETidak ada foto produk%3C/text%3E%3C/svg%3E";
                   }}
                />
-
-               {/* Price Badge */}
-               <div className="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs border border-white/20 px-3 py-1 rounded-full shadow-xs">
-                  <span className="font-extrabold text-xs tracking-tight text-[var(--color-ink)] font-mono tabular-nums">
-                     Rp {Number(item.price || 0).toLocaleString("id-ID")}
-                  </span>
-               </div>
-
-               {/* Item Sequence Number */}
-               <div className="absolute top-3 right-3 bg-emerald-600 text-white font-bold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
-                  #{index + 1}
-               </div>
             </div>
 
             {/* Content Section */}
             <div className="p-5 flex-1 flex flex-col justify-between">
                <div>
-                  <h3 className="font-bold text-base text-[var(--color-ink)] tracking-tight mb-2 line-clamp-1">
+                  <h3 className="font-semibold text-base text-[var(--color-ink)] tracking-tight mb-1 line-clamp-1">
                      {item.name}
                   </h3>
+                  <p className="font-mono font-semibold text-sm text-[var(--color-accent)] tabular-nums mb-2.5">
+                     Rp {Number(item.price || 0).toLocaleString("id-ID")}
+                  </p>
 
                   <p className="text-xs text-[var(--color-ink-muted)] line-clamp-2 mb-4">
                      {item.description || "Tidak ada catatan deskripsi."}

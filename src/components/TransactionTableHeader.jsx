@@ -3,7 +3,7 @@ import React from "react";
 const TransactionTableHeader = () => {
    return (
       <thead>
-         <tr className="bg-[var(--color-bg)] text-[var(--color-ink-muted)] text-[11px] font-semibold uppercase tracking-wider border-b border-[var(--color-border)]">
+         <tr className="bg-[var(--color-surface-subtle)] text-[var(--color-ink-muted)] text-xs font-medium border-b border-[var(--color-border)]">
             <th className="py-3 px-3.5 text-center w-12">
                No
             </th>
@@ -11,7 +11,7 @@ const TransactionTableHeader = () => {
                Tanggal
             </th>
             <th className="py-3 px-4 text-left">
-               Nama Transaksi
+               Nama transaksi
             </th>
             <th className="py-3 px-4 text-left">
                Kategori

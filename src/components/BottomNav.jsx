@@ -92,7 +92,7 @@ export default function BottomNav({ onOpenQuickAdd }) {
                       onOpenQuickAdd();
                    }}
                    style={{ touchAction: "manipulation" }}
-                   className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 text-white shadow-lg shadow-emerald-500/35 flex items-center justify-center border-2 border-[var(--color-surface)] cursor-pointer"
+                   className="w-13 h-13 rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white shadow-md flex items-center justify-center border-2 border-[var(--color-surface)] cursor-pointer transition-colors"
                    title="Catat Pengeluaran Sat-Set"
                    aria-label="Catat Pengeluaran Cepat"
                 >

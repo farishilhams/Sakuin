@@ -351,14 +351,14 @@ export default function ProfilePage() {
                            <img
                               src={getAvatarUrl(avatarPreview || profileData.avatar)}
                               alt={profileData.name}
-                              className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover border-2 border-emerald-500/30 shadow-md"
+                              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-[var(--color-border)]"
                               onError={(e) => {
                                  e.target.onerror = null;
                                  setProfileData((prev) => ({ ...prev, avatar: "" }));
                               }}
                            />
                         ) : (
-                           <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-extrabold text-2xl sm:text-3xl shadow-md">
+                           <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[var(--color-accent)] text-white flex items-center justify-center font-semibold text-2xl sm:text-3xl">
                               {initials}
                            </div>
                         )}
@@ -368,7 +368,7 @@ export default function ProfilePage() {
                            type="button"
                            onClick={() => fileInputRef.current?.click()}
                            disabled={uploadingAvatar}
-                           className="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-md flex items-center justify-center border-2 border-[var(--color-surface)] cursor-pointer transition-all hover:scale-105"
+                           className="btn-tactile absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-[var(--color-ink)] hover:opacity-90 text-[var(--color-bg)] flex items-center justify-center border-2 border-[var(--color-surface)] cursor-pointer"
                            title="Ubah Foto Profil"
                            aria-label="Pilih foto profil baru"
                         >
@@ -526,7 +526,7 @@ export default function ProfilePage() {
                                           className="w-14 h-14 rounded-2xl object-cover border border-emerald-500/30 shadow-xs"
                                        />
                                     ) : (
-                                       <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-lg shadow-xs">
+                                       <div className="w-14 h-14 rounded-2xl bg-[var(--color-accent)] text-white flex items-center justify-center font-semibold text-lg">
                                           {initials}
                                        </div>
                                     )}
@@ -620,10 +620,10 @@ export default function ProfilePage() {
                   </div>
 
                   {/* Card 2: Form Ubah Kata Sandi */}
-                  <div data-gsap-reveal className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 sm:p-7 shadow-xs">
+                  <div data-gsap-reveal className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-7">
                      <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-[var(--color-border)]">
-                        <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
-                           <KeyRound size={20} className="stroke-[2.2]" />
+                        <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-ink)] flex items-center justify-center shrink-0">
+                           <KeyRound size={18} className="stroke-[2]" />
                         </div>
                         <div>
                            <h2 className="font-bold text-base text-[var(--color-ink)]">
@@ -729,12 +729,10 @@ export default function ProfilePage() {
                         </div>
 
                         <div className="pt-2">
-                           <motion.button
-                              whileHover={{ scale: 1.01 }}
-                              whileTap={{ scale: 0.99 }}
+                           <button
                               type="submit"
                               disabled={savingPassword}
-                              className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs tracking-wide shadow-xs disabled:opacity-50 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                              className="btn-tactile min-h-[42px] w-full py-2.5 rounded-xl bg-[var(--color-ink)] hover:opacity-90 text-[var(--color-bg)] font-medium text-sm disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                            >
                               {savingPassword ? (
                                  <>
@@ -747,7 +745,7 @@ export default function ProfilePage() {
                                     <span>Simpan Kata Sandi Baru</span>
                                  </>
                               )}
-                           </motion.button>
+                           </button>
                         </div>
                      </form>
                   </div>
