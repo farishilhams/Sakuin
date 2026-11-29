@@ -1,27 +1,19 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import toast from "react-hot-toast";
 import { FileDown, Loader2 } from "lucide-react";
-import { motion } from "framer-motion";
 
 const ExportTransactionsPDF = ({ transactions, filteredTransactions }) => {
    const [exportingPdf, setExportingPdf] = useState(false);
 
-   const formatDate = (dateString, format = "full") => {
+   const formatDate = (dateString) => {
       const date = new Date(dateString);
-      if (format === "full") {
-         return date.toLocaleDateString("id-ID", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-         });
-      } else {
-         return date.toLocaleDateString("id-ID", {
-            day: "numeric",
-            month: "short",
-         });
-      }
+      return date.toLocaleDateString("id-ID", {
+         day: "numeric",
+         month: "long",
+         year: "numeric",
+      });
    };
 
    const exportTransactionsPDF = async () => {
@@ -29,13 +21,13 @@ const ExportTransactionsPDF = ({ transactions, filteredTransactions }) => {
          setExportingPdf(true);
 
          const pdf = new jsPDF();
-         const title = "SAKUIN — LAPORAN TRANSAKSI PENGELUARAN";
+         const title = "SAKUIN — LAPORAN TRANSAKSI";
          pdf.setFontSize(16);
-         pdf.setTextColor(15, 23, 42);
+         pdf.setTextColor(14, 36, 40);
          pdf.text(title, 14, 22);
 
          pdf.setFontSize(10);
-         pdf.setTextColor(100, 116, 139);
+         pdf.setTextColor(83, 103, 106);
          pdf.text(`Dicetak pada: ${formatDate(new Date())}`, 14, 30);
 
          const dataToExport =
@@ -80,13 +72,13 @@ const ExportTransactionsPDF = ({ transactions, filteredTransactions }) => {
             startY: startY,
             theme: "grid",
             headStyles: {
-               fillColor: [16, 185, 129],
+               fillColor: [10, 92, 100],
                textColor: [255, 255, 255],
                fontStyle: "bold",
             },
             columnStyles: columnStyles,
             styles: {
-               lineColor: [226, 232, 240],
+               lineColor: [226, 232, 229],
                lineWidth: 0.25,
             },
          });
@@ -98,10 +90,10 @@ const ExportTransactionsPDF = ({ transactions, filteredTransactions }) => {
 
          const finalY = pdf.lastAutoTable.finalY;
          pdf.setFontSize(11);
-         pdf.setTextColor(15, 23, 42);
+         pdf.setTextColor(14, 36, 40);
          pdf.setFont(undefined, "bold");
          pdf.text(
-            `Total Pengeluaran: Rp ${totalAmount.toLocaleString("id-ID")}`,
+            `Total: Rp ${totalAmount.toLocaleString("id-ID")}`,
             pdf.internal.pageSize.width - 20,
             finalY + 10,
             { align: "right" }
@@ -111,7 +103,7 @@ const ExportTransactionsPDF = ({ transactions, filteredTransactions }) => {
          for (let i = 1; i <= pageCount; i++) {
             pdf.setPage(i);
             pdf.setFontSize(9);
-            pdf.setTextColor(148, 163, 184);
+            pdf.setTextColor(130, 145, 143);
             pdf.setFont(undefined, "normal");
             pdf.text(
                `Halaman ${i} dari ${pageCount} — Sakuin Laporan Arus Kas`,
@@ -124,7 +116,7 @@ const ExportTransactionsPDF = ({ transactions, filteredTransactions }) => {
          const fileName = `Sakuin_Transaksi_${new Date().toISOString().slice(0, 10)}.pdf`;
          pdf.save(fileName);
 
-         toast.success("Dokumen PDF berhasil diunduh!");
+         toast.success("Dokumen PDF berhasil diunduh");
       } catch (error) {
          console.error("Error exporting PDF:", error);
          toast.error(`Gagal membuat PDF: ${error.message}`);
@@ -134,20 +126,19 @@ const ExportTransactionsPDF = ({ transactions, filteredTransactions }) => {
    };
 
    return (
-      <motion.button
-         whileHover={{ scale: 1.02 }}
-         whileTap={{ scale: 0.98 }}
+      <button
+         type="button"
          onClick={exportTransactionsPDF}
          disabled={exportingPdf || transactions.length === 0}
-         className="w-full sm:w-auto text-xs font-semibold bg-[var(--color-surface)] text-[var(--color-ink)] border border-[var(--color-border)] rounded-xl px-4 py-2.5 hover:bg-[var(--color-bg)] disabled:opacity-40 disabled:pointer-events-none transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+         className="btn-tactile min-h-[40px] w-full sm:w-auto text-xs font-medium bg-[var(--color-surface)] text-[var(--color-ink)] border border-[var(--color-border)] rounded-xl px-4 py-2 hover:bg-[var(--color-surface-subtle)] disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2 cursor-pointer"
       >
          {exportingPdf ? (
             <Loader2 size={15} className="animate-spin" />
          ) : (
-            <FileDown size={15} className="stroke-[2.2] text-emerald-500" />
+            <FileDown size={15} className="stroke-[2] text-[var(--color-accent)]" />
          )}
          <span>{exportingPdf ? "Mengekspor..." : "Export PDF"}</span>
-      </motion.button>
+      </button>
    );
 };
 

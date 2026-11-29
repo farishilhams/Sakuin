@@ -12,7 +12,7 @@
    --color-bg: #f4f5f2;
    --color-surface: #ffffff;
    --color-surface-subtle: #eaece7;
-   --color-surface-hover: #e5e8e2;
+   --color-surface-hover: #e4e7e1;
    --color-ink: #0e2428;
    --color-ink-muted: #53676a;
    --color-border: rgba(14, 36, 40, 0.09);
@@ -23,11 +23,11 @@
    --color-danger: #c83232;
    --color-warning: #c47612;
 
-   /* taste-skill Lit Panel Ground (Cards.css radial warmth) */
+   /* taste-skill Lit Focal Balance Panel (Cards.css warm radial illumination) */
    --panel-lit-bg: #ebe9e1;
    --panel-lit-tint: rgba(168, 121, 74, 0.16);
    --panel-lit-highlight: rgba(10, 92, 100, 0.08);
-   --card-inner-hi: rgba(255, 255, 255, 0.7);
+   --card-inner-hi: rgba(255, 255, 255, 0.72);
 
    /* Rhythm, Radius & Motion Curves */
    --r-lg: 16px;
@@ -42,7 +42,7 @@
    --color-bg: #0f1111;
    --color-surface: #171a1a;
    --color-surface-subtle: #1f2424;
-   --color-surface-hover: #222727;
+   --color-surface-hover: #232929;
    --color-ink: #f1f3f0;
    --color-ink-muted: #919994;
    --color-border: rgba(241, 243, 240, 0.09);
@@ -88,6 +88,7 @@
       outline-offset: 2px;
    }
 
+   /* Prevent iOS Safari zoom on input focus */
    @media (max-width: 639px) {
       input,
       select,
@@ -121,7 +122,7 @@ html.lenis body {
    box-shadow: inset 0 -1px 0 0 var(--color-border);
 }
 
-/* Editorial card top inner edge + 1px hairline */
+/* Editorial 1px hairline card + top inner light edge */
 .ledger-card {
    background-color: var(--color-surface);
    border: 1px solid var(--color-border);

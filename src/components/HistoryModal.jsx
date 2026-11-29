@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import api from "../utils/api";
 import toast from "react-hot-toast";
 import HistoryDeleteConfirmation from "./HistoryDeleteConfirmation";
@@ -137,7 +137,7 @@ const HistoryModal = ({ onClose, onDelete }) => {
                      <span>Memuat data arsip...</span>
                   </div>
                ) : history.length ? (
-                  history.map((item, index) => {
+                  history.map((item) => {
                      const total = calculateTotal(item.totals);
 
                      return (

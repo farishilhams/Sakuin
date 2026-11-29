@@ -1,5 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
-import { useOutletContext } from "react-router-dom";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import TransactionTable from "../components/TransactionTable";
 import BudgetEditor from "../components/BudgetEditor";
@@ -59,7 +58,6 @@ function computeMonthlyMetrics(txList = []) {
 
 const Dashboard = () => {
    const { user } = useContext(AuthContext);
-   const outletContext = useOutletContext() || {};
    const userId = user?._id || user?.id || getStoredUserId();
 
    const [transactions, setTransactions] = useState(
@@ -116,7 +114,6 @@ const Dashboard = () => {
    const [actualSpending, setActualSpending] = useState(
       () => computeMonthlyMetrics(getCache("dashboard", userId)?.transactions || []).spending
    );
-   // Total pemasukan real-time dari transaksi Quick Add bertipe "income" bulan berjalan
    const [totalIncomeRealtime, setTotalIncomeRealtime] = useState(
       () => computeMonthlyMetrics(getCache("dashboard", userId)?.transactions || []).incomeTotal
    );
@@ -127,10 +124,8 @@ const Dashboard = () => {
       }, 0);
    };
 
-   const effectiveUser = user;
-   const hasUser = Boolean(effectiveUser);
+   const hasUser = Boolean(user);
 
-   // Fetch data safely (stale-while-revalidate: langsung tampil jika ada cache, lalu sinkron di background)
    useEffect(() => {
       let isMounted = true;
       const fetchData = async () => {
@@ -194,7 +189,6 @@ const Dashboard = () => {
       };
    }, [userId, hasUser]);
 
-   // Sinkronkan cache lokal setiap kali transactions, budgets, atau monthlyIncome berubah setelah muat awal
    useEffect(() => {
       if (!isLoading && userId) {
          setCache("dashboard", userId, {
@@ -205,113 +199,74 @@ const Dashboard = () => {
       }
    }, [transactions, budgets, monthlyIncome, isLoading, userId]);
 
-   // Hitung total pengeluaran aktual per kategori & total pemasukan real-time
    useEffect(() => {
       const { spending, incomeTotal } = computeMonthlyMetrics(transactions);
       setActualSpending(spending);
       setTotalIncomeRealtime(incomeTotal);
    }, [transactions]);
 
-   if (!effectiveUser) {
+   if (!user) {
       return (
-         <div className="min-h-[100dvh] w-full flex flex-col items-center justify-center bg-transparent py-20 text-[var(--color-ink-muted)]">
+         <div className="min-h-[70dvh] w-full flex flex-col items-center justify-center py-20 text-[var(--color-ink-muted)]">
             <div className="w-8 h-8 border-2 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin mb-3" />
             <span className="text-xs font-medium">Memuat data akun...</span>
          </div>
       );
    }
 
-   const totalSpendingAmount = Object.values(actualSpending || {}).reduce(
-      (sum, val) => sum + (val || 0),
-      0
-   );
-   const incomeAmount = monthlyIncome?.amount || 0;
-   const remainingBalanceAmount = incomeAmount - totalSpendingAmount;
-
    return (
-      <div className="flex-1 w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8">
-         <div>
-            <main className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6 sm:space-y-7">
-               {/* Editorial Financial Masthead */}
-               <WelcomeMessage
-                  user={effectiveUser}
-                  onOpenQuickAdd={outletContext.openQuickAdd}
-                  onOpenScanner={outletContext.openScanner}
-                  monthlyIncomeAmount={incomeAmount}
-                  remainingBalance={remainingBalanceAmount}
+      <div className="flex-1 w-full bg-transparent">
+         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+            <WelcomeMessage user={user} transactions={transactions} />
+
+            <StatsCardKeuangan
+               budgets={budgets}
+               actualSpending={actualSpending}
+               monthlyIncome={monthlyIncome}
+               totalIncomeRealtime={totalIncomeRealtime}
+               isLoading={isLoading}
+            />
+
+            <SpendingInsightPanel
+               transactions={transactions}
+               isLoading={isLoading}
+            />
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+               <MonthlyIncomeCard
+                  monthlyIncome={monthlyIncome}
+                  setMonthlyIncome={setMonthlyIncome}
                />
 
-               {/* Asymmetric Bento Overview (Focal Balance + Companion KPIs) */}
-               <StatsCardKeuangan
+               <BudgetEditor
                   budgets={budgets}
+                  setBudgets={setBudgets}
                   actualSpending={actualSpending}
                   monthlyIncome={monthlyIncome}
-                  totalIncomeRealtime={totalIncomeRealtime}
-                  isLoading={isLoading}
+                  isLoadingEditor={isLoading}
                />
+            </div>
 
-               {/* Two-Column Editorial Ledger Cockpit */}
-               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                  {/* Left Sidebar (5 cols): Capital Plafon, Budget Envelopes, Archive */}
-                  <div className="lg:col-span-5 space-y-6">
-                     <MonthlyIncomeCard
-                        monthlyIncome={monthlyIncome}
-                        setMonthlyIncome={setMonthlyIncome}
-                     />
+            <HistoryButtons
+               onOpenHistoryModal={() => setShowHistoryModal(true)}
+               isLoadingPengeluaran={isLoadingPengeluaran}
+               setIsLoadingPengeluaran={setIsLoadingPengeluaran}
+               historyUpdated={historyUpdateCounter}
+            />
 
-                     <BudgetEditor
-                        budgets={budgets}
-                        setBudgets={setBudgets}
-                        actualSpending={actualSpending}
-                        monthlyIncome={monthlyIncome}
-                        isLoadingEditor={isLoading}
-                     />
+            <TransactionTable
+               isLoadingTransactions={isLoading}
+               transactions={transactions}
+               setTransactions={setTransactions}
+            />
+         </main>
 
-                     <HistoryButtons
-                        onOpenHistoryModal={() => setShowHistoryModal(true)}
-                        isLoadingPengeluaran={isLoadingPengeluaran}
-                        setIsLoadingPengeluaran={setIsLoadingPengeluaran}
-                        historyUpdated={historyUpdateCounter}
-                     />
-                  </div>
-
-                  {/* Right Workspace (7 cols): Spending Analytics + Transaction Journal */}
-                  <div className="lg:col-span-7 space-y-6">
-                     <SpendingInsightPanel
-                        transactions={transactions}
-                        isLoading={isLoading}
-                     />
-
-                     <TransactionTable
-                        isLoadingTransactions={isLoading}
-                        transactions={transactions}
-                        setTransactions={setTransactions}
-                     />
-                  </div>
-               </div>
-            </main>
-         </div>
-
-         {/* History Modal */}
          {showHistoryModal && (
             <HistoryModal
                onClose={() => setShowHistoryModal(false)}
                onDelete={handleHistoryDeleted}
             />
          )}
-
-         {/* Footer */}
-         <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-5 mt-12 mb-0 transition-colors">
-            <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--color-ink-muted)]">
-               <div className="flex items-center gap-2 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] inline-block" />
-                  <span>Sakuin — Pencatatan arus kas & amplop anggaran</span>
-               </div>
-               <div className="font-mono text-[12px]">
-                  © {new Date().getFullYear()} Sakuin
-               </div>
-            </div>
-         </footer>
       </div>
    );
 };

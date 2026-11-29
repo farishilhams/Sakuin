@@ -89,7 +89,7 @@ app.use("/api", async (req, res, next) => {
    try {
       await connectDB();
       return next();
-   } catch (err) {
+   } catch {
       return res.status(503).json({
          message: "Koneksi database sedang tidak tersedia. Silakan coba lagi beberapa saat.",
       });
@@ -132,7 +132,7 @@ app.get("/", (req, res) => {
 });
 
 // Centralized error handler
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
    console.error("Internal Server Error:", err.stack);
    res.status(err.status || 500).json({
       message: err.message || "Terjadi kesalahan pada server",

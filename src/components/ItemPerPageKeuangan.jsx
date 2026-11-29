@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function ItemPerPageKeuangan({
    itemsPerPage,
    setItemsPerPage,
@@ -8,8 +6,14 @@ export default function ItemPerPageKeuangan({
    currentPage,
 }) {
    const totalCount = filteredTransactions.length;
-   const startItem = itemsPerPage === "all" ? 1 : Math.min((currentPage - 1) * itemsPerPage + 1, totalCount);
-   const endItem = itemsPerPage === "all" ? totalCount : Math.min(currentPage * itemsPerPage, totalCount);
+   const startItem =
+      itemsPerPage === "all"
+         ? 1
+         : Math.min((currentPage - 1) * itemsPerPage + 1, totalCount);
+   const endItem =
+      itemsPerPage === "all"
+         ? totalCount
+         : Math.min(currentPage * itemsPerPage, totalCount);
 
    return (
       <div className="mb-4 flex flex-col sm:flex-row justify-between sm:items-center gap-3 text-xs">
@@ -25,7 +29,8 @@ export default function ItemPerPageKeuangan({
                   );
                   setCurrentPage(1);
                }}
-               className="border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] font-semibold rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 cursor-pointer"
+               aria-label="Jumlah baris per halaman"
+               className="border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] font-mono font-medium rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/25 focus:border-[var(--color-accent)] cursor-pointer"
             >
                <option value={5}>5</option>
                <option value={10}>10</option>
@@ -37,8 +42,16 @@ export default function ItemPerPageKeuangan({
          </div>
 
          {totalCount > 0 && (
-            <div className="text-[var(--color-ink-muted)] text-[11px] font-medium">
-               Menampilkan <span className="font-semibold text-[var(--color-ink)]">{startItem} – {endItem}</span> dari <span className="font-semibold text-[var(--color-ink)]">{totalCount}</span> transaksi
+            <div className="text-[var(--color-ink-muted)] text-xs font-mono tabular-nums">
+               Menampilkan{" "}
+               <span className="font-semibold text-[var(--color-ink)]">
+                  {startItem}–{endItem}
+               </span>{" "}
+               dari{" "}
+               <span className="font-semibold text-[var(--color-ink)]">
+                  {totalCount}
+               </span>{" "}
+               transaksi
             </div>
          )}
       </div>

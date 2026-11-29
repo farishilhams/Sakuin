@@ -1,6 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Search, RotateCcw, X, SlidersHorizontal } from "lucide-react";
-import { motion } from "framer-motion";
 
 const WishlistFilter = ({
    onApplyFilters,
@@ -202,18 +201,15 @@ const WishlistFilter = ({
                   </div>
                </div>
 
-               {/* Reset Button */}
                <div className="flex justify-end pt-3 border-t border-[var(--color-border)]">
-                  <motion.button
+                  <button
                      type="button"
-                     whileHover={{ scale: 1.02 }}
-                     whileTap={{ scale: 0.98 }}
                      onClick={handleReset}
-                     className="px-3.5 py-1.5 rounded-xl border border-[var(--color-border)] hover:bg-[var(--color-bg)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                     className="btn-tactile min-h-[36px] px-3.5 py-1.5 rounded-xl border border-[var(--color-border)] hover:bg-[var(--color-surface-subtle)] text-[var(--color-ink)] text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                   >
-                     <RotateCcw size={13} className="stroke-[2.2]" />
-                     <span>Atur Ulang Filter</span>
-                  </motion.button>
+                     <RotateCcw size={13} className="stroke-[2]" />
+                     <span>Atur ulang filter</span>
+                  </button>
                </div>
             </div>
          </div>

@@ -1,4 +1,3 @@
-import React from "react";
 import {
    BrowserRouter as Router,
    Routes,
@@ -24,10 +23,6 @@ import ResetPassword from "./pages/ResetPassword";
 function App() {
    const isUnderMaintenance =
       import.meta.env.VITE_PUBLIC_MAINTENANCE_MODE === "true";
-   console.log(
-      "Maintenance mode:",
-      import.meta.env.VITE_PUBLIC_MAINTENANCE_MODE
-   );
 
    return (
       <ThemeProvider>
@@ -40,28 +35,28 @@ function App() {
                      background: "var(--color-surface)",
                      color: "var(--color-ink)",
                      border: "1px solid var(--color-border)",
-                     borderRadius: "12px",
-                     fontFamily: '"Instrument Sans", sans-serif',
+                     borderRadius: "14px",
+                     fontFamily: "var(--font-sans)",
                      fontSize: "0.875rem",
-                     boxShadow: "0 8px 24px -6px rgba(14, 36, 40, 0.12)",
+                     boxShadow: "0 8px 20px -6px rgba(14, 36, 40, 0.14)",
                      fontWeight: 500,
                      padding: "0.75rem 1rem",
                   },
                   success: {
                      style: {
-                        border: "1px solid var(--color-accent)",
+                        border: "1px solid var(--color-accent-soft)",
                      },
                      iconTheme: {
-                        primary: "var(--color-accent)",
+                        primary: "#0A5C64",
                         secondary: "#FFFFFF",
                      },
                   },
                   error: {
                      style: {
-                        border: "1px solid var(--color-danger)",
+                        border: "1px solid rgba(200, 50, 50, 0.3)",
                      },
                      iconTheme: {
-                        primary: "var(--color-danger)",
+                        primary: "#C83232",
                         secondary: "#FFFFFF",
                      },
                   },
@@ -72,33 +67,33 @@ function App() {
                {isUnderMaintenance ? (
                   <UnderMaintenancePage />
                ) : (
-                   <Routes>
-                      {/* Protected Routes wrapped in AppShell (DraggableFAB, BottomNav, Global Modals) */}
-                      <Route
-                         element={
-                            <ProtectedRoute>
-                               <AppShell />
-                            </ProtectedRoute>
-                         }
-                      >
-                         <Route path="/" element={<Dashboard />} />
-                         <Route path="/wishlist" element={<DashboardWishlist />} />
-                         <Route path="/history" element={<HistoryPage />} />
-                         <Route path="/riwayat" element={<HistoryPage />} />
-                         <Route path="/profile" element={<ProfilePage />} />
-                         <Route path="/profil" element={<ProfilePage />} />
-                      </Route>
+                  <Routes>
+                     {/* Protected Routes wrapped in AppShell */}
+                     <Route
+                        element={
+                           <ProtectedRoute>
+                              <AppShell />
+                           </ProtectedRoute>
+                        }
+                     >
+                        <Route path="/" element={<Dashboard />} />
+                        <Route path="/wishlist" element={<DashboardWishlist />} />
+                        <Route path="/history" element={<HistoryPage />} />
+                        <Route path="/riwayat" element={<HistoryPage />} />
+                        <Route path="/profile" element={<ProfilePage />} />
+                        <Route path="/profil" element={<ProfilePage />} />
+                     </Route>
 
-                      {/* Public Routes */}
-                      <Route path="/login" element={<Login initialMode="sign-in" />} />
-                      <Route path="/register" element={<Login initialMode="sign-up" />} />
-                      <Route path="/auth" element={<Login initialMode="sign-in" />} />
-                      <Route path="/forgot-password" element={<ForgotPassword />} />
-                      <Route path="/reset-password/:token" element={<ResetPassword />} />
-                      <Route path="/maintenance" element={<UnderMaintenancePage />} />
-                      <Route path="/auth/google/success" element={<GoogleAuthSuccess />} />
-                      <Route path="*" element={<NotFound />} />
-                   </Routes>
+                     {/* Public Routes */}
+                     <Route path="/login" element={<Login initialMode="sign-in" />} />
+                     <Route path="/register" element={<Login initialMode="sign-up" />} />
+                     <Route path="/auth" element={<Login initialMode="sign-in" />} />
+                     <Route path="/forgot-password" element={<ForgotPassword />} />
+                     <Route path="/reset-password/:token" element={<ResetPassword />} />
+                     <Route path="/maintenance" element={<UnderMaintenancePage />} />
+                     <Route path="/auth/google/success" element={<GoogleAuthSuccess />} />
+                     <Route path="*" element={<NotFound />} />
+                  </Routes>
                )}
             </Router>
          </AuthProvider>

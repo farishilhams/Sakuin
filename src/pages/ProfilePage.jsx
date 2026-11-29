@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect, useRef } from "react";
+import { useState, useContext, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import api from "../utils/api";
@@ -22,24 +22,12 @@ import {
    Trash2,
    Image as ImageIcon,
 } from "lucide-react";
-import { motion } from "framer-motion";
-import { setupScrollReveal } from "../utils/gsapAnimations";
 
 export default function ProfilePage() {
    const { user, logout, updateUser } = useContext(AuthContext);
    const navigate = useNavigate();
 
    const fileInputRef = useRef(null);
-   const mainRef = useRef(null);
-
-   useEffect(() => {
-      return setupScrollReveal(mainRef.current, "[data-gsap-reveal]", {
-         y: 20,
-         duration: 0.5,
-         stagger: 0.08,
-         start: "top 92%",
-      });
-   }, []);
 
    // Profile form states
    const [profileData, setProfileData] = useState({
@@ -324,7 +312,7 @@ export default function ProfilePage() {
             />
 
             {/* Main Content Area */}
-            <main ref={mainRef} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+            <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
                {/* Breadcrumb / Back button */}
                <div className="flex items-center justify-between">
                   <button
@@ -343,7 +331,7 @@ export default function ProfilePage() {
                </div>
 
                {/* Profile Hero Card */}
-               <div data-gsap-reveal className="ledger-card rounded-2xl p-6 sm:p-7 relative overflow-hidden">
+               <div className="panel-lit rounded-2xl p-6 sm:p-8 relative overflow-hidden">
                   <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
                      {/* Avatar container with instant camera trigger */}
                      <div className="relative group shrink-0">
@@ -383,11 +371,11 @@ export default function ProfilePage() {
                      {/* Info */}
                      <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
-                           <h1 className="text-xl sm:text-2xl font-semibold text-[var(--color-ink)] tracking-[-0.025em] truncate">
+                           <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--color-ink)] truncate">
                               {profileData.name || "Pengguna Sakuin"}
                            </h1>
-                           <span className="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
-                              {user?.provider === "google" ? "Akun Google" : "Terverifikasi"}
+                           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                              {user?.provider === "google" ? "Google Akun" : "Akun Terverifikasi"}
                            </span>
                         </div>
 
@@ -396,9 +384,9 @@ export default function ProfilePage() {
                            <span className="truncate">{profileData.email}</span>
                         </p>
 
-                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs text-[var(--color-ink-muted)] pt-2 border-t border-[var(--color-border)]">
+                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-[11px] text-[var(--color-ink-muted)] pt-2 border-t border-[var(--color-border)]">
                            <span className="flex items-center gap-1.5">
-                              <Calendar size={13} className="text-[var(--color-accent)]" />
+                              <Calendar size={13} className="text-emerald-500" />
                               <span>
                                  Bergabung:{" "}
                                  {user?.createdAt
@@ -429,7 +417,7 @@ export default function ProfilePage() {
                {/* Split Columns: Edit Profile & Change Password */}
                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Card 1: Form Edit Profil */}
-                  <div data-gsap-reveal className="ledger-card rounded-2xl p-6 sm:p-7">
+                  <div className="ledger-card rounded-2xl p-6 sm:p-7">
                      <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-[var(--color-border)]">
                         <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
                            <User size={18} className="stroke-[2]" />
@@ -596,31 +584,29 @@ export default function ProfilePage() {
                         </div>
 
                         <div className="pt-2">
-                           <motion.button
-                              whileHover={{ scale: 1.01 }}
-                              whileTap={{ scale: 0.99 }}
+                           <button
                               type="submit"
                               disabled={savingProfile}
-                              className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs tracking-wide shadow-xs disabled:opacity-50 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                              className="btn-tactile min-h-[42px] w-full py-2.5 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white font-medium text-sm disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                            >
                               {savingProfile ? (
                                  <>
                                     <Loader2 size={15} className="animate-spin" />
-                                    <span>Menyimpan Perubahan...</span>
+                                    <span>Menyimpan perubahan...</span>
                                  </>
                               ) : (
                                  <>
-                                    <Check size={15} className="stroke-[2.5]" />
-                                    <span>Simpan Informasi Profil</span>
+                                    <Check size={15} className="stroke-[2.2]" />
+                                    <span>Simpan informasi profil</span>
                                  </>
                               )}
-                           </motion.button>
+                           </button>
                         </div>
                      </form>
                   </div>
 
                   {/* Card 2: Form Ubah Kata Sandi */}
-                  <div data-gsap-reveal className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-7">
+                  <div className="ledger-card rounded-2xl p-6 sm:p-7">
                      <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-[var(--color-border)]">
                         <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-ink)] flex items-center justify-center shrink-0">
                            <KeyRound size={18} className="stroke-[2]" />
@@ -751,32 +737,19 @@ export default function ProfilePage() {
                   </div>
                </div>
 
-               {/* Financial Tips & Security Card */}
+               {/* Security Reminder */}
                <div className="p-4 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--color-ink-muted)]">
                   <div className="flex items-center gap-2">
-                     <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-                     <span>Tips Finansial: Pisahkan uang saku harian dan alokasikan tabungan di awal bulan.</span>
+                     <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] inline-block" />
+                     <span>Tips finansial: Pisahkan uang saku harian dan alokasikan tabungan di awal bulan.</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+                  <div className="flex items-center gap-1.5 text-[var(--color-accent)] font-medium">
                      <ShieldCheck size={14} />
-                     <span>Data Keuangan Terenkripsi</span>
+                     <span>Data keuangan terenkripsi</span>
                   </div>
                </div>
             </main>
          </div>
-
-         {/* Footer */}
-         <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-5 mt-12 mb-0 transition-colors">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--color-ink-muted)]">
-               <div className="flex items-center gap-2 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-                  <span>Sakuin — Kelola Uang Saku & Anggaran Cerdas</span>
-               </div>
-               <div className="text-[11px]">
-                  © {new Date().getFullYear()} Sakuin. Hak Cipta Dilindungi.
-               </div>
-            </div>
-         </footer>
       </div>
    );
 }

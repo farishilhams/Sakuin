@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { createWorker } from "tesseract.js";
 import { parseReceipt } from "../utils/receiptParser";
 import api from "../utils/api";

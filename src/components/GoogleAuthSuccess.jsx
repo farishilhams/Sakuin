@@ -1,4 +1,4 @@
-import React, { useEffect, useContext } from "react";
+import { useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { Loader2 } from "lucide-react";
@@ -20,18 +20,19 @@ const GoogleAuthSuccess = () => {
    return (
       <div className="flex items-center justify-center min-h-screen bg-[var(--color-bg)] p-4">
          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="text-center p-8 sm:p-10 border border-[var(--color-border)] bg-[var(--color-surface)] rounded-3xl shadow-xl max-w-sm w-full"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center p-8 sm:p-10 ledger-card rounded-2xl max-w-sm w-full"
          >
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-4">
-               <Loader2 size={26} className="animate-spin text-emerald-500" />
+            <div className="w-12 h-12 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center mx-auto mb-4">
+               <Loader2 size={22} className="animate-spin" />
             </div>
-            <h2 className="font-bold text-lg text-[var(--color-ink)] tracking-tight">
-               Mengotentikasi Akun...
+            <h2 className="font-semibold text-lg text-[var(--color-ink)] tracking-tight">
+               Mengotentikasi akun...
             </h2>
-            <p className="text-xs text-[var(--color-ink-muted)] mt-1.5 leading-relaxed">
-               Menyinkronkan sesi akun Google Anda dengan sistem Sakuin
+            <p className="text-sm text-[var(--color-ink-muted)] mt-1.5 leading-relaxed">
+               Menyinkronkan sesi akun Google Anda dengan sistem Sakuin.
             </p>
          </motion.div>
       </div>

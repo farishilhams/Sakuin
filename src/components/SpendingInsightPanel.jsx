@@ -1,18 +1,17 @@
-import React, { useMemo, useState } from "react";
-import PropTypes from "prop-types";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { PieChart } from "lucide-react";
 
 const CATEGORY_SWATCH = {
-   "Makanan & Minuman": { bar: "#0A5C64", darkBar: "#4DB693", dot: "bg-[#0A5C64] dark:bg-[#4DB693]" },
-   Transportasi: { bar: "#2B6CB0", darkBar: "#63B3ED", dot: "bg-[#2B6CB0] dark:bg-[#63B3ED]" },
-   Belanja: { bar: "#A8794A", darkBar: "#C9A45A", dot: "bg-[#A8794A] dark:bg-[#C9A45A]" },
-   Tagihan: { bar: "#C47612", darkBar: "#E5A94C", dot: "bg-[#C47612] dark:bg-[#E5A94C]" },
-   Hiburan: { bar: "#3B827E", darkBar: "#67C5BE", dot: "bg-[#3B827E] dark:bg-[#67C5BE]" },
-   Kesehatan: { bar: "#C83232", darkBar: "#F06A6A", dot: "bg-[#C83232] dark:bg-[#F06A6A]" },
-   Pendidikan: { bar: "#4A7C59", darkBar: "#74B489", dot: "bg-[#4A7C59] dark:bg-[#74B489]" },
-   "Kebutuhan Pribadi": { bar: "#6B7280", darkBar: "#9CA3AF", dot: "bg-[#6B7280] dark:bg-[#9CA3AF]" },
-   Lainnya: { bar: "#78716C", darkBar: "#A8A29E", dot: "bg-[#78716C] dark:bg-[#A8A29E]" },
+   "Makanan & Minuman": { dot: "bg-[#0A5C64] dark:bg-[#4DB693]" },
+   Transportasi: { dot: "bg-[#2B6CB0] dark:bg-[#63B3ED]" },
+   Belanja: { dot: "bg-[#A8794A] dark:bg-[#C9A45A]" },
+   Tagihan: { dot: "bg-[#C47612] dark:bg-[#E5A94C]" },
+   Hiburan: { dot: "bg-[#2C7A7B] dark:bg-[#5FD1B8]" },
+   Kesehatan: { dot: "bg-[#C83232] dark:bg-[#F06A6A]" },
+   Pendidikan: { dot: "bg-[#4A7C59] dark:bg-[#74B489]" },
+   "Kebutuhan Pribadi": { dot: "bg-[#526466] dark:bg-[#94A3A0]" },
+   Lainnya: { dot: "bg-[#78716C] dark:bg-[#A8A29E]" },
 };
 
 export default function SpendingInsightPanel({ transactions = [], isLoading = false }) {
@@ -72,7 +71,7 @@ export default function SpendingInsightPanel({ transactions = [], isLoading = fa
             {activeItem && !isLoading && (
                <div className="text-left sm:text-right">
                   <span className="text-xs text-[var(--color-ink-muted)] block">
-                     {hoveredCat ? activeItem.category : `Tertinggi: ${activeItem.category}`}
+                     {hoveredCat ? activeItem.category : `Terbesar: ${activeItem.category}`}
                   </span>
                   <span className="font-mono text-sm font-semibold text-[var(--color-ink)] tabular-nums">
                      {activeItem.percent.toFixed(1)}% · Rp {activeItem.amount.toLocaleString("id-ID")}
@@ -111,7 +110,7 @@ export default function SpendingInsightPanel({ transactions = [], isLoading = fa
                            initial={{ scaleX: 0 }}
                            animate={{ scaleX: 1, opacity: isMuted ? 0.35 : 1 }}
                            transition={{
-                              scaleX: { delay: idx * 0.04, duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                              scaleX: { delay: idx * 0.04, duration: 0.4, ease: [0.22, 1, 0.36, 1] },
                               opacity: { duration: 0.15 },
                            }}
                            style={{
@@ -130,17 +129,20 @@ export default function SpendingInsightPanel({ transactions = [], isLoading = fa
                   })}
                </div>
 
-               {/* Clean Legend Rows */}
-               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+               {/* Interactive Category Legend */}
+               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1.5">
                   {breakdown.items.slice(0, 6).map((item) => {
                      const isActive = hoveredCat === item.category;
                      return (
-                        <div
+                        <button
                            key={item.category}
+                           type="button"
                            onMouseEnter={() => setHoveredCat(item.category)}
                            onMouseLeave={() => setHoveredCat(null)}
-                           className={`flex items-center justify-between py-1.5 px-2.5 rounded-lg transition-colors cursor-default ${
-                              isActive ? "bg-[var(--color-surface-subtle)]" : ""
+                           onFocus={() => setHoveredCat(item.category)}
+                           onBlur={() => setHoveredCat(null)}
+                           className={`w-full flex items-center justify-between py-2 px-2.5 rounded-lg transition-colors text-left cursor-pointer ${
+                              isActive ? "bg-[var(--color-surface-subtle)]" : "hover:bg-[var(--color-surface-subtle)]/60"
                            }`}
                         >
                            <div className="flex items-center gap-2 min-w-0">
@@ -149,7 +151,7 @@ export default function SpendingInsightPanel({ transactions = [], isLoading = fa
                                  {item.category}
                               </span>
                            </div>
-                           <div className="flex items-center gap-2.5 shrink-0 font-mono tabular-nums text-xs">
+                           <div className="flex items-center gap-2 shrink-0 font-mono tabular-nums text-xs">
                               <span className="text-[var(--color-ink-muted)]">
                                  {Math.round(item.percent)}%
                               </span>
@@ -157,7 +159,7 @@ export default function SpendingInsightPanel({ transactions = [], isLoading = fa
                                  Rp {item.amount.toLocaleString("id-ID")}
                               </span>
                            </div>
-                        </div>
+                        </button>
                      );
                   })}
                </div>
@@ -166,8 +168,3 @@ export default function SpendingInsightPanel({ transactions = [], isLoading = fa
       </section>
    );
 }
-
-SpendingInsightPanel.propTypes = {
-   transactions: PropTypes.array,
-   isLoading: PropTypes.bool,
-};

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import WishlistDeleteConfirmation from "./WishlistDeleteConfirmation";
 import { Pencil, Trash2, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";

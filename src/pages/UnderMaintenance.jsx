@@ -1,4 +1,3 @@
-import React from "react";
 import { Wrench, RefreshCw } from "lucide-react";
 import { motion } from "framer-motion";
 

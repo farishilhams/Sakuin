@@ -1,12 +1,9 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback } from "react";
 import WishlistCard from "./WishlistCard";
 import WishlistFilter from "./WishlistFilter";
 import { Filter, Target, FolderX } from "lucide-react";
-import { motion } from "framer-motion";
-import { setupScrollReveal } from "../utils/gsapAnimations";
 
 const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
-   const gridRef = useRef(null);
    const [activeFilters, setActiveFilters] = useState({
       keyword: "",
       minPrice: "",
@@ -74,16 +71,6 @@ const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
       return result;
    }, [items, activeFilters]);
 
-   useEffect(() => {
-      if (isLoadingWishlists || filteredItems.length === 0) return;
-      return setupScrollReveal(gridRef.current, "[data-gsap-reveal]", {
-         y: 20,
-         duration: 0.45,
-         stagger: 0.06,
-         start: "top 92%",
-      });
-   }, [isLoadingWishlists, filteredItems.length]);
-
    const handleToggleFilters = () => {
       setShowFilters(!showFilters);
    };
@@ -117,23 +104,22 @@ const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
          {/* Title & Mobile Toggle */}
          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--color-border)]">
             <div>
-               <h2 className="font-extrabold text-xl sm:text-2xl text-[var(--color-ink)] tracking-tight">
-                  Daftar Target Wishlist
+               <h2 className="font-semibold text-xl sm:text-2xl text-[var(--color-ink)] tracking-[-0.02em]">
+                  Daftar target wishlist
                </h2>
-               <p className="text-xs text-[var(--color-ink-muted)] mt-0.5">
-                  Total <span className="font-semibold text-[var(--color-ink)]">{items.length} item</span> rencana pembelian
+               <p className="text-xs sm:text-[13px] text-[var(--color-ink-muted)] mt-0.5">
+                  Total <span className="font-mono font-semibold text-[var(--color-ink)]">{items.length} item</span> rencana pembelian
                </p>
             </div>
 
-            <motion.button
-               whileHover={{ scale: 1.02 }}
-               whileTap={{ scale: 0.98 }}
+            <button
+               type="button"
                onClick={handleToggleFilters}
-               className="md:hidden self-start px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-[var(--color-ink)] border border-[var(--color-border)] shadow-xs flex items-center gap-2 cursor-pointer transition-colors"
+               className="btn-tactile min-h-[40px] md:hidden self-start px-3.5 py-2 rounded-xl text-xs font-medium bg-[var(--color-surface)] hover:bg-[var(--color-surface-subtle)] text-[var(--color-ink)] border border-[var(--color-border)] flex items-center gap-2 cursor-pointer"
             >
-               <Filter size={15} className="stroke-[2.2]" />
-               <span>{showFilters ? "Sembunyikan Filter" : "Filter & Urutkan"}</span>
-            </motion.button>
+               <Filter size={15} className="stroke-[2]" />
+               <span>{showFilters ? "Sembunyikan filter" : "Filter & urutkan"}</span>
+            </button>
          </div>
 
          {/* Filter Component */}
@@ -155,16 +141,15 @@ const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
 
          {/* Grid Cards */}
          {filteredItems.length > 0 ? (
-            <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                {filteredItems.map((item, index) => (
-                  <div key={item._id || index} data-gsap-reveal>
-                     <WishlistCard
-                        item={item}
-                        onUpdate={onUpdate}
-                        onDelete={onDelete}
-                        index={index}
-                     />
-                  </div>
+                  <WishlistCard
+                     key={item._id || index}
+                     item={item}
+                     onUpdate={onUpdate}
+                     onDelete={onDelete}
+                     index={index}
+                  />
                ))}
             </div>
          ) : (

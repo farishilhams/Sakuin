@@ -7,11 +7,11 @@
     </linearGradient>
   </defs>
 
-  <!-- Base App Icon Tile (matches Header & Login brand mark) -->
+  <!-- Base App Icon Tile (Paper & Petrol Teal brand mark) -->
   <rect width="64" height="64" rx="16" fill="url(#sakuinGrad)" />
   <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1" />
 
-  <!-- Sakuin Wallet Mark (Lucide Wallet geometry, crisp at 16px+) -->
+  <!-- Sakuin Wallet Mark (crisp at 16px+) -->
   <g transform="translate(12.8, 12.8) scale(1.6)">
     <rect x="3" y="7" width="18" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.14" />
     <path

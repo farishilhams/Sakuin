@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { pageTransition } from "../utils/motionVariants";
@@ -17,7 +17,6 @@ export default function AppShell() {
 
    const handleTransactionSaved = (createdTx) => {
       setShowQuickAdd(false);
-      // Dispatch global custom event so active pages (Dashboard, etc.) can update data instantly
       window.dispatchEvent(
          new CustomEvent("sakuin:transaction-created", { detail: createdTx })
       );
@@ -25,10 +24,10 @@ export default function AppShell() {
 
    return (
       <div className="min-h-[100dvh] w-full relative flex flex-col bg-[var(--color-bg)] text-[var(--color-ink)] selection:bg-[var(--color-accent)] selection:text-white">
-         {/* Persistent Top Navigation Bar - Never unmounts or jumps across route changes */}
+         {/* Persistent Opaque Navigation Bar */}
          <Header onOpenScanner={() => setShowScanner(true)} />
 
-         {/* Render Active Route View with smooth GPU-friendly opacity transition */}
+         {/* Active Route View */}
          <div className="flex-1 w-full flex flex-col relative">
             <motion.div
                key={location.pathname}
@@ -37,24 +36,34 @@ export default function AppShell() {
                animate="animate"
                className="w-full flex-1 flex flex-col"
             >
-               <Outlet
-                  context={{
-                     openQuickAdd: () => setShowQuickAdd(true),
-                     openScanner: () => setShowScanner(true),
-                  }}
-               />
+               <Outlet />
             </motion.div>
          </div>
 
-         {/* Draggable AssistiveTouch Floating Action Button (iOS Style) */}
+         {/* Unified Editorial Footer */}
+         <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-5 pb-24 md:pb-5 transition-colors">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--color-ink-muted)]">
+               <div className="flex items-center gap-2 font-medium text-[var(--color-ink)]">
+                  <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] inline-block" />
+                  <span>Sakuin — Pengelola uang saku & anggaran pribadi</span>
+               </div>
+               <div className="font-mono text-xs tabular-nums">
+                  © {new Date().getFullYear()} Sakuin
+               </div>
+            </div>
+         </footer>
+
+         {/* Draggable Quick-Add FAB (Tablet & Desktop only; Mobile uses centered BottomNav CTA) */}
          {!showQuickAdd && !showScanner && !showHistory && (
-            <DraggableFAB onOpenQuickAdd={() => setShowQuickAdd(true)} />
+            <div className="hidden md:block">
+               <DraggableFAB onOpenQuickAdd={() => setShowQuickAdd(true)} />
+            </div>
          )}
 
-         {/* Mobile Bottom Navigation Bar (5 Items) - Zero Page Reload */}
+         {/* Mobile Bottom Navigation */}
          <BottomNav onOpenQuickAdd={() => setShowQuickAdd(true)} />
 
-         {/* Global Sat-Set Quick Transaction Modal */}
+         {/* Global Quick Transaction Modal */}
          {showQuickAdd && (
             <TransactionModal
                onClose={() => setShowQuickAdd(false)}
@@ -79,7 +88,7 @@ export default function AppShell() {
             />
          )}
 
-         {/* Global History Modal / Drawer (Overlay - No Page Refresh) */}
+         {/* Global History Modal */}
          {showHistory && (
             <HistoryModal
                onClose={() => setShowHistory(false)}

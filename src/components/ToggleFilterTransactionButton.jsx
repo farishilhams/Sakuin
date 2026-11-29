@@ -1,4 +1,3 @@
-import React from "react";
 import { Filter } from "lucide-react";
 
 export default function ToggleFilterTransactionButton({
@@ -7,11 +6,12 @@ export default function ToggleFilterTransactionButton({
 }) {
    return (
       <button
+         type="button"
          onClick={() => setShowSearchFilters(!showSearchFilters)}
-         className="sm:hidden text-xs font-semibold bg-[var(--color-surface)] text-[var(--color-ink)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 hover:bg-[var(--color-bg)] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+         className="btn-tactile min-h-[40px] sm:hidden text-xs font-medium bg-[var(--color-surface)] text-[var(--color-ink)] border border-[var(--color-border)] rounded-xl px-3.5 py-2 hover:bg-[var(--color-surface-subtle)] flex items-center justify-center gap-1.5 cursor-pointer"
       >
-         <Filter size={14} className="stroke-[2.2]" />
-         <span>{showSearchFilters ? "Tutup Filter" : "Filter Data"}</span>
+         <Filter size={14} className="stroke-[2]" />
+         <span>{showSearchFilters ? "Tutup filter" : "Filter data"}</span>
       </button>
    );
 }

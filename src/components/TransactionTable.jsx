@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import TransactionModal from "./TransactionModal";
 import api from "../utils/api";
 import toast from "react-hot-toast";
@@ -7,7 +7,8 @@ import ExportTransactionsPDF from "./ExportTransactionsPDF";
 import ItemPerPageKeuangan from "./ItemPerPageKeuangan";
 import TransactionFilter from "./TransactionFilter";
 import TransactionTableHeader from "./TransactionTableHeader";
-import TransactionTableBody, { categoryColors } from "./TransactionTableBody";
+import TransactionTableBody from "./TransactionTableBody";
+import { categoryColors } from "../utils/categoryColors";
 import ToggleFilterTransactionButton from "./ToggleFilterTransactionButton";
 import TransactionPagination from "./TransactionPagination";
 import { Plus, ReceiptText, Pencil, Trash2, Inbox } from "lucide-react";
@@ -27,12 +28,6 @@ const TransactionTable = ({
    // Pagination states
    const [currentPage, setCurrentPage] = useState(1);
    const [itemsPerPage, setItemsPerPage] = useState(10);
-   const [paginatedTransactions, setPaginatedTransactions] = useState(
-      () => (transactions || []).slice(0, 10)
-   );
-   const [totalPages, setTotalPages] = useState(
-      () => Math.max(1, Math.ceil((transactions || []).length / 10))
-   );
    const [showSearchFilters, setShowSearchFilters] = useState(false);
 
    // Search and filter states
@@ -42,20 +37,19 @@ const TransactionTable = ({
    const [searchAmountValue, setSearchAmountValue] = useState("");
    const [categoryFilter, setCategoryFilter] = useState("all");
    const [walletFilter, setWalletFilter] = useState("all");
-   const [filteredTransactions, setFilteredTransactions] = useState(() => transactions || []);
 
-   // Filter transactions based on search criteria
-   useEffect(() => {
-      if (!transactions || isLoadingTransactions) return;
-
+   // Pure derived filtering (zero flicker or double render)
+   const filteredTransactions = useMemo(() => {
+      if (!transactions || isLoadingTransactions) return transactions || [];
       let results = [...transactions];
 
       if (searchTerm) {
+         const q = searchTerm.toLowerCase();
          results = results.filter((tx) => {
             if (searchColumn === "all") {
                return (
-                  (tx.name || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
-                  (tx.category || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+                  (tx.name || "").toLowerCase().includes(q) ||
+                  (tx.category || "").toLowerCase().includes(q) ||
                   new Date(tx.date)
                      .toLocaleDateString("id-ID", {
                         day: "numeric",
@@ -63,9 +57,10 @@ const TransactionTable = ({
                         year: "numeric",
                      })
                      .toLowerCase()
-                     .includes(searchTerm.toLowerCase())
+                     .includes(q)
                );
-            } else if (searchColumn === "date") {
+            }
+            if (searchColumn === "date") {
                return new Date(tx.date)
                   .toLocaleDateString("id-ID", {
                      day: "numeric",
@@ -73,13 +68,13 @@ const TransactionTable = ({
                      year: "numeric",
                   })
                   .toLowerCase()
-                  .includes(searchTerm.toLowerCase());
-            } else if (searchColumn === "name") {
-               return (tx.name || "").toLowerCase().includes(searchTerm.toLowerCase());
-            } else if (searchColumn === "category") {
-               return (tx.category || "")
-                  .toLowerCase()
-                  .includes(searchTerm.toLowerCase());
+                  .includes(q);
+            }
+            if (searchColumn === "name") {
+               return (tx.name || "").toLowerCase().includes(q);
+            }
+            if (searchColumn === "category") {
+               return (tx.category || "").toLowerCase().includes(q);
             }
             return true;
          });
@@ -110,7 +105,8 @@ const TransactionTable = ({
 
       if (categoryFilter && categoryFilter !== "all") {
          results = results.filter((tx) => {
-            const cat = tx.category === "Makanan" ? "Makanan & Minuman" : tx.category;
+            const cat =
+               tx.category === "Makanan" ? "Makanan & Minuman" : tx.category;
             return cat === categoryFilter;
          });
       }
@@ -119,8 +115,7 @@ const TransactionTable = ({
          results = results.filter((tx) => tx.wallet === walletFilter);
       }
 
-      setFilteredTransactions(results);
-      setCurrentPage(1);
+      return results;
    }, [
       transactions,
       searchTerm,
@@ -132,45 +127,21 @@ const TransactionTable = ({
       isLoadingTransactions,
    ]);
 
-   // Paginate
-   useEffect(() => {
-      if (filteredTransactions.length === 0) {
-         setPaginatedTransactions([]);
-         setTotalPages(0);
-         return;
-      }
+   const totalPages = useMemo(() => {
+      if (filteredTransactions.length === 0) return 0;
+      if (itemsPerPage === "all") return 1;
+      return Math.ceil(filteredTransactions.length / itemsPerPage);
+   }, [filteredTransactions.length, itemsPerPage]);
 
-      if (itemsPerPage === "all") {
-         setPaginatedTransactions(filteredTransactions);
-         setTotalPages(1);
-         return;
-      }
+   const safePage = totalPages === 0 ? 1 : Math.min(currentPage, totalPages);
 
-      const calculatedTotalPages = Math.ceil(
-         filteredTransactions.length / itemsPerPage
-      );
-      setTotalPages(calculatedTotalPages);
-
-      if (currentPage > calculatedTotalPages) {
-         setCurrentPage(1);
-         return;
-      }
-
-      const indexOfLastItem = currentPage * itemsPerPage;
+   const paginatedTransactions = useMemo(() => {
+      if (filteredTransactions.length === 0) return [];
+      if (itemsPerPage === "all") return filteredTransactions;
+      const indexOfLastItem = safePage * itemsPerPage;
       const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-      const currentTransactions = filteredTransactions.slice(
-         indexOfFirstItem,
-         indexOfLastItem
-      );
-
-      setPaginatedTransactions(currentTransactions);
-   }, [filteredTransactions, currentPage, itemsPerPage]);
-
-   useEffect(() => {
-      if (transactions) {
-         setFilteredTransactions(transactions);
-      }
-   }, [transactions]);
+      return filteredTransactions.slice(indexOfFirstItem, indexOfLastItem);
+   }, [filteredTransactions, itemsPerPage, safePage]);
 
    const confirmDelete = (transaction) => {
       setTransactionToDelete(transaction);
@@ -183,10 +154,10 @@ const TransactionTable = ({
       setIsLoading(true);
       try {
          await api.delete(`/transactions/${transactionToDelete._id}`);
-         setTransactions(
-            transactions.filter((tx) => tx._id !== transactionToDelete._id)
+         setTransactions((prev) =>
+            prev.filter((tx) => tx._id !== transactionToDelete._id)
          );
-         toast.success("Transaksi berhasil dihapus!");
+         toast.success("Transaksi berhasil dihapus");
       } catch (error) {
          console.error("Delete transaction error", error);
          toast.error("Gagal menghapus transaksi");
@@ -218,6 +189,12 @@ const TransactionTable = ({
       setSearchAmountValue("");
       setCategoryFilter("all");
       setWalletFilter("all");
+      setCurrentPage(1);
+   };
+
+   const handleFilterChange = (setter) => (value) => {
+      setter(value);
+      setCurrentPage(1);
    };
 
    const pageNumbers = useMemo(() => {
@@ -226,40 +203,39 @@ const TransactionTable = ({
       }
 
       const pages = [1];
-      if (currentPage > 3) pages.push("...");
+      if (safePage > 3) pages.push("...");
 
-      const start = Math.max(2, currentPage - 1);
-      const end = Math.min(totalPages - 1, currentPage + 1);
+      const start = Math.max(2, safePage - 1);
+      const end = Math.min(totalPages - 1, safePage + 1);
 
       for (let i = start; i <= end; i++) {
          pages.push(i);
       }
 
-      if (currentPage < totalPages - 2) pages.push("...");
+      if (safePage < totalPages - 2) pages.push("...");
       if (totalPages > 1) pages.push(totalPages);
 
       return pages;
-   }, [currentPage, totalPages]);
+   }, [safePage, totalPages]);
 
    return (
-      <div className="ledger-card rounded-2xl p-5 sm:p-6 transition-colors">
-         {/* Top Section */}
+      <section className="ledger-card rounded-2xl p-5 sm:p-6">
+         {/* Top Header & Toolbar */}
          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 border-b border-[var(--color-border)] pb-4">
             <div className="flex items-center gap-3">
                <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
-                  <ReceiptText size={17} className="stroke-[2]" />
+                  <ReceiptText size={18} className="stroke-[2]" />
                </div>
                <div>
-                  <h2 className="font-semibold text-base text-[var(--color-ink)] leading-tight tracking-[-0.015em]">
-                     Jurnal transaksi
+                  <h2 className="font-semibold text-base sm:text-lg text-[var(--color-ink)] tracking-[-0.015em] leading-tight">
+                     Buku catatan transaksi
                   </h2>
-                  <p className="text-xs text-[var(--color-ink-muted)] mt-0.5">
-                     Riwayat lengkap pengeluaran dan pemasukan harian
+                  <p className="text-xs sm:text-[13px] text-[var(--color-ink-muted)] mt-0.5">
+                     Riwayat lengkap pengeluaran dan pemasukan pribadi
                   </p>
                </div>
             </div>
 
-            {/* Action Buttons Toolbar */}
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                <ToggleFilterTransactionButton
                   showSearchFilters={showSearchFilters}
@@ -289,17 +265,17 @@ const TransactionTable = ({
          {/* Filter Panel */}
          <TransactionFilter
             searchTerm={searchTerm}
-            setSearchTerm={setSearchTerm}
+            setSearchTerm={handleFilterChange(setSearchTerm)}
             searchColumn={searchColumn}
-            setSearchColumn={setSearchColumn}
+            setSearchColumn={handleFilterChange(setSearchColumn)}
             searchAmountOperator={searchAmountOperator}
-            setSearchAmountOperator={setSearchAmountOperator}
+            setSearchAmountOperator={handleFilterChange(setSearchAmountOperator)}
             searchAmountValue={searchAmountValue}
-            setSearchAmountValue={setSearchAmountValue}
+            setSearchAmountValue={handleFilterChange(setSearchAmountValue)}
             categoryFilter={categoryFilter}
-            setCategoryFilter={setCategoryFilter}
+            setCategoryFilter={handleFilterChange(setCategoryFilter)}
             walletFilter={walletFilter}
-            setWalletFilter={setWalletFilter}
+            setWalletFilter={handleFilterChange(setWalletFilter)}
             resetFilters={resetFilters}
             showSearchFilters={showSearchFilters}
             setShowSearchFilters={setShowSearchFilters}
@@ -308,16 +284,15 @@ const TransactionTable = ({
             handleSearchSubmit={handleSearchSubmit}
          />
 
-         {/* Row Selector & Range Info */}
          <ItemPerPageKeuangan
             itemsPerPage={itemsPerPage}
             setItemsPerPage={setItemsPerPage}
             filteredTransactions={filteredTransactions}
             setCurrentPage={setCurrentPage}
-            currentPage={currentPage}
+            currentPage={safePage}
          />
 
-         {/* Desktop Table View (Tablet & Laptop & Desktop) */}
+         {/* Desktop & Tablet Table View */}
          <div className="hidden md:block overflow-x-auto rounded-xl border border-[var(--color-border)] mt-4">
             <table className="w-full border-collapse">
                <TransactionTableHeader />
@@ -326,7 +301,7 @@ const TransactionTable = ({
                   filteredTransactions={filteredTransactions}
                   paginatedTransactions={paginatedTransactions}
                   itemsPerPage={itemsPerPage}
-                  currentPage={currentPage}
+                  currentPage={safePage}
                   openModalForEdit={openModalForEdit}
                   confirmDelete={confirmDelete}
                   transactions={transactions}
@@ -334,14 +309,17 @@ const TransactionTable = ({
             </table>
          </div>
 
-         {/* Mobile Card-Based Transaction Feed (iPhone & Android) */}
+         {/* Mobile Card Feed */}
          <div className="md:hidden flex flex-col gap-3 mt-4">
             {isLoadingTransactions ? (
                [1, 2, 3].map((i) => (
-                  <div key={i} className="p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] animate-pulse space-y-2">
-                     <div className="h-4 bg-[var(--color-border)] rounded w-1/3" />
-                     <div className="h-5 bg-[var(--color-border)] rounded w-2/3" />
-                     <div className="h-4 bg-[var(--color-border)] rounded w-1/2" />
+                  <div
+                     key={i}
+                     className="p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] animate-pulse space-y-2"
+                  >
+                     <div className="h-4 bg-[var(--color-surface-subtle)] rounded w-1/3" />
+                     <div className="h-5 bg-[var(--color-surface-subtle)] rounded w-2/3" />
+                     <div className="h-4 bg-[var(--color-surface-subtle)] rounded w-1/2" />
                   </div>
                ))
             ) : paginatedTransactions.length > 0 ? (
@@ -353,22 +331,28 @@ const TransactionTable = ({
                   return (
                      <motion.div
                         key={tx._id}
-                        initial={{ opacity: 0, y: 10 }}
+                        initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.22, delay: Math.min(idx * 0.03, 0.2) }}
+                        transition={{
+                           duration: 0.22,
+                           delay: Math.min(idx * 0.025, 0.15),
+                           ease: [0.22, 1, 0.36, 1],
+                        }}
                         className="p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] flex items-center justify-between gap-3"
                      >
                         <div className="flex flex-col gap-1 min-w-0">
                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${catStyle}`}>
+                              <span
+                                 className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${catStyle}`}
+                              >
                                  {tx.category}
                               </span>
                               {tx.wallet && (
-                                 <span className="text-[10px] text-[var(--color-ink-muted)] bg-[var(--color-surface)] px-1.5 py-0.5 rounded border border-[var(--color-border)]">
+                                 <span className="text-[11px] text-[var(--color-ink-muted)] bg-[var(--color-surface)] px-2 py-0.5 rounded border border-[var(--color-border)]">
                                     {tx.wallet}
                                  </span>
                               )}
-                              <span className="text-[11px] text-[var(--color-ink-muted)]">
+                              <span className="text-[11px] font-mono text-[var(--color-ink-muted)] tabular-nums">
                                  {new Date(tx.date).toLocaleDateString("id-ID", {
                                     day: "numeric",
                                     month: "short",
@@ -379,53 +363,57 @@ const TransactionTable = ({
                               {tx.name}
                            </h4>
                            {tx.notes && (
-                              <span className="text-[11px] text-[var(--color-ink-muted)] truncate block">
+                              <span className="text-xs text-[var(--color-ink-muted)] truncate block">
                                  {tx.notes}
                               </span>
                            )}
                            <p
-                              className={`font-extrabold text-sm font-mono tabular-nums ${
+                              className={`font-semibold text-sm font-mono tabular-nums ${
                                  tx.type === "income"
-                                    ? "text-emerald-600 dark:text-emerald-400"
+                                    ? "text-[var(--color-accent)]"
                                     : "text-[var(--color-ink)]"
                               }`}
                            >
-                              {tx.type === "income" ? "+ " : ""}Rp {Number(tx.amount).toLocaleString("id-ID")}
+                              {tx.type === "income" ? "+ " : ""}Rp{" "}
+                              {Number(tx.amount).toLocaleString("id-ID")}
                            </p>
                         </div>
 
                         <div className="flex items-center gap-1 shrink-0">
                            <button
+                              type="button"
                               onClick={() => openModalForEdit(tx)}
-                              className="p-2 rounded-lg text-[var(--color-ink-muted)] hover:text-emerald-600 hover:bg-emerald-500/10 transition-colors"
-                              title="Edit Transaksi"
+                              className="p-2.5 rounded-xl text-[var(--color-ink-muted)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors cursor-pointer"
+                              title="Edit transaksi"
+                              aria-label={`Edit ${tx.name}`}
                            >
-                              <Pencil size={15} className="stroke-[2.2]" />
+                              <Pencil size={16} className="stroke-[2]" />
                            </button>
                            <button
+                              type="button"
                               onClick={() => confirmDelete(tx)}
-                              className="p-2 rounded-lg text-[var(--color-ink-muted)] hover:text-rose-600 hover:bg-rose-500/10 transition-colors"
-                              title="Hapus Transaksi"
+                              className="p-2.5 rounded-xl text-[var(--color-ink-muted)] hover:text-[var(--color-danger)] hover:bg-rose-500/10 transition-colors cursor-pointer"
+                              title="Hapus transaksi"
+                              aria-label={`Hapus ${tx.name}`}
                            >
-                              <Trash2 size={15} className="stroke-[2.2]" />
+                              <Trash2 size={16} className="stroke-[2]" />
                            </button>
                         </div>
                      </motion.div>
                   );
                })
             ) : (
-               <div className="py-10 text-center text-xs text-[var(--color-ink-muted)] border border-dashed border-[var(--color-border)] rounded-xl flex flex-col items-center justify-center gap-2">
+               <div className="py-10 text-center text-sm text-[var(--color-ink-muted)] border border-dashed border-[var(--color-border)] rounded-xl flex flex-col items-center justify-center gap-2">
                   <Inbox size={24} className="opacity-50" />
                   <span>Belum ada transaksi</span>
                </div>
             )}
          </div>
 
-         {/* Pagination */}
          {totalPages > 1 && (
             <div className="mt-5">
                <TransactionPagination
-                  currentPage={currentPage}
+                  currentPage={safePage}
                   totalPages={totalPages}
                   pageNumbers={pageNumbers}
                   goToPage={goToPage}
@@ -433,7 +421,6 @@ const TransactionTable = ({
             </div>
          )}
 
-         {/* Modals */}
          {showModal && (
             <TransactionModal
                onClose={() => setShowModal(false)}
@@ -454,7 +441,7 @@ const TransactionTable = ({
             transactionAmount={transactionToDelete?.amount}
             isLoading={isLoading}
          />
-      </div>
+      </section>
    );
 };
 

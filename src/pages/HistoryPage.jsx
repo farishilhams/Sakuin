@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
 import HistoryDeleteConfirmation from "../components/HistoryDeleteConfirmation";
@@ -18,7 +18,6 @@ import {
    Clock,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { setupScrollReveal } from "../utils/gsapAnimations";
 import { getCache, setCache, getStoredUserId } from "../utils/cacheHelper";
 
 const getMonthName = (month) => {
@@ -54,7 +53,6 @@ const categoryBadgeStyles = {
 
 export default function HistoryPage() {
    const navigate = useNavigate();
-   const listRef = useRef(null);
    const userId = getStoredUserId();
 
    const [historyList, setHistoryList] = useState(() => getCache("history", userId) || []);
@@ -109,16 +107,6 @@ export default function HistoryPage() {
    useEffect(() => {
       fetchHistory();
    }, [fetchHistory]);
-
-   useEffect(() => {
-      if (isLoading || historyList.length === 0) return;
-      return setupScrollReveal(listRef.current, "[data-gsap-reveal]", {
-         y: 18,
-         duration: 0.45,
-         stagger: 0.06,
-         start: "top 92%",
-      });
-   }, [isLoading, historyList.length]);
 
    // Toggle status accordion per periode
    const togglePeriod = (id) => {
@@ -222,10 +210,10 @@ export default function HistoryPage() {
                </div>
 
                {/* Banner Header Riwayat */}
-               <div className="ledger-card rounded-2xl p-6 sm:p-7 relative overflow-hidden">
+               <div className="panel-lit rounded-2xl p-6 sm:p-8 relative overflow-hidden">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                      <div className="flex items-center gap-3.5">
-                        <div className="w-11 h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
+                        <div className="w-11 h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
                            <Archive size={20} className="stroke-[2]" />
                         </div>
                         <div>
@@ -237,8 +225,8 @@ export default function HistoryPage() {
                                  {historyList.length} periode
                               </span>
                            </div>
-                           <p className="text-sm text-[var(--color-ink-muted)] mt-1">
-                              Rekapitulasi total pengeluaran per bulan yang telah diarsipkan
+                           <p className="text-sm text-[var(--color-ink-muted)] mt-0.5">
+                              Rekapitulasi total pengeluaran per bulan yang telah ditutup dan diarsipkan.
                            </p>
                         </div>
                      </div>
@@ -247,7 +235,7 @@ export default function HistoryPage() {
                         <span className="text-xs font-medium text-[var(--color-ink-muted)] block">
                            Total terarsip
                         </span>
-                        <span className="text-xl sm:text-2xl font-semibold font-mono tabular-nums text-[var(--color-accent)]">
+                        <span className="text-xl sm:text-2xl font-semibold font-mono tabular-nums text-[var(--color-ink)]">
                            Rp {Number(grandTotal).toLocaleString("id-ID")}
                         </span>
                      </div>
@@ -290,10 +278,10 @@ export default function HistoryPage() {
                </div>
 
                {/* Accordion History List */}
-               <div ref={listRef} className="space-y-4">
+               <div className="space-y-4">
                   {isLoading ? (
                      <div className="py-20 text-center text-xs text-[var(--color-ink-muted)] flex flex-col items-center justify-center gap-3">
-                        <Loader2 size={28} className="animate-spin text-emerald-500" />
+                        <Loader2 size={28} className="animate-spin text-[var(--color-accent)]" />
                         <span className="font-medium">Memuat arsip riwayat pengeluaran...</span>
                      </div>
                   ) : filteredHistory.length > 0 ? (
@@ -305,19 +293,18 @@ export default function HistoryPage() {
                         return (
                            <div
                               key={item._id}
-                              data-gsap-reveal
-                              className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl shadow-xs transition-colors overflow-hidden"
+                              className="ledger-card rounded-2xl overflow-hidden"
                            >
                               {/* Accordion Trigger Header */}
                               <div
                                  onClick={() => togglePeriod(item._id)}
-                                 className="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[var(--color-surface-hover)] transition-colors select-none"
+                                 className="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[var(--color-surface-subtle)]/50 transition-colors select-none"
                               >
                                  <div className="flex items-center gap-3 min-w-0">
                                     <div
                                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                                           isExpanded
-                                             ? "bg-emerald-500 text-white shadow-xs"
+                                             ? "bg-[var(--color-accent)] text-white"
                                              : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                                        }`}
                                     >
@@ -428,17 +415,17 @@ export default function HistoryPage() {
                         );
                      })
                   ) : (
-                     <div className="bg-[var(--color-surface)] border border-dashed border-[var(--color-border)] rounded-3xl p-12 text-center shadow-xs">
-                        <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-3">
-                           <Inbox size={28} className="stroke-[1.8]" />
+                     <div className="bg-[var(--color-surface)] border border-dashed border-[var(--color-border)] rounded-2xl p-12 text-center">
+                        <div className="w-12 h-12 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center mx-auto mb-3">
+                           <Inbox size={24} className="stroke-[1.8]" />
                         </div>
-                        <h3 className="font-bold text-base text-[var(--color-ink)]">
-                           Belum Ada Arsip Pengeluaran
+                        <h3 className="font-semibold text-base text-[var(--color-ink)]">
+                           Belum ada arsip pengeluaran
                         </h3>
-                        <p className="text-xs text-[var(--color-ink-muted)] mt-1 max-w-md mx-auto">
+                        <p className="text-xs sm:text-sm text-[var(--color-ink-muted)] mt-1 max-w-md mx-auto">
                            {searchQuery
                               ? "Tidak ditemukan periode arsip yang sesuai dengan kata kunci pencarian Anda."
-                              : "Gunakan tombol Arsipkan Pengeluaran Bulan Ini pada halaman dashboard untuk menutup periode berjalan dan mengarsipkan total belanja bulanan."}
+                              : "Gunakan tombol Arsipkan Bulan Ini pada halaman utama untuk menutup dan menyimpan ringkasan periode berjalan."}
                         </p>
                         {searchQuery && (
                            <button
@@ -447,9 +434,9 @@ export default function HistoryPage() {
                                  setSearchQuery("");
                                  setSelectedYear("all");
                               }}
-                              className="mt-4 px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-xs transition-colors cursor-pointer"
+                              className="btn-tactile mt-4 px-4 py-2 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white font-medium text-xs cursor-pointer"
                            >
-                              Reset Pencarian
+                              Reset pencarian
                            </button>
                         )}
                      </div>
@@ -457,19 +444,6 @@ export default function HistoryPage() {
                </div>
             </main>
          </div>
-
-         {/* Footer */}
-         <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-5 mt-12 mb-0 transition-colors">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--color-ink-muted)]">
-               <div className="flex items-center gap-2 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-                  <span>Sakuin — Riwayat & Arsip Pengeluaran Cerdas</span>
-               </div>
-               <div className="text-[11px]">
-                  © {new Date().getFullYear()} Sakuin. Hak Cipta Dilindungi.
-               </div>
-            </div>
-         </footer>
 
          {/* Delete Confirmation Modal */}
          <HistoryDeleteConfirmation

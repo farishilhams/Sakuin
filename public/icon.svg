@@ -7,7 +7,7 @@
     </linearGradient>
   </defs>
 
-  <!-- Base App Icon Tile (matches Header & Login brand mark) -->
+  <!-- Base App Icon Tile (Paper & Petrol Teal brand mark) -->
   <rect width="64" height="64" rx="16" fill="url(#sakuinGrad)" />
   <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1" />
 

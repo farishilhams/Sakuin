@@ -1,75 +1,63 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { ChevronDown, ChevronUp, BookOpen } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+
+const GUIDE_ITEMS = [
+   {
+      title: "Atur plafon & alokasi anggaran",
+      desc: "Isi pemasukan bulanan lalu bagi habis ke enam pos kategori agar total alokasi seimbang.",
+   },
+   {
+      title: "Pindai struk & bukti QRIS",
+      desc: "Gunakan tombol Pindai Struk untuk membaca nominal, tanggal, dan nama merchant otomatis.",
+   },
+   {
+      title: "Pantau transaksi real-time",
+      desc: "Setiap pengeluaran dan pemasukan langsung memperbarui sisa saldo serta grafik kategori.",
+   },
+   {
+      title: "Arsip akhir bulan & wishlist",
+      desc: "Rekap buku pengeluaran bulanan dan kelola target barang impian di tab Wishlist.",
+   },
+];
 
 export default function TipsPenggunaanAtDashboard() {
    const [isOpen, setIsOpen] = useState(false);
 
-   const tips = [
-      {
-         step: "01",
-         title: "Setup Budget & Pemasukan",
-         desc: "Tentukan estimasi dana masuk dan alokasikan budget per kategori belanja Anda.",
-      },
-      {
-         step: "02",
-         title: "Pindai Struk & Bukti QRIS",
-         desc: "Gunakan tombol Pindai Struk di pojok kanan bawah atau header untuk membaca struk dan QRIS otomatis.",
-      },
-      {
-         step: "03",
-         title: "Catat Pengeluaran Harian",
-         desc: "Setiap transaksi otomatis memperbarui grafik per kategori secara real-time.",
-      },
-      {
-         step: "04",
-         title: "Arsip Bulanan & Wishlist",
-         desc: "Tutup buku di akhir bulan dan rencanakan tabungan barang impian di menu Wishlist.",
-      },
-   ];
-
    return (
       <div className="w-full">
          <button
+            type="button"
+            aria-expanded={isOpen}
             onClick={() => setIsOpen(!isOpen)}
-            className="w-full text-xs font-semibold py-2.5 px-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] hover:bg-slate-200 dark:hover:bg-slate-800 text-[var(--color-ink)] flex items-center justify-between transition-colors cursor-pointer"
+            className="btn-tactile min-h-[40px] w-full text-xs sm:text-[13px] font-medium py-2.5 px-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] hover:bg-[var(--color-surface-subtle)] text-[var(--color-ink)] flex items-center justify-between cursor-pointer"
          >
             <span className="flex items-center gap-2">
-               <BookOpen size={15} className="text-emerald-500 stroke-[2.2]" />
-               <span>Panduan Cepat Penggunaan Sakuin</span>
+               <BookOpen size={15} className="text-[var(--color-accent)] stroke-[2]" />
+               <span>Panduan ringkas pengelolaan Sakuin</span>
             </span>
             {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
          </button>
 
-         <AnimatePresence>
-            {isOpen && (
-               <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="overflow-hidden mt-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 space-y-3"
-               >
-                  {tips.map((item) => (
-                     <div
-                        key={item.step}
-                        className="flex items-start gap-3 pb-2.5 border-b border-[var(--color-border)] last:border-b-0 last:pb-0"
-                     >
-                        <span className="text-[11px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-md shrink-0">
-                           {item.step}
-                        </span>
-                        <div>
-                           <h4 className="text-xs font-bold text-[var(--color-ink)]">
-                              {item.title}
-                           </h4>
-                           <p className="text-xs text-[var(--color-ink-muted)] mt-0.5">
-                              {item.desc}
-                           </p>
-                        </div>
+         {isOpen && (
+            <div className="mt-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 divide-y divide-[var(--color-border)]">
+               {GUIDE_ITEMS.map((item) => (
+                  <div
+                     key={item.title}
+                     className="py-2.5 first:pt-0 last:pb-0 flex items-start gap-2.5"
+                  >
+                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] mt-1.5 shrink-0" />
+                     <div>
+                        <h4 className="text-xs font-semibold text-[var(--color-ink)]">
+                           {item.title}
+                        </h4>
+                        <p className="text-xs text-[var(--color-ink-muted)] mt-0.5 leading-relaxed">
+                           {item.desc}
+                        </p>
                      </div>
-                  ))}
-               </motion.div>
-            )}
-         </AnimatePresence>
+                  </div>
+               ))}
+            </div>
+         )}
       </div>
    );
 }

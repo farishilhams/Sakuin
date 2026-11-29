@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useCallback } from "react";
+import { createContext, useState, useEffect, useCallback } from "react";
 import api, {
    isTokenValid,
    clearStoredAuth,
@@ -169,7 +169,7 @@ export const AuthProvider = ({ children }) => {
          try {
             // Attempt a lightweight request to wake the server
             await api.get(`${apiUrl}/health-check`);
-         } catch (error) {
+         } catch {
             // Ignore errors - just trying to wake up the server
             console.log("Server wake-up request sent");
          }
