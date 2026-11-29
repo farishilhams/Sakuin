@@ -13,7 +13,8 @@ import {
    FileText,
    ChevronDown,
    ChevronUp,
-   Scan,
+   ScanLine,
+   QrCode,
 } from "lucide-react";
 
 export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSaved }) {
@@ -187,22 +188,22 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
                animate={{ opacity: 1, scale: 1, y: 0 }}
                exit={{ opacity: 0, scale: 0.95, y: 20 }}
                transition={{ duration: 0.2, ease: "easeOut" }}
-               className="relative w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+               className="relative w-full max-w-2xl bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
             >
                {/* Header Modal */}
-               <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
-                  <div className="flex items-center gap-2.5">
-                     <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                        <Scan size={20} className="stroke-[2.5]" />
+               <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
+                  <div className="flex items-center gap-3">
+                     <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
+                        <ScanLine size={18} className="stroke-[2]" />
                      </div>
                      <div>
-                        <h3 className="font-semibold text-base sm:text-lg text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                           <span>Pindai Bukti Transaksi & QRIS</span>
-                           <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 px-2 py-0.5 rounded-full">
-                              Pindai Otomatis
+                        <h3 className="font-semibold text-base sm:text-lg text-[var(--color-ink)] flex items-center gap-2">
+                           <span>Pindai bukti transaksi & QRIS</span>
+                           <span className="inline-flex items-center text-[11px] font-medium bg-[var(--color-accent-soft)] text-[var(--color-accent)] px-2 py-0.5 rounded-lg">
+                              OCR otomatis
                            </span>
                         </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-[var(--color-ink-muted)]">
                            Foto struk belanja atau unggah tangkapan layar bukti transfer QRIS
                         </p>
                      </div>
@@ -210,7 +211,7 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
 
                   <button
                      onClick={handleClose}
-                     className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                     className="p-2 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] rounded-lg hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
                      aria-label="Tutup"
                   >
                      <X size={18} />
@@ -221,7 +222,7 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
                <div className="p-6 overflow-y-auto space-y-6 flex-1">
                   {/* Upload / Capture Section */}
                   {!imagePreview ? (
-                     <div className="border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 rounded-2xl p-8 text-center transition-colors bg-slate-50/60 dark:bg-slate-800/20">
+                     <div className="border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] rounded-2xl p-8 text-center transition-colors bg-[var(--color-bg)]">
                         <input
                            type="file"
                            ref={fileInputRef}
@@ -238,15 +239,15 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
                            className="hidden"
                         />
 
-                        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-inner">
-                           <Scan size={32} />
+                        <div className="w-14 h-14 mx-auto mb-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent)] flex items-center justify-center">
+                           <QrCode size={26} className="stroke-[1.8]" />
                         </div>
 
-                        <h4 className="font-semibold text-slate-900 dark:text-slate-100 text-base mb-1">
-                           Unggah atau Ambil Foto Struk
+                        <h4 className="font-semibold text-[var(--color-ink)] text-base mb-1">
+                           Unggah atau ambil foto struk
                         </h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-6">
-                           Sistem secara cerdas mengenali struk fisik (Indomaret, Alfamart, dll.) atau bukti transfer QRIS (BCA, Mandiri, GoPay, OVO, Dana).
+                        <p className="text-xs sm:text-[13px] text-[var(--color-ink-muted)] max-w-sm mx-auto mb-6">
+                           Membaca struk fisik belanja atau bukti transfer QRIS (BCA, Mandiri, GoPay, OVO, DANA) langsung ke form transaksi.
                         </p>
 
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

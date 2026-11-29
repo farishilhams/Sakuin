@@ -7,26 +7,19 @@
     </linearGradient>
   </defs>
 
-  <!-- Base App Icon Tile (Paper & Petrol Teal brand mark) -->
+  <!-- Base App Icon Tile -->
   <rect width="64" height="64" rx="16" fill="url(#sakuinGrad)" />
   <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1" />
 
-  <!-- Sakuin Wallet Mark (crisp at 16px+) -->
-  <g transform="translate(12.8, 12.8) scale(1.6)">
-    <rect x="3" y="7" width="18" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.14" />
-    <path
-      d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
-      stroke="#FFFFFF"
-      stroke-width="2.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-    <path
-      d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"
-      stroke="#FFFFFF"
-      stroke-width="2.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-  </g>
+  <!-- Tucked warm-brass ledger card -->
+  <rect x="19" y="13" width="26" height="14" rx="4" fill="#C9A45A" />
+
+  <!-- Crisp paper pocket body with sculpted V-mouth -->
+  <path
+    d="M15 24.5H25.2L32 29.8L38.8 24.5H49V38C49 44.6274 43.6274 50 37 50H27C20.3726 50 15 44.6274 15 38V24.5Z"
+    fill="#F4F5F2"
+  />
+
+  <!-- Pocket snap button -->
+  <circle cx="32" cy="38" r="3.4" fill="#0A5C64" />
 </svg>

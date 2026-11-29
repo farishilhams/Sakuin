@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import api from "../utils/api";
 import toast from "react-hot-toast";
 import TipsPenggunaanAtDashboard from "./TipsPenggunaanAtDashboard";
-import { Check, Coins, Loader2, CalendarDays, Pencil } from "lucide-react";
+import { Check, Banknote, Loader2, CalendarDays, Pencil } from "lucide-react";
 
 function getActivePeriodLabel() {
    return new Intl.DateTimeFormat("id-ID", {
@@ -63,7 +63,7 @@ const MonthlyIncomeCard = ({ monthlyIncome, setMonthlyIncome }) => {
          <div>
             <div className="flex items-start gap-3 pb-4 mb-5 border-b border-[var(--color-border)]">
                <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
-                  <Coins size={18} className="stroke-[2]" />
+                  <Banknote size={18} className="stroke-[2]" />
                </div>
                <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 flex-wrap">

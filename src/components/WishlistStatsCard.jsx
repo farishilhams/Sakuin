@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
-import { Target, Coins } from "lucide-react";
+import { Target, Calculator } from "lucide-react";
 import { useCountUp } from "../utils/gsapAnimations";
 
 const WishlistStatsCard = ({ title, value, isPrice = false }) => {
-   const Icon = isPrice ? Coins : Target;
+   const Icon = isPrice ? Calculator : Target;
    const animatedValue = useCountUp(value, 0.55);
 
    return (

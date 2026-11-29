@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import api from "../utils/api";
 import toast from "react-hot-toast";
-import { Check, Layers, Loader2 } from "lucide-react";
+import { Check, SlidersHorizontal, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 const BudgetEditor = ({
@@ -79,7 +79,7 @@ const BudgetEditor = ({
          <div>
             <div className="flex items-start gap-3 pb-4 mb-5 border-b border-[var(--color-border)]">
                <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
-                  <Layers size={18} className="stroke-[2]" />
+                  <SlidersHorizontal size={18} className="stroke-[2]" />
                </div>
                <div>
                   <h2 className="font-semibold text-base sm:text-lg text-[var(--color-ink)] tracking-[-0.015em] leading-tight">

@@ -20,11 +20,11 @@ import {
    Search,
    Plus,
    TrendingUp,
-   Banknote,
+   Coins,
    Gift,
    ArrowDownLeft,
    Briefcase,
-   Star,
+   Laptop,
    ArrowDownRight,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -48,17 +48,17 @@ const defaultCategories = [
 // Kategori khusus untuk transaksi Pemasukan
 const incomeCategories = [
    { name: "Gaji", icon: Briefcase, color: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/15" },
-   { name: "Freelance", icon: Star, color: "text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/20 hover:bg-sky-500/15" },
-   { name: "Bonus", icon: TrendingUp, color: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20 hover:bg-amber-500/15" },
+   { name: "Freelance", icon: Laptop, color: "text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/20 hover:bg-sky-500/15" },
+   { name: "Bonus", icon: Coins, color: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20 hover:bg-amber-500/15" },
    { name: "Transfer Masuk", icon: ArrowDownLeft, color: "text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20 hover:bg-blue-500/15" },
-   { name: "Investasi", icon: Banknote, color: "text-teal-600 dark:text-teal-400 bg-teal-500/10 border-teal-500/20 hover:bg-teal-500/15" },
+   { name: "Investasi", icon: TrendingUp, color: "text-teal-600 dark:text-teal-400 bg-teal-500/10 border-teal-500/20 hover:bg-teal-500/15" },
    { name: "Hadiah", icon: Gift, color: "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20 hover:bg-rose-500/15" },
    { name: "Lainnya Pemasukan", icon: MoreHorizontal, color: "text-slate-500 bg-slate-500/10 border-slate-500/20 hover:bg-slate-500/20" },
 ];
 
 const quickPrimaryWallets = ["Tunai", "BCA", "Mandiri", "GoPay", "ShopeePay", "DANA"];
 const quickAdditions = [10000, 20000, 50000, 100000];
-const customColorOptions = ["#10B981", "#2563EB", "#8B5CF6", "#F59E0B", "#EC4899", "#06B6D4"];
+const customColorOptions = ["#0A5C64", "#2563EB", "#4DB693", "#D97706", "#DC2626", "#0D9488"];
 
 const TransactionModal = ({
    onClose,

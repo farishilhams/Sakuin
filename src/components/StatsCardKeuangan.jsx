@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { PiggyBank, ArrowDownRight, Wallet } from "lucide-react";
+import { Gauge, TrendingDown, Wallet } from "lucide-react";
 import { useCountUp } from "../utils/gsapAnimations";
 
 const StatsCardKeuangan = ({
@@ -155,7 +155,7 @@ const StatsCardKeuangan = ({
                      Total pengeluaran bulan ini
                   </h3>
                   <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-danger)] flex items-center justify-center shrink-0">
-                     <ArrowDownRight size={18} className="stroke-[2]" />
+                     <TrendingDown size={18} className="stroke-[2]" />
                   </div>
                </div>
 
@@ -193,7 +193,7 @@ const StatsCardKeuangan = ({
                      Total alokasi anggaran
                   </h3>
                   <div className="w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
-                     <PiggyBank size={18} className="stroke-[2]" />
+                     <Gauge size={18} className="stroke-[2]" />
                   </div>
                </div>
 

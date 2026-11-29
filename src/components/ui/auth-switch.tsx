@@ -11,10 +11,30 @@ import {
    EyeOff,
    ArrowRight,
    Loader2,
-   Wallet,
    ShieldCheck,
-   PieChart,
 } from "lucide-react";
+import SakuinLogo from "../SakuinLogo";
+
+const GoogleLogo = () => (
+   <svg width="18" height="18" viewBox="0 0 24 24" className="shrink-0" aria-hidden="true">
+      <path
+         fill="#4285F4"
+         d="M21.8,12.1c0-0.7-0.1-1.4-0.2-2.1H12v3.9h5.5c-0.2,1.2-0.9,2.3-2,3v2.5h3.2C20.2,17.5,21.8,15,21.8,12.1z"
+      />
+      <path
+         fill="#34A853"
+         d="M12,22c2.7,0,4.9-0.9,6.5-2.4l-3.2-2.5c-0.9,0.6-2,0.9-3.4,0.9c-2.6,0-4.7-1.7-5.5-4.1H3.1v2.6C4.8,19.7,8.2,22,12,22z"
+      />
+      <path
+         fill="#FBBC05"
+         d="M6.5,13.9c-0.2-0.6-0.3-1.2-0.3-1.9c0-0.7,0.1-1.3,0.3-1.9V7.6H3.1C2.4,9,2,10.5,2,12s0.4,3,1.1,4.4L6.5,13.9z"
+      />
+      <path
+         fill="#EA4335"
+         d="M12,5.8c1.4,0,2.7,0.5,3.8,1.5l2.8-2.8C16.9,2.9,14.7,2,12,2C8.2,2,4.8,4.3,3.1,7.6l3.4,2.6C7.3,7.5,9.5,5.8,12,5.8z"
+      />
+   </svg>
+);
 
 export interface AuthSwitchProps {
    initialMode?: "sign-in" | "sign-up";
@@ -217,10 +237,8 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
             <div className="w-full max-w-md mx-auto bg-[#171A1A] border border-white/10 rounded-2xl p-5 sm:p-7 shadow-2xl">
                {/* Brand Header */}
                <div className="flex items-center justify-center gap-2.5 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#0A5C64] flex items-center justify-center text-white">
-                     <Wallet size={20} className="stroke-[2.2]" />
-                  </div>
-                  <span className="font-extrabold text-2xl tracking-tight text-white">
+                  <SakuinLogo className="w-10 h-10 shrink-0" />
+                  <span className="font-semibold text-2xl tracking-[-0.03em] text-white">
                      Saku<span className="text-[#4DB693]">in</span>
                   </span>
                </div>
@@ -467,29 +485,7 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                         </>
                      ) : (
                         <>
-                           <svg
-                              width="18"
-                              height="18"
-                              viewBox="0 0 24 24"
-                              className="shrink-0"
-                           >
-                              <path
-                                 fill="#4285F4"
-                                 d="M21.8,12.1c0-0.7-0.1-1.4-0.2-2.1H12v3.9h5.5c-0.2,1.2-0.9,2.3-2,3v2.5h3.2C20.2,17.5,21.8,15,21.8,12.1z"
-                              />
-                              <path
-                                 fill="#34A853"
-                                 d="M12,22c2.7,0,4.9-0.9,6.5-2.4l-3.2-2.5c-0.9,0.6-2,0.9-3.4,0.9c-2.6,0-4.7-1.7-5.5-4.1H3.1v2.6C4.8,19.7,8.2,22,12,22z"
-                              />
-                              <path
-                                 fill="#FBBC05"
-                                 d="M6.5,13.9c-0.2-0.6-0.3-1.2-0.3-1.9c0-0.7,0.1-1.3,0.3-1.9V7.6H3.1C2.4,9,2,10.5,2,12s0.4,3,1.1,4.4L6.5,13.9z"
-                              />
-                              <path
-                                 fill="#EA4335"
-                                 d="M12,5.8c1.4,0,2.7,0.5,3.8,1.5l2.8-2.8C16.9,2.9,14.7,2,12,2C8.2,2,4.8,4.3,3.1,7.6l3.4,2.6C7.3,7.5,9.5,5.8,12,5.8z"
-                              />
-                           </svg>
+                           <GoogleLogo />
                            <span>
                               {isSignUp
                                  ? "Daftar dengan Google"
@@ -525,11 +521,9 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                {isSignUp ? (
                   /* When isSignUp is true, Left Column hosts the SIGN UP FORM */
                   <div className="w-full max-w-[360px]">
-                     <div className="flex items-center gap-2 mb-4">
-                        <div className="w-9 h-9 rounded-xl bg-[#0A5C64] flex items-center justify-center text-white">
-                           <Wallet size={18} className="stroke-[2.2]" />
-                        </div>
-                        <span className="font-extrabold text-2xl tracking-tight text-white">
+                     <div className="flex items-center gap-2.5 mb-4">
+                        <SakuinLogo className="w-9 h-9 shrink-0" />
+                        <span className="font-semibold text-2xl tracking-[-0.03em] text-white">
                            Saku<span className="text-[#4DB693]">in</span>
                         </span>
                      </div>
@@ -656,9 +650,19 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                            type="button"
                            onClick={loginWithGoogle}
                            disabled={googleLoginLoading}
-                           className="w-full h-11 rounded-xl border border-white/10 bg-[#0F1111] hover:bg-slate-800 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                           className="w-full h-11 rounded-xl border border-white/10 bg-[#0F1111] hover:bg-white/5 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
                         >
-                           <span>Daftar dengan Google</span>
+                           {googleLoginLoading ? (
+                              <>
+                                 <Loader2 size={16} className="animate-spin text-[#4DB693]" />
+                                 <span>Menghubungkan Google...</span>
+                              </>
+                           ) : (
+                              <>
+                                 <GoogleLogo />
+                                 <span>Daftar dengan Google</span>
+                              </>
+                           )}
                         </button>
                      </form>
                   </div>
@@ -691,11 +695,9 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                {!isSignUp ? (
                   /* When isSignUp is false, Right Column hosts the SIGN IN FORM */
                   <div className="w-full max-w-[360px]">
-                     <div className="flex items-center gap-2 mb-5">
-                        <div className="w-9 h-9 rounded-xl bg-[#0A5C64] flex items-center justify-center text-white">
-                           <Wallet size={18} className="stroke-[2.2]" />
-                        </div>
-                        <span className="font-extrabold text-2xl tracking-tight text-white">
+                     <div className="flex items-center gap-2.5 mb-5">
+                        <SakuinLogo className="w-9 h-9 shrink-0" />
+                        <span className="font-semibold text-2xl tracking-[-0.03em] text-white">
                            Saku<span className="text-[#4DB693]">in</span>
                         </span>
                      </div>
@@ -778,17 +780,27 @@ export const AuthSwitch: React.FC<AuthSwitchProps> = ({
                            type="button"
                            onClick={loginWithGoogle}
                            disabled={googleLoginLoading}
-                           className="w-full h-12 rounded-xl border border-white/10 bg-[#0F1111] hover:bg-slate-800 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                           className="w-full h-12 rounded-xl border border-white/10 bg-[#0F1111] hover:bg-white/5 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
                         >
-                           <span>Masuk dengan Google</span>
+                           {googleLoginLoading ? (
+                              <>
+                                 <Loader2 size={16} className="animate-spin text-[#4DB693]" />
+                                 <span>Menghubungkan Google...</span>
+                              </>
+                           ) : (
+                              <>
+                                 <GoogleLogo />
+                                 <span>Masuk dengan Google</span>
+                              </>
+                           )}
                         </button>
                      </form>
                   </div>
                ) : (
                   /* When isSignUp is true, Right Column hosts the WELCOME BACK OVERLAY PANEL */
                   <div className="text-center text-white px-6">
-                     <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mx-auto mb-5">
-                        <PieChart size={30} />
+                     <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-5">
+                        <SakuinLogo monochrome className="w-8 h-8 text-white" />
                      </div>
                      <h3 className="text-3xl font-extrabold tracking-tight mb-3">
                         Sudah Punya Akun?

@@ -1,18 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <g transform="translate(8, 8) scale(2)">
-    <path
-      d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
-      stroke="#000000"
-      stroke-width="2.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-    <path
-      d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"
-      stroke="#000000"
-      stroke-width="2.25"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-  </g>
+  <rect x="19" y="13" width="26" height="9" rx="3.5" fill="#000000" fill-opacity="0.45" />
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M15 24.5H25.2L32 29.8L38.8 24.5H49V38C49 44.6274 43.6274 50 37 50H27C20.3726 50 15 44.6274 15 38V24.5ZM32 41.4C33.8778 41.4 35.4 39.8778 35.4 38C35.4 36.1222 33.8778 34.6 32 34.6C30.1222 34.6 28.6 36.1222 28.6 38C28.6 39.8778 30.1222 41.4 32 41.4Z"
+    fill="#000000"
+  />
 </svg>

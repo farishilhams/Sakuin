@@ -5,12 +5,12 @@ import ThemeSwitcher from "./ThemeSwitcher";
 import ReceiptScannerModal from "./ReceiptScannerModal";
 import {
    LogOut,
-   Wallet,
-   Receipt,
+   ScanLine,
    User,
    ShieldCheck,
    ChevronDown,
 } from "lucide-react";
+import SakuinLogo from "./SakuinLogo";
 import { motion, AnimatePresence } from "framer-motion";
 import { dropdownMenu, tapScale, tapScaleSubtle } from "../utils/motionVariants";
 import { getAvatarUrl } from "../utils/avatarHelper";
@@ -127,9 +127,7 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                   onClick={() => navigate("/")}
                   className="cursor-pointer flex items-center gap-2.5 select-none text-left focus-visible:rounded-xl"
                >
-                  <div className="w-9 h-9 rounded-xl bg-[var(--color-accent)] flex items-center justify-center text-white shrink-0">
-                     <Wallet size={18} className="stroke-[2.2]" />
-                  </div>
+                  <SakuinLogo className="w-9 h-9 shrink-0" />
                   <div className="flex flex-col">
                      <span className="font-semibold text-lg sm:text-xl tracking-[-0.03em] text-[var(--color-ink)] leading-none">
                         Saku<span className="text-[var(--color-accent)]">in</span>
@@ -189,7 +187,7 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                      className="btn-tactile min-h-[40px] flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white font-medium text-[13px] cursor-pointer"
                      title="Pindai struk atau bukti transfer QRIS"
                   >
-                     <Receipt size={15} className="stroke-[2]" />
+                     <ScanLine size={15} className="stroke-[2]" />
                      <span>Pindai struk</span>
                   </motion.button>
 
@@ -209,7 +207,7 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                         className="btn-tactile min-h-[38px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white text-xs font-medium cursor-pointer"
                         aria-label="Pindai Struk"
                      >
-                        <Receipt size={14} />
+                        <ScanLine size={14} />
                         <span>Pindai</span>
                      </motion.button>
                   </div>
