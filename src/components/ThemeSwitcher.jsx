@@ -18,12 +18,12 @@ const ThemeSwitcher = () => {
          {isDarkMode ? (
             <>
                <Sun size={15} className="text-[var(--color-warning)] stroke-[2]" />
-               <span>Terang</span>
+               <span className="hidden sm:inline">Terang</span>
             </>
          ) : (
             <>
                <Moon size={15} className="text-[var(--color-ink)] stroke-[2]" />
-               <span>Gelap</span>
+               <span className="hidden sm:inline">Gelap</span>
             </>
          )}
       </motion.button>

@@ -3,70 +3,95 @@ import { Plus } from "lucide-react";
 import { motion, useAnimation } from "framer-motion";
 
 const STORAGE_KEY = "sakuin_fab_position";
-const BUTTON_SIZE = 56; // 56px = w-14 h-14
-const MARGIN = 16; // 16px from screen edge
+const MARGIN = 14;
+
+function getViewportBounds() {
+   if (typeof window === "undefined") {
+      return { minX: MARGIN, maxX: 300, minY: 68, maxY: 600, btnSize: 56, isMobile: false };
+   }
+   const w = window.innerWidth;
+   const h = window.innerHeight;
+   const isMobile = w < 768;
+   const btnSize = isMobile ? 52 : 56;
+   const maxX = Math.max(MARGIN, w - btnSize - MARGIN);
+   const minY = isMobile ? 68 : 74;
+   const bottomClearance = isMobile ? 94 : 24;
+   const maxY = Math.max(minY, h - btnSize - bottomClearance);
+   return { minX: MARGIN, maxX, minY, maxY, btnSize, isMobile, w };
+}
+
+function getInitialPosition() {
+   const bounds = getViewportBounds();
+   const fallback = {
+      x: bounds.maxX,
+      y: Math.max(bounds.minY, bounds.maxY - (bounds.isMobile ? 16 : 28)),
+      side: "right",
+   };
+   if (typeof window === "undefined") return fallback;
+
+   try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return fallback;
+      const parsed = JSON.parse(saved);
+      const isLeft = parsed.side === "left";
+      const x = isLeft ? bounds.minX : bounds.maxX;
+      const yVal = typeof parsed.y === "number" ? parsed.y : fallback.y;
+      const y = Math.min(Math.max(yVal, bounds.minY), bounds.maxY);
+      return { x, y, side: isLeft ? "left" : "right" };
+   } catch {
+      return fallback;
+   }
+}
 
 export default function DraggableFAB({ onOpenQuickAdd }) {
-   const [isReady, setIsReady] = useState(false);
+   const [initialPos] = useState(getInitialPosition);
    const [isDragging, setIsDragging] = useState(false);
    const pointerDownPos = useRef({ x: 0, y: 0, time: 0 });
-   const currentPos = useRef({ x: 0, y: 0, side: "right" });
+   const pointerHandledRef = useRef(false);
+   const currentPos = useRef(initialPos);
    const buttonRef = useRef(null);
    const controls = useAnimation();
 
-   // Compute safe bounds inside viewport
-   const getBounds = useCallback(() => {
-      const maxX = Math.max(MARGIN, window.innerWidth - BUTTON_SIZE - MARGIN);
-      // Keep within viewport, considering mobile bottom navigation (bottom ~80px) and top header (~70px)
-      const minY = 70;
-      const maxY = Math.max(minY, window.innerHeight - BUTTON_SIZE - 90);
-      return { minX: MARGIN, maxX, minY, maxY };
-   }, []);
+   const getBounds = useCallback(() => getViewportBounds(), []);
 
-   // Calculate snap to nearest edge (left or right)
-   const calculateSnap = useCallback((x, y) => {
-      const bounds = getBounds();
-      const clampedY = Math.min(Math.max(y, bounds.minY), bounds.maxY);
-      const isCloserToLeft = x + BUTTON_SIZE / 2 < window.innerWidth / 2;
-      const targetX = isCloserToLeft ? bounds.minX : bounds.maxX;
-      const side = isCloserToLeft ? "left" : "right";
-      return { x: targetX, y: clampedY, side };
-   }, [getBounds]);
+   const calculateSnap = useCallback(
+      (x, y) => {
+         const bounds = getBounds();
+         const clampedY = Math.min(Math.max(y, bounds.minY), bounds.maxY);
+         const isCloserToLeft = x + bounds.btnSize / 2 < bounds.w / 2;
+         const targetX = isCloserToLeft ? bounds.minX : bounds.maxX;
+         const side = isCloserToLeft ? "left" : "right";
+         return { x: targetX, y: clampedY, side };
+      },
+      [getBounds]
+   );
 
-   // Initialize position from localStorage or default
    useEffect(() => {
-      const bounds = getBounds();
-      const saved = localStorage.getItem(STORAGE_KEY);
-      let initialPos;
-
-      if (saved) {
-         try {
-            const parsed = JSON.parse(saved);
-            initialPos = calculateSnap(parsed.x, parsed.y);
-         } catch {
-            initialPos = { x: bounds.maxX, y: bounds.maxY - 40, side: "right" };
-         }
-      } else {
-         initialPos = { x: bounds.maxX, y: bounds.maxY - 40, side: "right" };
-      }
-
       currentPos.current = initialPos;
       controls.set({ x: initialPos.x, y: initialPos.y });
-      setIsReady(true);
 
       const handleResize = () => {
-         const snap = calculateSnap(currentPos.current.x, currentPos.current.y);
+         const b = getBounds();
+         const nextX = currentPos.current.side === "left" ? b.minX : b.maxX;
+         const nextY = Math.min(Math.max(currentPos.current.y, b.minY), b.maxY);
+         const snap = { x: nextX, y: nextY, side: currentPos.current.side };
          currentPos.current = snap;
-         controls.start({ x: snap.x, y: snap.y, transition: { duration: 0.25, ease: "easeOut" } });
+         controls.start({
+            x: snap.x,
+            y: snap.y,
+            transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+         });
       };
 
       window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize);
-   }, [getBounds, calculateSnap, controls]);
+      window.visualViewport?.addEventListener("resize", handleResize);
+      return () => {
+         window.removeEventListener("resize", handleResize);
+         window.visualViewport?.removeEventListener("resize", handleResize);
+      };
+   }, [initialPos, getBounds, controls]);
 
-   // Pointer Down (Mouse & Touch)
    const handlePointerDown = (e) => {
-      // Only primary mouse button or touch
       if (e.button !== undefined && e.button !== 0) return;
       try {
          e.currentTarget.setPointerCapture(e.pointerId);
@@ -86,7 +111,6 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
       setIsDragging(false);
    };
 
-   // Pointer Move
    const handlePointerMove = (e) => {
       if (!pointerDownPos.current.time) return;
 
@@ -98,8 +122,14 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
          if (!isDragging) setIsDragging(true);
 
          const bounds = getBounds();
-         const newX = Math.min(Math.max(pointerDownPos.current.initialButtonX + deltaX, 0), window.innerWidth - BUTTON_SIZE);
-         const newY = Math.min(Math.max(pointerDownPos.current.initialButtonY + deltaY, bounds.minY), bounds.maxY);
+         const newX = Math.min(
+            Math.max(pointerDownPos.current.initialButtonX + deltaX, 0),
+            window.innerWidth - bounds.btnSize
+         );
+         const newY = Math.min(
+            Math.max(pointerDownPos.current.initialButtonY + deltaY, bounds.minY),
+            bounds.maxY
+         );
 
          currentPos.current.x = newX;
          currentPos.current.y = newY;
@@ -107,7 +137,6 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
       }
    };
 
-   // Pointer Up
    const handlePointerUp = (e) => {
       if (!pointerDownPos.current.time) return;
 
@@ -116,16 +145,24 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
       const distance = Math.hypot(deltaX, deltaY);
 
       try {
-         if (pointerDownPos.current.target && pointerDownPos.current.pointerId !== undefined) {
-            pointerDownPos.current.target.releasePointerCapture(pointerDownPos.current.pointerId);
+         if (
+            pointerDownPos.current.target &&
+            pointerDownPos.current.pointerId !== undefined
+         ) {
+            pointerDownPos.current.target.releasePointerCapture(
+               pointerDownPos.current.pointerId
+            );
          }
       } catch {
          // ignore unsupported pointer capture
       }
 
       pointerDownPos.current.time = 0;
+      pointerHandledRef.current = true;
+      setTimeout(() => {
+         pointerHandledRef.current = false;
+      }, 120);
 
-      // Tap detection (< 8px movement)
       if (distance <= 8) {
          setIsDragging(false);
          if (e.cancelable) {
@@ -138,7 +175,6 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
          return;
       }
 
-      // Drag ended -> Magnetic Snap to Nearest Edge (AssistiveTouch iOS)
       const snap = calculateSnap(currentPos.current.x, currentPos.current.y);
       currentPos.current = snap;
 
@@ -157,26 +193,26 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
       setTimeout(() => setIsDragging(false), 50);
    };
 
-   if (!isReady) return null;
-
    return (
-      <div
-         className="fixed inset-0 pointer-events-none z-50 overflow-hidden"
-         style={{ touchAction: "none" }}
-      >
+      <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
          <motion.button
             ref={buttonRef}
+            initial={{ x: initialPos.x, y: initialPos.y }}
             animate={controls}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.94 }}
             onClick={(e) => {
                e.preventDefault();
                e.stopPropagation();
+               if (!pointerHandledRef.current && !isDragging && onOpenQuickAdd) {
+                  onOpenQuickAdd();
+               }
             }}
-            className={`pointer-events-auto absolute top-0 left-0 w-14 h-14 rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white shadow-lg border-2 border-[var(--color-surface)] flex items-center justify-center cursor-pointer select-none transition-colors ${
+            className={`pointer-events-auto absolute top-0 left-0 w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white shadow-lg border-2 border-[var(--color-surface)] flex items-center justify-center cursor-pointer select-none transition-shadow ${
                isDragging ? "shadow-xl scale-105" : ""
             }`}
             style={{
@@ -185,10 +221,12 @@ export default function DraggableFAB({ onOpenQuickAdd }) {
                WebkitUserSelect: "none",
                WebkitTouchCallout: "none",
             }}
-            title="Catat Pengeluaran Sat-Set — Geser ke mana saja"
-            aria-label="Catat Pengeluaran Cepat"
+            title="AssistiveTouch Catat Cepat — Geser ke sisi mana saja"
+            aria-label="AssistiveTouch Catat Pengeluaran Cepat"
          >
-            <Plus size={26} className="stroke-[2.8]" />
+            <span className="w-9 h-9 rounded-xl border border-white/25 bg-white/10 flex items-center justify-center pointer-events-none">
+               <Plus size={22} className="stroke-[2.6]" />
+            </span>
          </motion.button>
       </div>
    );

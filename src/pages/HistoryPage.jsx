@@ -181,7 +181,7 @@ export default function HistoryPage() {
       <div className="flex-1 w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8 transition-colors">
          <div>
             {/* Main Content Container */}
-            <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+            <main className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-6">
                {/* Breadcrumb & Navigation Back */}
                <div className="flex items-center justify-between">
                   <button
@@ -298,78 +298,80 @@ export default function HistoryPage() {
                               {/* Accordion Trigger Header */}
                               <div
                                  onClick={() => togglePeriod(item._id)}
-                                 className="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[var(--color-surface-subtle)]/50 transition-colors select-none"
+                                 className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-[var(--color-surface-subtle)]/50 transition-colors select-none"
                               >
                                  <div className="flex items-center gap-3 min-w-0">
                                     <div
                                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                                           isExpanded
                                              ? "bg-[var(--color-accent)] text-white"
-                                             : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                                             : "bg-[var(--color-accent-soft)] text-[var(--color-accent)]"
                                        }`}
                                     >
-                                       <Calendar size={18} className="stroke-[2.2]" />
+                                       <Calendar size={18} className="stroke-[2]" />
                                     </div>
 
-                                    <div className="min-w-0">
+                                    <div className="min-w-0 flex-1">
                                        <div className="flex items-center gap-2 flex-wrap">
-                                          <h3 className="font-bold text-sm sm:text-base text-[var(--color-ink)] leading-tight truncate">
+                                          <h3 className="font-semibold text-sm sm:text-base text-[var(--color-ink)] leading-tight">
                                              {getMonthName(item.month)} {item.year}
                                           </h3>
-                                          <span className="text-[10px] font-semibold text-[var(--color-ink-muted)] bg-[var(--color-border)]/40 px-2 py-0.5 rounded-full">
-                                             {categoriesCount} Kategori
+                                          <span className="text-[11px] font-medium text-[var(--color-ink-muted)] bg-[var(--color-surface-subtle)] px-2 py-0.5 rounded-full">
+                                             {categoriesCount} kategori
                                           </span>
                                        </div>
-                                       <p className="text-[11px] text-[var(--color-ink-muted)] mt-0.5">
-                                          Klik untuk {isExpanded ? "menutup" : "melihat"} rincian pos pengeluaran
+                                       <p className="text-xs text-[var(--color-ink-muted)] mt-0.5">
+                                          Ketuk untuk {isExpanded ? "menutup" : "melihat"} rincian pos pengeluaran
                                        </p>
                                     </div>
                                  </div>
 
-                                 <div className="flex items-center gap-3 shrink-0">
-                                    <div className="text-right">
-                                       <span className="text-[10px] font-semibold text-[var(--color-ink-muted)] block">
-                                          Total Periode:
+                                 <div className="flex items-center justify-between sm:justify-end gap-3 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-[var(--color-border)] shrink-0">
+                                    <div className="text-left sm:text-right">
+                                       <span className="text-[11px] font-medium text-[var(--color-ink-muted)] block">
+                                          Total periode
                                        </span>
-                                       <span className="font-extrabold text-sm sm:text-base font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+                                       <span className="font-semibold text-sm sm:text-base font-mono tabular-nums text-[var(--color-accent)]">
                                           Rp {Number(total).toLocaleString("id-ID")}
                                        </span>
                                     </div>
 
-                                    <button
-                                       type="button"
-                                       onClick={(e) => {
-                                          e.stopPropagation();
-                                          confirmDelete(item);
-                                       }}
-                                       disabled={loadingDelete === item._id}
-                                       className="p-2 rounded-xl text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
-                                       title="Hapus Arsip Periode Ini"
-                                       aria-label="Hapus arsip periode"
-                                    >
-                                       <Trash2 size={16} />
-                                    </button>
+                                    <div className="flex items-center gap-1.5">
+                                       <button
+                                          type="button"
+                                          onClick={(e) => {
+                                             e.stopPropagation();
+                                             confirmDelete(item);
+                                          }}
+                                          disabled={loadingDelete === item._id}
+                                          className="p-2.5 rounded-xl text-[var(--color-danger)] hover:bg-rose-500/10 transition-colors cursor-pointer"
+                                          title="Hapus Arsip Periode Ini"
+                                          aria-label="Hapus arsip periode"
+                                       >
+                                          <Trash2 size={16} />
+                                       </button>
 
-                                    <div className="text-[var(--color-ink-muted)]">
-                                       <ChevronDown
-                                          size={18}
-                                          className={`transition-transform duration-200 ${
-                                             isExpanded ? "rotate-180" : ""
-                                          }`}
-                                       />
+                                       <div className="p-1 text-[var(--color-ink-muted)]">
+                                          <ChevronDown
+                                             size={18}
+                                             className={`transition-transform duration-150 ${
+                                                isExpanded ? "rotate-180" : ""
+                                             }`}
+                                          />
+                                       </div>
                                     </div>
                                  </div>
                               </div>
 
                               {/* Accordion Content Panel */}
-                              <AnimatePresence>
+                              <AnimatePresence initial={false}>
                                  {isExpanded && (
                                     <motion.div
-                                       initial={{ height: 0, opacity: 0 }}
-                                       animate={{ height: "auto", opacity: 1 }}
-                                       exit={{ height: 0, opacity: 0 }}
-                                       transition={{ duration: 0.2, ease: "easeOut" }}
-                                       className="border-t border-[var(--color-border)] px-4 sm:px-5 py-4 overflow-hidden"
+                                       initial={{ opacity: 0, y: -4 }}
+                                       animate={{ opacity: 1, y: 0 }}
+                                       exit={{ opacity: 0, y: -4 }}
+                                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                                       className="border-t border-[var(--color-border)] px-4 sm:px-5 py-4"
                                     >
                                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
                                           {Object.entries(item.totals || {}).map(([category, amount]) => {

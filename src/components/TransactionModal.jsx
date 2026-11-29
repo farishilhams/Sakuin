@@ -337,8 +337,8 @@ const TransactionModal = ({
             initial={{ opacity: 0, y: 40, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-t-3xl sm:rounded-3xl shadow-2xl w-full max-w-md max-h-[92dvh] flex flex-col overflow-hidden overscroll-contain"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-md max-h-[92dvh] flex flex-col overflow-hidden overscroll-contain pb-[env(safe-area-inset-bottom)]"
          >
             {/* Mobile Sheet Handle */}
             <div className="sm:hidden w-12 h-1.5 bg-[var(--color-border)] rounded-full mx-auto mt-2.5 mb-1 shrink-0" />
@@ -568,11 +568,11 @@ const TransactionModal = ({
                </form>
             ) : (
                /* ==================== QUICK NUMPAD 3-TAP MODE ==================== */
-               <div className="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+               <div className="p-4 sm:p-5 pb-6 overflow-y-auto space-y-3">
                   {/* 1. Hero Nominal Display */}
-                  <div className={`border rounded-2xl p-4 text-center relative overflow-hidden transition-colors ${
+                  <div className={`border rounded-2xl p-3.5 sm:p-4 text-center relative overflow-hidden transition-colors ${
                      txType === "income"
-                        ? "bg-emerald-950/30 dark:bg-emerald-950/50 border-emerald-500/20"
+                        ? "bg-[var(--color-accent-soft)] border-[var(--color-accent)]/25"
                         : "bg-[var(--color-bg)] border-[var(--color-border)]"
                   }`}>
                      <span className="text-[10px] font-semibold text-[var(--color-ink-muted)] uppercase tracking-wider block mb-0.5">
@@ -620,46 +620,42 @@ const TransactionModal = ({
                   </div>
 
                   {/* 2. Custom On-Screen Numpad Grid */}
-                  <div className="grid grid-cols-3 gap-2 select-none">
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2 select-none">
                      {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                         <motion.button
                            key={num}
                            type="button"
-                           whileHover={{ scale: 1.02 }}
                            whileTap={{ scale: 0.94 }}
                            onClick={() => handleNumpadDigit(String(num))}
-                           className="py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-emerald-500/40 text-lg font-bold font-mono text-[var(--color-ink)] shadow-xs transition-colors cursor-pointer"
+                           className="py-2.5 sm:py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 text-base sm:text-lg font-bold font-mono text-[var(--color-ink)] transition-colors cursor-pointer"
                         >
                            {num}
                         </motion.button>
                      ))}
                      <motion.button
                         type="button"
-                        whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.94 }}
                         onClick={handleNumpadTripleZero}
-                        className="py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-emerald-500/40 text-sm font-bold font-mono text-[var(--color-ink)] shadow-xs transition-colors cursor-pointer"
+                        className="py-2.5 sm:py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 text-sm font-bold font-mono text-[var(--color-ink)] transition-colors cursor-pointer"
                      >
                         000
                      </motion.button>
                      <motion.button
                         type="button"
-                        whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.94 }}
                         onClick={() => handleNumpadDigit("0")}
-                        className="py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-emerald-500/40 text-lg font-bold font-mono text-[var(--color-ink)] shadow-xs transition-colors cursor-pointer"
+                        className="py-2.5 sm:py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 text-base sm:text-lg font-bold font-mono text-[var(--color-ink)] transition-colors cursor-pointer"
                      >
                         0
                      </motion.button>
                      <motion.button
                         type="button"
-                        whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.94 }}
                         onClick={handleNumpadBackspace}
-                        className="py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-rose-500/40 text-[var(--color-ink-muted)] hover:text-rose-500 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                        className="py-2.5 sm:py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-rose-500/40 text-[var(--color-ink-muted)] hover:text-rose-500 flex items-center justify-center transition-colors cursor-pointer"
                         aria-label="Hapus digit terakhir"
                      >
-                        <Delete size={20} />
+                        <Delete size={19} />
                      </motion.button>
                   </div>
 
@@ -705,11 +701,11 @@ const TransactionModal = ({
                   {/* 4. Wallet & Optional Note Strip */}
                   <div className="pt-2 border-t border-[var(--color-border)] space-y-2">
                      {/* Wallet quick selector */}
-                     <div className="flex items-center justify-between text-xs gap-1">
-                        <span className="text-[11px] font-medium text-[var(--color-ink-muted)] shrink-0">
-                           Sumber Dana:
+                     <div className="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between text-xs gap-2">
+                        <span className="text-xs font-medium text-[var(--color-ink-muted)] shrink-0">
+                           Sumber dana:
                         </span>
-                        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                        <div className="flex items-center gap-1.5 flex-wrap">
                            {quickPrimaryWallets.slice(0, 4).map((w) => {
                               const isSelected = selectedWallet === w;
                               const wColor = getWalletColor(w);
@@ -718,9 +714,9 @@ const TransactionModal = ({
                                     key={w}
                                     type="button"
                                     onClick={() => setSelectedWallet(w)}
-                                    className={`px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors flex items-center gap-1.5 cursor-pointer ${
+                                    className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors flex items-center gap-1.5 cursor-pointer ${
                                        isSelected
-                                          ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
+                                          ? "bg-[var(--color-accent)] text-white border-[var(--color-accent)]"
                                           : "bg-[var(--color-bg)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] border-[var(--color-border)]"
                                     }`}
                                  >
@@ -732,16 +728,13 @@ const TransactionModal = ({
                                  </button>
                               );
                            })}
-                           {/* If active wallet is not in top 4, display it */}
                            {!quickPrimaryWallets.slice(0, 4).includes(selectedWallet) && (
                               <button
                                  type="button"
-                                 className="px-2 py-1 rounded-lg text-[11px] font-semibold border bg-emerald-600 text-white border-emerald-600 shadow-xs flex items-center gap-1.5 cursor-pointer"
+                                 className="px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-[var(--color-accent)] text-white border-[var(--color-accent)] flex items-center gap-1.5 cursor-pointer"
                               >
-                                 <span
-                                    className="w-2 h-2 rounded-full bg-white shrink-0"
-                                 />
-                                 <span className="truncate max-w-[80px]">{selectedWallet}</span>
+                                 <span className="w-2 h-2 rounded-full bg-white shrink-0" />
+                                 <span className="truncate max-w-[90px]">{selectedWallet}</span>
                               </button>
                            )}
                            <button
@@ -750,7 +743,7 @@ const TransactionModal = ({
                                  setShowWalletsSelector(true);
                                  setWalletSearchQuery("");
                               }}
-                              className="px-2.5 py-1 rounded-lg text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors shrink-0 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--color-accent)] bg-[var(--color-accent-soft)] border border-[var(--color-accent)]/20 hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
                            >
                               Ganti
                            </button>

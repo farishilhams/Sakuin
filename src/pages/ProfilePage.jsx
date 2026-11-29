@@ -312,7 +312,7 @@ export default function ProfilePage() {
             />
 
             {/* Main Content Area */}
-            <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+            <main className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-6">
                {/* Breadcrumb / Back button */}
                <div className="flex items-center justify-between">
                   <button

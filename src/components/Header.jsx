@@ -119,20 +119,20 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
 
    return (
       <>
-         <header className="sticky top-0 z-40 glass-header px-4 sm:px-6 lg:px-8 py-3">
-            <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+         <header className="sticky top-0 z-40 glass-header px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
                {/* Brand / Logo */}
                <button
                   type="button"
                   onClick={() => navigate("/")}
-                  className="cursor-pointer flex items-center gap-2.5 select-none text-left focus-visible:rounded-xl"
+                  className="cursor-pointer flex items-center gap-2 sm:gap-2.5 select-none text-left focus-visible:rounded-xl shrink-0"
                >
-                  <SakuinLogo className="w-9 h-9 shrink-0" />
+                  <SakuinLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
                   <div className="flex flex-col">
                      <span className="font-semibold text-lg sm:text-xl tracking-[-0.03em] text-[var(--color-ink)] leading-none">
                         Saku<span className="text-[var(--color-accent)]">in</span>
                      </span>
-                     <span className="text-xs font-medium text-[var(--color-ink-muted)] mt-0.5 leading-none">
+                     <span className="hidden sm:block text-xs font-medium text-[var(--color-ink-muted)] mt-0.5 leading-none">
                         Pengelola uang saku
                      </span>
                   </div>
@@ -198,7 +198,7 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
                </nav>
 
                {/* Right Section: Mobile Controls & Profile Dropdown */}
-               <div className="flex items-center gap-2">
+               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                   <div className="md:hidden">
                      <motion.button
                         whileTap={tapScaleSubtle}

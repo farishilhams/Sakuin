@@ -23,7 +23,7 @@ export default function AppShell() {
    };
 
    return (
-      <div className="min-h-[100dvh] w-full relative flex flex-col bg-[var(--color-bg)] text-[var(--color-ink)] selection:bg-[var(--color-accent)] selection:text-white">
+      <div className="min-h-[100dvh] w-full overflow-x-clip relative flex flex-col bg-[var(--color-bg)] text-[var(--color-ink)] selection:bg-[var(--color-accent)] selection:text-white">
          {/* Persistent Opaque Navigation Bar */}
          <Header onOpenScanner={() => setShowScanner(true)} />
 
@@ -53,11 +53,9 @@ export default function AppShell() {
             </div>
          </footer>
 
-         {/* Draggable Quick-Add FAB (Tablet & Desktop only; Mobile uses centered BottomNav CTA) */}
+         {/* Draggable AssistiveTouch Quick-Add FAB (Mobile, Android, Tablet & Desktop) */}
          {!showQuickAdd && !showScanner && !showHistory && (
-            <div className="hidden md:block">
-               <DraggableFAB onOpenQuickAdd={() => setShowQuickAdd(true)} />
-            </div>
+            <DraggableFAB onOpenQuickAdd={() => setShowQuickAdd(true)} />
          )}
 
          {/* Mobile Bottom Navigation */}
