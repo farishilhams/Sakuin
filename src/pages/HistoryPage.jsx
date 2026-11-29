@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
-import Header from "../components/Header";
 import HistoryDeleteConfirmation from "../components/HistoryDeleteConfirmation";
 import ExportHistoryPDFS from "../components/ExportHistoryPDFS";
 import toast from "react-hot-toast";
@@ -189,11 +188,8 @@ export default function HistoryPage() {
    }, [filteredHistory]);
 
    return (
-      <div className="min-h-[100dvh] w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8 transition-colors">
+      <div className="flex-1 w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8 transition-colors">
          <div>
-            {/* Top Navigation Bar */}
-            <Header />
-
             {/* Main Content Container */}
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
                {/* Breadcrumb & Navigation Back */}

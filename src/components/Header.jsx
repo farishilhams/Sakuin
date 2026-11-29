@@ -15,7 +15,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { dropdownMenu, tapScale, tapScaleSubtle } from "../utils/motionVariants";
 import { getAvatarUrl } from "../utils/avatarHelper";
 
-export default function Header({ onTransactionSaved }) {
+export default function Header({ onTransactionSaved, onOpenScanner }) {
    const { user, logout } = useContext(AuthContext);
    const navigate = useNavigate();
    const location = useLocation();
@@ -24,11 +24,54 @@ export default function Header({ onTransactionSaved }) {
    const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
 
    const profileDropdownRef = useRef(null);
+   const navContainerRef = useRef(null);
+   const tabRefs = useRef({});
+   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
 
    const isDashboard = location.pathname === "/";
    const isWishlist = location.pathname === "/wishlist";
+   const isHistory =
+      location.pathname === "/history" || location.pathname === "/riwayat";
    const isProfile =
       location.pathname === "/profile" || location.pathname === "/profil";
+
+   const activeTabKey = isDashboard
+      ? "dashboard"
+      : isWishlist
+      ? "wishlist"
+      : isHistory
+      ? "history"
+      : null;
+
+   // Hitung posisi horizontal pill secara lokal terhadap container nav (kebal terhadap scrollY)
+   useEffect(() => {
+      const updatePillPosition = () => {
+         if (!activeTabKey) {
+            setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+            return;
+         }
+         const activeEl = tabRefs.current[activeTabKey];
+         if (activeEl) {
+            setPillStyle({
+               left: activeEl.offsetLeft,
+               width: activeEl.offsetWidth,
+               opacity: 1,
+            });
+         }
+      };
+
+      updatePillPosition();
+      window.addEventListener("resize", updatePillPosition);
+      return () => window.removeEventListener("resize", updatePillPosition);
+   }, [activeTabKey]);
+
+   const handleOpenScanner = () => {
+      if (onOpenScanner) {
+         onOpenScanner();
+      } else {
+         setIsScannerOpen(true);
+      }
+   };
 
    // Hitung inisial nama jika foto profil belum ada
    const initials = user?.name
@@ -97,99 +140,77 @@ export default function Header({ onTransactionSaved }) {
 
                {/* Desktop Navigation Links (Client-Side NavLinks) */}
                <nav className="hidden md:flex items-center gap-2">
-                  <div className="flex items-center bg-[var(--color-surface)] p-1 rounded-2xl border border-[var(--color-border)] shadow-xs">
+                  <div
+                     ref={navContainerRef}
+                     className="relative flex items-center bg-[var(--color-surface)] p-1 rounded-2xl border border-[var(--color-border)] shadow-xs"
+                  >
+                     {/* Horizontal-only Sliding Pill (tidak pernah melompat vertikal saat scroll reset) */}
+                     <motion.div
+                        aria-hidden="true"
+                        initial={false}
+                        animate={{
+                           x: pillStyle.left,
+                           width: pillStyle.width,
+                           opacity: pillStyle.opacity,
+                        }}
+                        transition={{
+                           type: "spring",
+                           stiffness: 380,
+                           damping: 32,
+                        }}
+                        className="absolute top-1 bottom-1 left-0 bg-emerald-600 rounded-xl shadow-xs pointer-events-none"
+                     />
+
                      {/* Nav Tab: Arus Kas */}
                      <NavLink
+                        ref={(el) => {
+                           tabRefs.current.dashboard = el;
+                        }}
                         to="/"
                         end
                         className={({ isActive }) =>
-                           `relative px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
+                           `relative z-10 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
                               isActive
                                  ? "text-white"
                                  : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
                            }`
                         }
                      >
-                        {({ isActive }) => (
-                           <>
-                              {isActive && (
-                                 <motion.div
-                                    layoutId="active-nav-pill"
-                                    className="absolute inset-0 bg-emerald-600 rounded-xl shadow-xs"
-                                    transition={{
-                                       type: "spring",
-                                       stiffness: 350,
-                                       damping: 30,
-                                    }}
-                                 />
-                              )}
-                              <span className="relative z-10">
-                                 Arus Kas & Anggaran
-                              </span>
-                           </>
-                        )}
+                        <span>Arus Kas & Anggaran</span>
                      </NavLink>
 
                      {/* Nav Tab: Wishlist */}
                      <NavLink
+                        ref={(el) => {
+                           tabRefs.current.wishlist = el;
+                        }}
                         to="/wishlist"
                         className={({ isActive }) =>
-                           `relative px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
+                           `relative z-10 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
                               isActive
                                  ? "text-white"
                                  : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
                            }`
                         }
                      >
-                        {({ isActive }) => (
-                           <>
-                              {isActive && (
-                                 <motion.div
-                                    layoutId="active-nav-pill"
-                                    className="absolute inset-0 bg-emerald-600 rounded-xl shadow-xs"
-                                    transition={{
-                                       type: "spring",
-                                       stiffness: 350,
-                                       damping: 30,
-                                    }}
-                                 />
-                              )}
-                              <span className="relative z-10">
-                                 Target Wishlist
-                              </span>
-                           </>
-                        )}
+                        <span>Target Wishlist</span>
                      </NavLink>
 
                      {/* Nav Tab: Riwayat & Arsip */}
                      <NavLink
+                        ref={(el) => {
+                           tabRefs.current.history = el;
+                        }}
                         to="/history"
-                        className={({ isActive }) =>
-                           `relative px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
-                              isActive
+                        className={() =>
+                           `relative z-10 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
+                              isHistory
                                  ? "text-white"
                                  : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
                            }`
                         }
                      >
-                        {({ isActive }) => (
-                           <>
-                              {isActive && (
-                                 <motion.div
-                                    layoutId="active-nav-pill"
-                                    className="absolute inset-0 bg-emerald-600 rounded-xl shadow-xs"
-                                    transition={{
-                                       type: "spring",
-                                       stiffness: 350,
-                                       damping: 30,
-                                    }}
-                                 />
-                              )}
-                              <span className="relative z-10">
-                                 Riwayat & Arsip
-                              </span>
-                           </>
-                        )}
+                        <span>Riwayat & Arsip</span>
                      </NavLink>
                   </div>
 
@@ -198,7 +219,7 @@ export default function Header({ onTransactionSaved }) {
                      whileHover={{ scale: 1.03 }}
                      whileTap={tapScale}
                      type="button"
-                     onClick={() => setIsScannerOpen(true)}
+                     onClick={handleOpenScanner}
                      className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold text-xs shadow-md shadow-emerald-600/20 hover:shadow-lg transition-all cursor-pointer"
                      title="Pindai Struk atau Bukti Transfer QRIS"
                   >
@@ -219,7 +240,7 @@ export default function Header({ onTransactionSaved }) {
                      <motion.button
                         whileTap={tapScaleSubtle}
                         type="button"
-                        onClick={() => setIsScannerOpen(true)}
+                        onClick={handleOpenScanner}
                         className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-medium shadow-xs cursor-pointer"
                         aria-label="Pindai Struk"
                      >

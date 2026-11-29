@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import api from "../utils/api";
 import toast from "react-hot-toast";
-import Header from "../components/Header";
 import { getAvatarUrl } from "../utils/avatarHelper";
 import {
    User,
@@ -313,7 +312,7 @@ export default function ProfilePage() {
    };
 
    return (
-      <div className="min-h-[100dvh] w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8 transition-colors">
+      <div className="flex-1 w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8 transition-colors">
          <div>
             {/* Hidden native file input for profile photo upload */}
             <input
@@ -323,9 +322,6 @@ export default function ProfilePage() {
                onChange={handleFileChange}
                className="hidden"
             />
-
-            {/* Header Navbar */}
-            <Header onOpenHistory={() => navigate("/?history=true")} />
 
             {/* Main Content Area */}
             <main ref={mainRef} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">

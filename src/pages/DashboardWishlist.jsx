@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useContext, useCallback } from "react";
 import api from "../utils/api";
-import Header from "../components/Header";
 import Wishlists from "../components/Wishlists";
 import WishlistModal from "../components/WishlistModal";
 import { AuthContext } from "../context/AuthContext";
@@ -11,7 +10,7 @@ import LoadingIndicatorWishlist from "../components/LoadingIndicatorWishlist";
 import { getCache, setCache, getStoredUserId } from "../utils/cacheHelper";
 
 const DashboardWishlist = () => {
-   const { user, logout } = useContext(AuthContext);
+   const { user } = useContext(AuthContext);
    const userId = user?._id || user?.id || getStoredUserId();
 
    const [items, setItems] = useState(() => getCache("wishlist", userId)?.items || []);
@@ -120,10 +119,8 @@ const DashboardWishlist = () => {
    };
 
    return (
-      <div className="min-h-[100dvh] w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8">
+      <div className="flex-1 w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8">
          <div>
-            <Header logout={logout} />
-
             <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-8 pb-6">
                {/* Stats Cards Row */}
                <div className="flex flex-col sm:flex-row gap-6">

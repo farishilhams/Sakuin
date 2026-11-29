@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { pageTransition } from "../utils/motionVariants";
+import Header from "../components/Header";
 import DraggableFAB from "../components/DraggableFAB";
 import BottomNav from "../components/BottomNav";
 import TransactionModal from "../components/TransactionModal";
@@ -24,14 +25,17 @@ export default function AppShell() {
 
    return (
       <div className="min-h-[100dvh] w-full relative flex flex-col bg-[var(--color-bg)] text-[var(--color-ink)] selection:bg-emerald-500 selection:text-white">
+         {/* Persistent Top Navigation Bar - Never unmounts or jumps across route changes */}
+         <Header onOpenScanner={() => setShowScanner(true)} />
+
          {/* Render Active Route View with smooth GPU-friendly opacity transition */}
-         <div className="flex-1 w-full flex flex-col min-h-[100dvh] relative">
+         <div className="flex-1 w-full flex flex-col relative">
             <motion.div
                key={location.pathname}
                variants={pageTransition}
                initial="initial"
                animate="animate"
-               className="w-full flex-1 flex flex-col min-h-[100dvh]"
+               className="w-full flex-1 flex flex-col"
             >
                <Outlet />
             </motion.div>

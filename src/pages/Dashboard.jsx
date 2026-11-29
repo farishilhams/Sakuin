@@ -6,7 +6,6 @@ import HistoryModal from "../components/HistoryModal";
 import MonthlyIncomeCard from "../components/MonthlyIncomeCard";
 import HistoryButtons from "../components/HistoryButtons";
 import api from "../utils/api";
-import Header from "../components/Header";
 import WelcomeMessage from "../components/WelcomeMessage";
 import toast from "react-hot-toast";
 import StatsCardKeuangan from "../components/StatsCardKeuangan";
@@ -58,7 +57,7 @@ function computeMonthlyMetrics(txList = []) {
 }
 
 const Dashboard = () => {
-   const { user, logout } = useContext(AuthContext);
+   const { user } = useContext(AuthContext);
    const mainRef = useRef(null);
    const userId = user?._id || user?.id || getStoredUserId();
 
@@ -232,17 +231,8 @@ const Dashboard = () => {
    }
 
    return (
-      <div className="min-h-[100dvh] w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8">
+      <div className="flex-1 w-full bg-transparent flex flex-col justify-between pb-32 md:pb-8">
          <div>
-            <Header
-               logout={logout}
-               onTransactionSaved={(newTx) => {
-                  if (newTx) {
-                     setTransactions((prev) => [newTx, ...prev]);
-                  }
-               }}
-            />
-
             <main ref={mainRef} className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
                {/* Welcome Banner */}
                <WelcomeMessage user={effectiveUser} />

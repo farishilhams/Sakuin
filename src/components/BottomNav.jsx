@@ -28,12 +28,13 @@ export default function BottomNav({ onOpenQuickAdd, onOpenHistory }) {
                         <LayoutDashboard size={20} className="stroke-[2.2]" />
                         {isActive && (
                            <motion.div
-                              layoutId="bottom-nav-dot"
+                              initial={{ scale: 0, opacity: 0 }}
+                              animate={{ scale: 1, opacity: 1 }}
                               className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-500"
                               transition={{
                                  type: "spring",
-                                 stiffness: 400,
-                                 damping: 30,
+                                 stiffness: 450,
+                                 damping: 28,
                               }}
                            />
                         )}
@@ -62,12 +63,13 @@ export default function BottomNav({ onOpenQuickAdd, onOpenHistory }) {
                         <Target size={20} className="stroke-[2.2]" />
                         {isActive && (
                            <motion.div
-                              layoutId="bottom-nav-dot"
+                              initial={{ scale: 0, opacity: 0 }}
+                              animate={{ scale: 1, opacity: 1 }}
                               className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-500"
                               transition={{
                                  type: "spring",
-                                 stiffness: 400,
-                                 damping: 30,
+                                 stiffness: 450,
+                                 damping: 28,
                               }}
                            />
                         )}
@@ -116,12 +118,13 @@ export default function BottomNav({ onOpenQuickAdd, onOpenHistory }) {
                         <History size={20} className="stroke-[2.2]" />
                         {isActive && (
                            <motion.div
-                              layoutId="bottom-nav-dot"
+                              initial={{ scale: 0, opacity: 0 }}
+                              animate={{ scale: 1, opacity: 1 }}
                               className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-500"
                               transition={{
                                  type: "spring",
-                                 stiffness: 400,
-                                 damping: 30,
+                                 stiffness: 450,
+                                 damping: 28,
                               }}
                            />
                         )}
@@ -151,12 +154,13 @@ export default function BottomNav({ onOpenQuickAdd, onOpenHistory }) {
                         <User size={20} className="stroke-[2.2]" />
                         {isActive && (
                            <motion.div
-                              layoutId="bottom-nav-dot"
+                              initial={{ scale: 0, opacity: 0 }}
+                              animate={{ scale: 1, opacity: 1 }}
                               className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-500"
                               transition={{
                                  type: "spring",
-                                 stiffness: 400,
-                                 damping: 30,
+                                 stiffness: 450,
+                                 damping: 28,
                               }}
                            />
                         )}
