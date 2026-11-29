@@ -23,10 +23,6 @@ const WishlistCard = ({ item, onUpdate, onDelete, index }) => {
       }
    };
 
-   const displayLink = item.purchaseLink
-      ? item.purchaseLink.replace(/^https?:\/\/(www\.)?/, "").slice(0, 28) + (item.purchaseLink.length > 28 ? "..." : "")
-      : "-";
-
    return (
       <>
          <motion.div

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import api from "../utils/api";
 import toast from "react-hot-toast";
-import { Check, PieChart, AlertCircle, Loader2 } from "lucide-react";
+import { Check, PieChart, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 const BudgetEditor = ({
@@ -95,7 +95,6 @@ const BudgetEditor = ({
                         ? (actualSpending["Makanan"] || 0) + (actualSpending["Makanan & Minuman"] || 0)
                         : actualSpending[item.category] || 0;
                   const budget = item.budget || 0;
-                  const ratio = budget > 0 ? Math.min(100, (spending / budget) * 100) : 0;
                   const actualRatio = budget > 0 ? (spending / budget) * 100 : 0;
 
                   // Status semantik

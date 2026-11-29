@@ -3,14 +3,13 @@ import { createWorker } from "tesseract.js";
 import { parseReceipt } from "../utils/receiptParser";
 import api from "../utils/api";
 import toast from "react-hot-toast";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
    Camera,
    Upload,
    X,
    Check,
    RefreshCw,
-   Sparkles,
    FileText,
    ChevronDown,
    ChevronUp,
@@ -18,7 +17,6 @@ import {
 } from "lucide-react";
 
 export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSaved }) {
-   const [imageFile, setImageFile] = useState(null);
    const [imagePreview, setImagePreview] = useState(null);
    const [isScanning, setIsScanning] = useState(false);
    const [scanProgress, setScanProgress] = useState(0);
@@ -57,7 +55,6 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
          return;
       }
 
-      setImageFile(file);
       const previewUrl = URL.createObjectURL(file);
       setImagePreview(previewUrl);
 
@@ -162,7 +159,6 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
    };
 
    const handleClose = () => {
-      setImageFile(null);
       if (imagePreview) {
          URL.revokeObjectURL(imagePreview);
       }
@@ -182,7 +178,6 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
    if (!isOpen) return null;
 
    return (
-      <AnimatePresence>
          <div
             data-lenis-prevent
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-slate-900/60 backdrop-blur-sm"
@@ -314,7 +309,6 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
                               type="button"
                               onClick={() => {
                                  setImagePreview(null);
-                                 setImageFile(null);
                               }}
                               className="absolute top-3 right-3 p-1.5 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white shadow-md text-xs transition-opacity"
                               title="Ganti Foto"
@@ -459,6 +453,5 @@ export default function ReceiptScannerModal({ isOpen, onClose, onTransactionSave
                </div>
             </motion.div>
          </div>
-      </AnimatePresence>
    );
 }

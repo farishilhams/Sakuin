@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Search, RotateCcw, X, SlidersHorizontal } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -14,68 +14,65 @@ const WishlistFilter = ({
    const [minPrice, setMinPrice] = useState("");
    const [maxPrice, setMaxPrice] = useState("");
 
-   const handleFilterChange = useCallback(() => {
-      let min = "";
-      let max = "";
+   const onApplyFiltersRef = useRef(onApplyFilters);
+   onApplyFiltersRef.current = onApplyFilters;
 
-      switch (priceOperator) {
-         case "equals":
-            if (priceValue) {
-               min = priceValue;
-               max = priceValue;
-            }
-            break;
-         case "greater":
-            if (priceValue) {
-               min = Number(priceValue) + 1;
-            }
-            break;
-         case "less":
-            if (priceValue) {
-               max = Number(priceValue) - 1;
-            }
-            break;
-         case "greaterEqual":
-            if (priceValue) {
-               min = priceValue;
-            }
-            break;
-         case "lessEqual":
-            if (priceValue) {
-               max = priceValue;
-            }
-            break;
-         case "between":
-            min = minPrice;
-            max = maxPrice;
-            break;
-         default:
-            break;
-      }
-
-      onApplyFilters({
-         keyword: searchTerm,
-         minPrice: min,
-         maxPrice: max,
-         sortBy: initialFilters.sortBy || "createdAt",
-         sortOrder: initialFilters.sortOrder || "desc",
-      });
-   }, [
-      searchTerm,
-      priceOperator,
-      priceValue,
-      minPrice,
-      maxPrice,
-      initialFilters,
-      onApplyFilters,
-   ]);
+   const isFirstRender = useRef(true);
 
    useEffect(() => {
+      if (isFirstRender.current) {
+         isFirstRender.current = false;
+         return;
+      }
+
       const timeoutId = setTimeout(() => {
-         handleFilterChange();
-      }, 300);
+         let min = "";
+         let max = "";
+
+         switch (priceOperator) {
+            case "equals":
+               if (priceValue) {
+                  min = priceValue;
+                  max = priceValue;
+               }
+               break;
+            case "greater":
+               if (priceValue) {
+                  min = Number(priceValue) + 1;
+               }
+               break;
+            case "less":
+               if (priceValue) {
+                  max = Number(priceValue) - 1;
+               }
+               break;
+            case "greaterEqual":
+               if (priceValue) {
+                  min = priceValue;
+               }
+               break;
+            case "lessEqual":
+               if (priceValue) {
+                  max = priceValue;
+               }
+               break;
+            case "between":
+               min = minPrice;
+               max = maxPrice;
+               break;
+            default:
+               break;
+         }
+
+         onApplyFiltersRef.current?.({
+            keyword: searchTerm,
+            minPrice: min,
+            maxPrice: max,
+         });
+      }, 250);
+
       return () => clearTimeout(timeoutId);
-   }, [handleFilterChange]);
+   }, [searchTerm, priceOperator, priceValue, minPrice, maxPrice]);
 
    const handleOperatorChange = (e) => {
       setPriceOperator(e.target.value);

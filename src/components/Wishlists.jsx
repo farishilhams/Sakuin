@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import WishlistCard from "./WishlistCard";
 import WishlistFilter from "./WishlistFilter";
 import { Filter, Sparkles, FolderX } from "lucide-react";
@@ -7,7 +7,6 @@ import { setupScrollReveal } from "../utils/gsapAnimations";
 
 const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
    const gridRef = useRef(null);
-   const [filteredItems, setFilteredItems] = useState(() => items || []);
    const [activeFilters, setActiveFilters] = useState({
       keyword: "",
       minPrice: "",
@@ -17,18 +16,18 @@ const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
    });
    const [showFilters, setShowFilters] = useState(false);
 
-   useEffect(() => {
-      if (items) {
-         setFilteredItems(items);
-      }
-   }, [items]);
+   const handleApplyFilters = useCallback((filters) => {
+      setActiveFilters((prev) => ({
+         ...prev,
+         ...filters,
+      }));
+   }, []);
 
-   const handleApplyFilters = (filters) => {
-      setActiveFilters(filters);
-      let result = [...items];
+   const filteredItems = useMemo(() => {
+      let result = [...(items || [])];
 
-      if (filters.keyword && filters.keyword.trim() !== "") {
-         const keywordLower = filters.keyword.toLowerCase();
+      if (activeFilters.keyword && activeFilters.keyword.trim() !== "") {
+         const keywordLower = activeFilters.keyword.toLowerCase();
          result = result.filter(
             (item) =>
                item.name.toLowerCase().includes(keywordLower) ||
@@ -37,27 +36,28 @@ const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
          );
       }
 
-      if (filters.minPrice !== "") {
-         const min = Number(filters.minPrice);
+      if (activeFilters.minPrice !== "") {
+         const min = Number(activeFilters.minPrice);
          if (!isNaN(min)) {
             result = result.filter((item) => Number(item.price) >= min);
          }
       }
 
-      if (filters.maxPrice !== "") {
-         const max = Number(filters.maxPrice);
+      if (activeFilters.maxPrice !== "") {
+         const max = Number(activeFilters.maxPrice);
          if (!isNaN(max)) {
             result = result.filter((item) => Number(item.price) <= max);
          }
       }
 
       result.sort((a, b) => {
-         let valueA, valueB;
+         let valueA;
+         let valueB;
 
-         if (filters.sortBy === "price") {
+         if (activeFilters.sortBy === "price") {
             valueA = Number(a.price);
             valueB = Number(b.price);
-         } else if (filters.sortBy === "name") {
+         } else if (activeFilters.sortBy === "name") {
             valueA = a.name.toLowerCase();
             valueB = b.name.toLowerCase();
          } else {
@@ -65,15 +65,14 @@ const Wishlists = ({ items, onUpdate, onDelete, isLoadingWishlists }) => {
             valueB = new Date(b.createdAt || 0);
          }
 
-         if (filters.sortOrder === "asc") {
+         if (activeFilters.sortOrder === "asc") {
             return valueA > valueB ? 1 : -1;
-         } else {
-            return valueA < valueB ? 1 : -1;
          }
+         return valueA < valueB ? 1 : -1;
       });
 
-      setFilteredItems(result);
-   };
+      return result;
+   }, [items, activeFilters]);
 
    useEffect(() => {
       if (isLoadingWishlists || filteredItems.length === 0) return;

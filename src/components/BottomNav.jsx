@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 import { LayoutDashboard, Target, Plus, History, User } from "lucide-react";
 import { motion } from "framer-motion";
 
-export default function BottomNav({ onOpenQuickAdd, onOpenHistory }) {
+export default function BottomNav({ onOpenQuickAdd }) {
    return (
       <nav
          aria-label="Navigasi Utama Ponsel"

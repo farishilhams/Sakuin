@@ -1,8 +1,8 @@
-import React, { useMemo } from "react";
-import { Search, RotateCcw, X, Filter } from "lucide-react";
+import React from "react";
+import { Search, RotateCcw, X } from "lucide-react";
 import { walletCategories, getCustomWallets } from "../utils/walletsData";
 
-const allCategories = [
+const expenseCategories = [
    "Makanan & Minuman",
    "Transportasi",
    "Belanja",
@@ -12,6 +12,16 @@ const allCategories = [
    "Pendidikan",
    "Kebutuhan Pribadi",
    "Lainnya",
+];
+
+const incomeFilterCategories = [
+   "Gaji",
+   "Freelance",
+   "Bonus",
+   "Transfer Masuk",
+   "Investasi",
+   "Hadiah",
+   "Lainnya Pemasukan",
 ];
 
 const TransactionFilter = ({
@@ -147,11 +157,20 @@ const TransactionFilter = ({
                         className="w-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] px-3 py-2 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all cursor-pointer"
                      >
                         <option value="all">Semua Kategori</option>
-                        {allCategories.map((c) => (
-                           <option key={c} value={c}>
-                              {c}
-                           </option>
-                        ))}
+                        <optgroup label="Pengeluaran">
+                           {expenseCategories.map((c) => (
+                              <option key={c} value={c}>
+                                 {c}
+                              </option>
+                           ))}
+                        </optgroup>
+                        <optgroup label="Pemasukan">
+                           {incomeFilterCategories.map((c) => (
+                              <option key={c} value={c}>
+                                 {c}
+                              </option>
+                           ))}
+                        </optgroup>
                      </select>
                   </div>
 

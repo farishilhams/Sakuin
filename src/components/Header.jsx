@@ -380,16 +380,18 @@ export default function Header({ onTransactionSaved, onOpenScanner }) {
             </div>
          </header>
 
-         {/* Receipt / QRIS Scanner Modal */}
-         <ReceiptScannerModal
-            isOpen={isScannerOpen}
-            onClose={() => setIsScannerOpen(false)}
-            onTransactionSaved={(newTx) => {
-               if (onTransactionSaved) {
-                  onTransactionSaved(newTx);
-               }
-            }}
-         />
+         {/* Fallback Receipt / QRIS Scanner Modal jika Header dirender di luar AppShell */}
+         {!onOpenScanner && (
+            <ReceiptScannerModal
+               isOpen={isScannerOpen}
+               onClose={() => setIsScannerOpen(false)}
+               onTransactionSaved={(newTx) => {
+                  if (onTransactionSaved) {
+                     onTransactionSaved(newTx);
+                  }
+               }}
+            />
+         )}
       </>
    );
 }

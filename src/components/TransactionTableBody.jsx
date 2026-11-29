@@ -1,5 +1,5 @@
 import React from "react";
-import { Pencil, Trash2, Inbox, Calendar } from "lucide-react";
+import { Pencil, Trash2, Inbox } from "lucide-react";
 
 export const categoryColors = {
    Makanan: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",

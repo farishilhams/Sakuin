@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
 import HistoryDeleteConfirmation from "../components/HistoryDeleteConfirmation";
@@ -76,7 +76,7 @@ export default function HistoryPage() {
       return {};
    });
 
-   const fetchHistory = async () => {
+   const fetchHistory = useCallback(async () => {
       const hasCache = Array.isArray(getCache("history", userId));
       try {
          if (!hasCache) setIsLoading(true);
@@ -86,8 +86,10 @@ export default function HistoryPage() {
          setCache("history", userId, data);
 
          // Buka periode pertama secara default jika ada
-         if (data.length > 0 && Object.keys(expandedPeriods).length === 0) {
-            setExpandedPeriods({ [data[0]._id]: true });
+         if (data.length > 0) {
+            setExpandedPeriods((prev) =>
+               Object.keys(prev).length === 0 ? { [data[0]._id]: true } : prev
+            );
          }
       } catch (error) {
          console.error("Gagal memuat arsip riwayat:", error);
@@ -102,11 +104,11 @@ export default function HistoryPage() {
       } finally {
          setIsLoading(false);
       }
-   };
+   }, [userId]);
 
    useEffect(() => {
       fetchHistory();
-   }, []);
+   }, [fetchHistory]);
 
    useEffect(() => {
       if (isLoading || historyList.length === 0) return;

@@ -4,9 +4,7 @@ import toast from "react-hot-toast";
 import {
    X,
    Check,
-   Calendar,
    Wallet,
-   Tag,
    Loader2,
    Utensils,
    Car,
@@ -14,7 +12,6 @@ import {
    Receipt,
    Gamepad2,
    HeartPulse,
-   GraduationCap,
    MoreHorizontal,
    Delete,
    Camera,
@@ -22,7 +19,6 @@ import {
    Undo2,
    Search,
    Plus,
-   ChevronRight,
    TrendingUp,
    Banknote,
    Gift,
@@ -34,7 +30,6 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import {
    walletCategories,
-   getAllWalletNames,
    getCustomWallets,
    saveCustomWallet,
    getWalletColor,

@@ -47,10 +47,7 @@ export default function AppShell() {
          )}
 
          {/* Mobile Bottom Navigation Bar (5 Items) - Zero Page Reload */}
-         <BottomNav
-            onOpenQuickAdd={() => setShowQuickAdd(true)}
-            onOpenHistory={() => setShowHistory(true)}
-         />
+         <BottomNav onOpenQuickAdd={() => setShowQuickAdd(true)} />
 
          {/* Global Sat-Set Quick Transaction Modal */}
          {showQuickAdd && (

@@ -3,7 +3,7 @@ import api from "../utils/api";
 import toast from "react-hot-toast";
 import HistoryDeleteConfirmation from "./HistoryDeleteConfirmation";
 import ExportHistoryPDF from "./ExportHistoryPDFS";
-import { X, Trash2, Archive, Calendar, Loader2 } from "lucide-react";
+import { X, Trash2, Archive, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { getCache, setCache, getStoredUserId } from "../utils/cacheHelper";
 
@@ -201,7 +201,7 @@ const HistoryModal = ({ onClose, onDelete }) => {
                         Belum Ada Arsip Pengeluaran Tersimpan
                      </p>
                      <p className="text-xs text-[var(--color-ink-muted)] mt-1 max-w-sm mx-auto">
-                        Tekan tombol "Arsipkan Pengeluaran Bulan Ini" di dashboard untuk menyimpan ringkasan periode berjalan.
+                        Tekan tombol &ldquo;Arsipkan Pengeluaran Bulan Ini&rdquo; di dashboard untuk menyimpan ringkasan periode berjalan.
                      </p>
                   </div>
                )}
