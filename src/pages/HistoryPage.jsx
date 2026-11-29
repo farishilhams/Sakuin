@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useContext, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
-import { AuthContext } from "../context/AuthContext";
 import Header from "../components/Header";
 import HistoryDeleteConfirmation from "../components/HistoryDeleteConfirmation";
 import ExportHistoryPDFS from "../components/ExportHistoryPDFS";
@@ -16,6 +15,7 @@ import {
    Search,
    Filter,
    ArrowLeft,
+   RefreshCw,
    Clock,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
