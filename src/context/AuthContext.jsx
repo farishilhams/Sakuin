@@ -85,12 +85,16 @@ export const AuthProvider = ({ children }) => {
       };
    }, []);
 
-   // Fungsi untuk memproses Google auth success
+   // Fungsi untuk memproses Google auth success (membaca hash fragment atau fallback query)
    const processGoogleAuthSuccess = useCallback(() => {
       if (window.location.pathname === "/auth/google/success") {
-         const urlParams = new URLSearchParams(window.location.search);
-         const token = urlParams.get("token");
-         const userParam = urlParams.get("user");
+         const rawHash = window.location.hash.startsWith("#")
+            ? window.location.hash.slice(1)
+            : "";
+         const hashParams = new URLSearchParams(rawHash);
+         const queryParams = new URLSearchParams(window.location.search);
+         const token = hashParams.get("token") || queryParams.get("token");
+         const userParam = hashParams.get("user") || queryParams.get("user");
 
          if (token && userParam) {
             try {
@@ -105,6 +109,9 @@ export const AuthProvider = ({ children }) => {
                api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
                setUser(userData);
                setIsAuthChecked(true);
+
+               // Bersihkan fragment/query sensitif dari history URL secepatnya
+               window.history.replaceState(null, "", "/auth/google/success");
 
                return true;
             } catch (err) {

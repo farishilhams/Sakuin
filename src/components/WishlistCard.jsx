@@ -23,6 +23,20 @@ const WishlistCard = ({ item, onUpdate, onDelete, index }) => {
       }
    };
 
+   const rawImage = Array.isArray(item.imageUrls)
+      ? item.imageUrls[0]
+      : item.imageUrls;
+   const safeImageSrc =
+      typeof rawImage === "string" && /^https?:\/\//i.test(rawImage.trim())
+         ? rawImage.trim()
+         : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23eef1ef'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%235b6661'%3ETidak ada foto produk%3C/text%3E%3C/svg%3E";
+
+   const safePurchaseLink =
+      typeof item.purchaseLink === "string" &&
+      /^https?:\/\//i.test(item.purchaseLink.trim())
+         ? item.purchaseLink.trim()
+         : "";
+
    return (
       <>
          <motion.div
@@ -34,12 +48,7 @@ const WishlistCard = ({ item, onUpdate, onDelete, index }) => {
             {/* Image Container */}
             <div className="relative aspect-[16/10] w-full bg-[var(--color-surface-subtle)] overflow-hidden border-b border-[var(--color-border)]">
                <img
-                  src={
-                     (Array.isArray(item.imageUrls)
-                        ? item.imageUrls[0]
-                        : item.imageUrls) ||
-                     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23eef1ef'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%235b6661'%3ETidak ada foto produk%3C/text%3E%3C/svg%3E"
-                  }
+                  src={safeImageSrc}
                   alt={item.name}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                   onError={(e) => {
@@ -65,10 +74,10 @@ const WishlistCard = ({ item, onUpdate, onDelete, index }) => {
                   </p>
 
                   {/* Purchase Link */}
-                  {item.purchaseLink && (
+                  {safePurchaseLink && (
                      <div className="mb-2">
                         <a
-                           href={item.purchaseLink}
+                           href={safePurchaseLink}
                            target="_blank"
                            rel="noopener noreferrer"
                            className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline"

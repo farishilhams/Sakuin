@@ -30,13 +30,21 @@ app.set("trust proxy", 1);
 app.use(
    helmet({
       crossOriginResourcePolicy: false,
-      contentSecurityPolicy: false, // Vite inline dev scripts compatibility
+      contentSecurityPolicy: {
+         directives: {
+            defaultSrc: ["'none'"],
+            frameAncestors: ["'none'"],
+         },
+      },
    })
 );
 
 // CORS configuration
 const allowedOrigins = [
    process.env.CLIENT_URL,
+   process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+   process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : null,
+   "https://sakuinfree.vercel.app",
    "http://localhost:5173",
    "http://localhost:5000",
    "http://127.0.0.1:5173",
@@ -48,12 +56,11 @@ app.use(
          if (!origin) return callback(null, true);
          if (
             allowedOrigins.includes(origin) ||
-            origin.endsWith(".vercel.app") ||
             process.env.NODE_ENV !== "production"
          ) {
             return callback(null, true);
          }
-         callback(null, true);
+         return callback(new Error("Origin tidak diizinkan oleh kebijakan CORS"), false);
       },
       methods: ["GET", "HEAD", "PUT", "PATCH", "POST", "DELETE"],
       credentials: true,
@@ -62,14 +69,25 @@ app.use(
 );
 
 // Body parser & Cookie parser
-app.use(express.json({ limit: "10mb" }));
-app.use(express.urlencoded({ extended: true, limit: "10mb" }));
+app.use(express.json({ limit: "2mb" }));
+app.use(express.urlencoded({ extended: true, limit: "2mb" }));
 app.use(cookieParser());
 
 // NoSQL Query Injection Sanitization
 app.use(mongoSanitize());
 
-// Rate Limiter for Authentication Endpoints
+// General Rate Limiter untuk seluruh API (anti-spam & DoS ringan)
+const apiLimiter = rateLimit({
+   windowMs: 60 * 1000, // 1 menit
+   max: 180, // maks 180 request per IP per menit
+   standardHeaders: true,
+   legacyHeaders: false,
+   message: {
+      message: "Terlalu banyak permintaan ke server. Silakan tunggu sebentar.",
+   },
+});
+
+// Rate Limiter khusus endpoint autentikasi
 const authLimiter = rateLimit({
    windowMs: 15 * 60 * 1000, // 15 menit
    max: 60, // maks 60 request per IP per 15 menit
@@ -84,7 +102,7 @@ const authLimiter = rateLimit({
 app.use(passport.initialize());
 
 // Pastikan koneksi database siap sebelum mengeksekusi route API (krusial untuk Vercel Serverless cold start)
-app.use("/api", async (req, res, next) => {
+app.use("/api", apiLimiter, async (req, res, next) => {
    if (req.path === "/health-check") return next();
    try {
       await connectDB();
@@ -133,10 +151,18 @@ app.get("/", (req, res) => {
 
 // Centralized error handler
 app.use((err, req, res, _next) => {
-   console.error("Internal Server Error:", err.stack);
-   res.status(err.status || 500).json({
-      message: err.message || "Terjadi kesalahan pada server",
-      error: process.env.NODE_ENV === "development" ? err.stack : undefined,
+   const isDev = process.env.NODE_ENV === "development";
+   const isCorsError = Boolean(err.message?.includes("CORS"));
+   const statusCode = err.status || (isCorsError ? 403 : 500);
+   if (statusCode >= 500) {
+      console.error("Internal Server Error:", err.stack);
+   }
+   res.status(statusCode).json({
+      message:
+         statusCode >= 500 && !isDev
+            ? "Terjadi kesalahan pada server"
+            : err.message || "Terjadi kesalahan pada server",
+      error: isDev ? err.stack : undefined,
    });
 });
 

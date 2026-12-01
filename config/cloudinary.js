@@ -1,3 +1,4 @@
+const crypto = require("crypto");
 const cloudinary = require("cloudinary").v2;
 
 /**
@@ -42,7 +43,9 @@ const uploadBufferToStorage = async (
          const uploadStream = cloudinary.uploader.upload_stream(
             {
                folder,
+               public_id: crypto.randomUUID(),
                resource_type: "image",
+               allowed_formats: ["jpg", "jpeg", "png", "webp", "gif"],
                transformation: [
                   { width: 400, height: 400, crop: "fill", gravity: "face", quality: "auto" },
                ],

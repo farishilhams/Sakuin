@@ -36,6 +36,7 @@ export default function ProfilePage() {
       phone: "",
       avatar: "",
    });
+   const [emailConfirmPassword, setEmailConfirmPassword] = useState("");
    const [avatarFile, setAvatarFile] = useState(null);
    const [avatarPreview, setAvatarPreview] = useState("");
    const [uploadingAvatar, setUploadingAvatar] = useState(false);
@@ -193,6 +194,10 @@ export default function ProfilePage() {
          return;
       }
 
+      const isEmailChanged =
+         Boolean(user?.email) &&
+         profileData.email.trim().toLowerCase() !== user.email.trim().toLowerCase();
+
       setSavingProfile(true);
       setProfileErrors({});
 
@@ -205,6 +210,9 @@ export default function ProfilePage() {
             formData.append("name", profileData.name.trim());
             formData.append("email", profileData.email.trim());
             formData.append("phone", profileData.phone.trim());
+            if (isEmailChanged && emailConfirmPassword) {
+               formData.append("currentPassword", emailConfirmPassword);
+            }
             formData.append("avatar", avatarFile);
 
             res = await api.put("/auth/profile", formData, {
@@ -220,13 +228,18 @@ export default function ProfilePage() {
             }
          } else {
             // Pengiriman data teks biasa jika tidak ada file baru
-            res = await api.put("/auth/profile", {
+            const payload = {
                name: profileData.name.trim(),
                email: profileData.email.trim(),
                phone: profileData.phone.trim(),
                avatar: profileData.avatar.trim(),
-            });
+            };
+            if (isEmailChanged && emailConfirmPassword) {
+               payload.currentPassword = emailConfirmPassword;
+            }
+            res = await api.put("/auth/profile", payload);
          }
+         setEmailConfirmPassword("");
 
          if (updateUser) {
             updateUser(res.data.user);
@@ -471,6 +484,22 @@ export default function ProfilePage() {
                            {profileErrors.email && (
                               <p className="text-[11px] text-rose-500 mt-1 font-medium">{profileErrors.email}</p>
                            )}
+                           {user?.email &&
+                              profileData.email.trim().toLowerCase() !==
+                                 user.email.trim().toLowerCase() && (
+                                 <div className="mt-3 p-3 rounded-xl border border-amber-500/30 bg-amber-500/5">
+                                    <label className="block mb-1 text-xs font-semibold text-[var(--color-ink)]">
+                                       Konfirmasi Kata Sandi Saat Ini
+                                    </label>
+                                    <input
+                                       type="password"
+                                       value={emailConfirmPassword}
+                                       onChange={(e) => setEmailConfirmPassword(e.target.value)}
+                                       placeholder="Wajib diisi jika akun memakai kata sandi lokal"
+                                       className="w-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+                                    />
+                                 </div>
+                              )}
                         </div>
 
                         <div>

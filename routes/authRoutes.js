@@ -1,15 +1,27 @@
 const express = require("express");
 const router = express.Router();
+const rateLimit = require("express-rate-limit");
 const authController = require("../controllers/authController");
 const authMiddleware = require("../middleware/authMiddleware");
 const { handleAvatarUpload } = require("../middleware/uploadMiddleware");
 const passport = require("passport");
 
-router.post("/register", authController.register);
-router.post("/login", authController.login);
+// Rate limiter ketat khusus aksi sensitif (anti brute-force login, register, reset password)
+const sensitiveAuthLimiter = rateLimit({
+   windowMs: 15 * 60 * 1000,
+   max: 20,
+   standardHeaders: true,
+   legacyHeaders: false,
+   message: {
+      message: "Terlalu banyak percobaan. Silakan coba lagi dalam 15 menit.",
+   },
+});
+
+router.post("/register", sensitiveAuthLimiter, authController.register);
+router.post("/login", sensitiveAuthLimiter, authController.login);
 router.post("/logout", authController.logout);
-router.post("/forgot-password", authController.forgotPassword);
-router.post("/reset-password/:token", authController.resetPassword);
+router.post("/forgot-password", sensitiveAuthLimiter, authController.forgotPassword);
+router.post("/reset-password/:token", sensitiveAuthLimiter, authController.resetPassword);
 
 // Protected Auth Routes
 router.get("/me", authMiddleware, authController.getMe);
@@ -21,18 +33,6 @@ router.put("/change-password", authMiddleware, authController.changePassword);
 router.get(
    "/google",
    (req, res, next) => {
-       console.log("Request headers:", req.headers);
-       console.log("Request host:", req.get("host"));
-       console.log("Base URL:", req.protocol + "://" + req.get("host"));
-       console.log(
-          "Auth callback will be:",
-          req.protocol + "://" + req.get("host") + "/api/auth/google/callback"
-       );
-       console.log(
-          "Environment callback URL:",
-          process.env.GOOGLE_CALLBACK_URL
-       );
-      
       // Clear any previous session if exists
       if (req.session) {
          req.session.destroy();

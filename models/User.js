@@ -23,6 +23,8 @@ const UserSchema = new mongoose.Schema(
       googleId: {
          type: String,
          default: null,
+         index: true,
+         sparse: true,
       },
       avatar: {
          type: String,
@@ -45,6 +47,10 @@ const UserSchema = new mongoose.Schema(
       resetPasswordExpires: {
          type: Date,
          default: null,
+      },
+      tokenVersion: {
+         type: Number,
+         default: 0,
       },
    },
    {
